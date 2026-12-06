@@ -3,7 +3,7 @@
 - English: Operational Separation of Reasoning and Computing, and Criteria for Model Withdrawal
 - 研究單位：EveMissLab／一言諾科技有限公司
 - 日期：2026-12-07（Asia/Taipei）
-- 版本：v0.1
+- 版本：v0.1.1
 - 狀態：條件式理論與有限門檻模型驗證；非已整合 runtime
 - Canonical source: research/AIDCC/AIDCC-01.md
 - 父篇：AIDCC-00，commit ac72242b11f6155ddae257da4aa0c12f474850fc，blob b49e78b180e4f1df196f2580d0a6722a7fb7cea0
@@ -128,13 +128,16 @@ $$
 
 ## 8. 研究級門檻驗證
 
+修訂 v0.1.1：拒絕稀疏陣列、非陣列及非布林 true 的授權；原 v0.1 保留於 Git 歷史（5a5cebd90f00ecd50dd36e21b6c155dc0aba12c0）。
+
 以下程式以 Node.js 內建 assert 驗證六維三值模型。單純遍歷所有 $3^6=729$ 組門檻狀態，對照獨立的失敗／未知數量判定，並測試單一門檻 F/U、非法輸入、事件分流以及重新介入額度。無外部套件、資料、網路或模型。
 
     const assert = require("node:assert/strict");
     const values = ["P", "F", "U"];
     function exitGate(g) {
       return Array.isArray(g) && g.length === 6 &&
-        g.every(v => v === "P");
+        Array.from({length:6}, (_,i) => i).every(i =>
+          Object.prototype.hasOwnProperty.call(g,i) && g[i] === "P");
     }
     let admitted = 0, denied = 0;
     for (let n = 0; n < 729; n++) {
@@ -159,11 +162,12 @@ $$
       }
     }
     for (const g of [[], Array(5).fill("P"), Array(7).fill("P"),
-      ["P","P","P","P","P",null], ["P","P","P","P","P","X"], null])
+      ["P","P","P","P","P",null], ["P","P","P","P","P","X"], null, Array(6),
+      ["P","P","P","P","P",,], {length:6}])
       assert.equal(exitGate(g), false);
     function eventRoute(event, r, authorized) {
       if (!Number.isSafeInteger(r) || r < 0) return "STOP";
-      if (!authorized || event === "M3") return "STOP";
+      if (authorized !== true || event === "M3") return "STOP";
       if (event === "M0") return "FIXED";
       if (event === "M1") return "READMIT";
       if (event === "M2" && r > 0) return "REASON";
@@ -178,6 +182,9 @@ $$
       for (const r of [0,1])
         for (const a of [false,true])
           assert.equal(eventRoute(e,r,a), a ? expected[e][r] : "STOP");
+    for (const [r,a] of [[-1,true],[0.5,true],[Infinity,true],
+      [1,"true"],[1,1],[1,undefined]])
+      assert.equal(eventRoute("M2",r,a), "STOP");
     for (const r0 of [0,1,2,10]) {
       let r = r0, calls = 0;
       while (eventRoute("M2", r, true) === "REASON") {
@@ -187,9 +194,9 @@ $$
       assert.equal(r, 0);
     }
     console.log({admitted,denied,isolatedGateCases:12,
-      malformedGateCases:6,eventCases:20,budgetCases:4});
+      malformedGateCases:9,eventCases:20,malformedEventCases:6,budgetCases:4});
 
-本輪以 JavaScript 同邏輯重播（內建 assert 以等值斷言替代，非逐字 Node 執行），結果為 admitted=1、denied=728；以下所有分組案例通過。本輪驗收只涵蓋這個有限決策模型：729 組門檻、12 組單點阻斷、6 組格式異常、20 組事件／授權／額度組合、4 組介入額度，共 771 個分組案例（單點阻斷與窮舉有重疊，不是 771 個獨立狀態）。預期一組六門檻全通過、728 組拒絕。此模型未實作門檻的證據產生，也未實作並行原子保留、租約、強制取消或完整編譯器。
+本輪以 JavaScript 同邏輯重播（內建 assert 以等值斷言替代，非逐字 Node 執行），結果為 admitted=1、denied=728；以下所有分組案例通過。本輪驗收只涵蓋這個有限決策模型：729 組門檻、12 組單點阻斷、9 組格式異常、20 組事件／授權／額度組合、6 組事件格式異常、4 組介入額度，共 780 個分組案例（單點阻斷與窮舉有重疊，不是 771 個獨立狀態）。預期一組六門檻全通過、728 組拒絕。此模型未實作門檻的證據產生，也未實作並行原子保留、租約、強制取消或完整編譯器。
 
 ## 9. 可反駁的後續實驗
 
