@@ -3,7 +3,7 @@
 - English: Dynamic Virtual Supercomputer — Compute-Field Lifecycle and Safe Resource Reconstitution
 - 研究單位：EveMissLab／一言諾科技有限公司
 - 日期：2026-12-07（Asia/Taipei）
-- 版本：v0.1
+- 版本：v0.1.1
 - 狀態：全域候選架構與受限串行控制面模型驗證；未部署分散式超級計算機
 - Canonical source: research/AIDCC/AIDCC-09.md
 - 父篇：AIDCC-08 v0.1，commit 9f7c140ee18ec1d6016ba18756649d1210a2406e，blob 55172b7a97f2e00b6af91a51cd4060f36e1364d1
@@ -130,7 +130,7 @@ function plan(f,mode,end=4){
 function validPlan(p,f,now){
   return rec(p,["field","epoch","execution","contract","policy","mode","nodes","end","evidence","gates"])&&
     p.field===f.id&&p.epoch===f.epoch+1&&p.epoch<=MAX_EPOCH&&p.execution===execId(f,p.epoch)&&p.contract===f.contract&&p.policy==="policy-1"&&
-    ["C","D"].includes(p.mode)&&dense(p.nodes,2)&&p.nodes.every(n=>Object.prototype.hasOwnProperty.call(CAP,n))&&
+    ["C","D"].includes(p.mode)&&dense(p.nodes,2)&&p.nodes.every(n=>typeof n==="string"&&Object.prototype.hasOwnProperty.call(CAP,n))&&
     new Set(p.nodes).size===(p.mode==="D"?2:1)&&nat(p.end,5)&&p.end>now&&p.evidence==="EXACT_IN_SCOPE"&&rec(p.gates,GATES)&&GATES.every(k=>p.gates[k]==="P");
 }
 
@@ -160,7 +160,7 @@ function step(old,e){
     return accept(s)
   }
   if(e.type==="REVOKE"){
-    if(!rec(e,["type","node"])||!Object.prototype.hasOwnProperty.call(CAP,e.node)||!old.nodes[e.node].allowed)return reject("NODE");
+    if(!rec(e,["type","node"])||typeof e.node!=="string"||!Object.prototype.hasOwnProperty.call(CAP,e.node)||!old.nodes[e.node].allowed)return reject("NODE");
     const s=copy(old);s.nodes[e.node].allowed=false;
     for(const f of s.fields)if(["RESERVED","RUNNING"].includes(f.status)&&f.plan.nodes.includes(e.node))stop(f,"REVOKED");
     return accept(s)
@@ -330,6 +330,11 @@ function tests(){
   for(const patch of [{policy:"other"},{epoch:2},{execution:"alpha-0"},{mode:"R"},{evidence:"AUDITED"},{gates:{...plan(f(0),"C").gates,V:"U"}},{nodes:["cpu","cpu"],mode:"D"},{nodes:[ "cpu","unknown"]},{end:0}]){
     act({type:"PROPOSE",field:"alpha",plan:{...plan(f(0),"C"),...patch}},false,"PROPOSAL")
   }
+  // Reject JS object-key coercion before counting logical node identities.
+  for(const nodes of [[["cpu"],["cpu"]],[["cpu"],"cpu"],["cpu",["gpu"]]]){
+    act({type:"PROPOSE",field:"alpha",plan:{...plan(f(0),"D"),nodes}},false,"PROPOSAL")
+  }
+  for(const node of [["cpu"],["gpu"],{id:"cpu"}])act({type:"REVOKE",node},false,"NODE");
   // Finite bounded exploration with state deduplication; no claim of unbounded model checking.
   let frontier=[initial()],seen=new Set(frontier.map(x=>JSON.stringify(x))),edges=0,accepted=0,rejected=0;
   const depth=7;
@@ -364,9 +369,11 @@ console.log(tests());
 
 ## 8. 驗證結果
 
+v0.1.1 補充：複審發現 v0.1 以 JavaScript 物件鍵查詢檢查節點身份，可能接受可轉型為 cpu/gpu 的非字串值，並使集合 distinct 計數失真。現於提議及撤權入口要求嚴格字串型別，新增 6 組負控制；修訂後完整程式重新執行通過。原 v0.1 保留於 commit 23236871570c77cf7afd52901bec9cd3f65aacfc。
+
 | 驗證項目 | 結果 |
 | --- | ---: |
-| 固定情境轉移（含拒絕） | 66 |
+| 固定情境轉移（含拒絕） | 72 |
 | 有限探索深度 | 7 |
 | 有限探索去重可達狀態（含初態） | 8836 |
 | 最深層新狀態 | 5187 |
@@ -374,7 +381,7 @@ console.log(tests());
 | 其中接受／拒絕 | 20480 / 25856 |
 | 固定種子軌跡轉移（128 條、各最多 40 步） | 4714 |
 | 其中接受 | 1982 |
-| 合計檢查轉移（含重疊及拒絕） | 51116 |
+| 合計檢查轉移（含重疊及拒絕） | 51122 |
 
 所有上述轉移的斷言通過。拒絕事件驗證原狀態未改；接受事件驗證容量不超額、帳本一致、時間與世代與扣費不回退、歷史前綴不改寫、僅 RELEASE 可卸除已持有資源、SETTLED 結果不可因其他事件變更。最深層仍有新狀態，因此明確不是全狀態空間閉合，也不將固定種子軌跡視為獨立樣本或實際失效率。固定情境涵蓋兩場互斥、預算正好用盡、失效後回退與錯誤回覆；純數值 oracle 只對本固定工作負載有效。
 
