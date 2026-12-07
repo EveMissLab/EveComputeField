@@ -30,8 +30,11 @@ func journalWork(root string, e *AuthorityEntry, i int) (FencedWork, error) {
 	return w, nil
 }
 func journalClaim(w FencedWork, f *os.File, hook func(string)) error {
+	return journalClaimFor(w, f, hook, journalAuthorityProtocol)
+}
+func journalClaimFor(w FencedWork, f *os.File, hook func(string), proto string) error {
 	return withAuthority(w.Root, func(s *authorityState) error {
-		e, err := permitLocked(s, w.Root, w.Grant, w.Fence, f, journalAuthorityProtocol)
+		e, err := permitLocked(s, w.Root, w.Grant, w.Fence, f, proto)
 		if err != nil {
 			return err
 		}
@@ -50,8 +53,11 @@ func journalClaim(w FencedWork, f *os.File, hook func(string)) error {
 	})
 }
 func journalWorker(w FencedWork, f *os.File, hook func(string)) (FencedReply, error) {
+	return journalWorkerFor(w, f, hook, journalAuthorityProtocol)
+}
+func journalWorkerFor(w FencedWork, f *os.File, hook func(string), proto string) (FencedReply, error) {
 	out := FencedReply{Grant: w.Grant, Fence: w.Fence}
-	if err := journalClaim(w, f, hook); err != nil {
+	if err := journalClaimFor(w, f, hook, proto); err != nil {
 		return out, err
 	}
 	if w.Prime != nil {
@@ -99,10 +105,17 @@ func journalEvent(ss *fenceSession, kind string, x AttemptEvent, hook func(strin
 // Serialize jobs in the already approved topological plan. The v3 reservation
 // retains the full v1/v2 peak vector and charge; it does not claim speedup or refunds.
 func runJournal(ctx context.Context, root, g string, b authorityChildSpec, hook func(string)) (GrantView, error) {
+	return runJournalMode(ctx, root, g, b, hook, false)
+}
+func runJournalMode(ctx context.Context, root, g string, b authorityChildSpec, hook func(string), resident bool) (GrantView, error) {
 	if err := ctx.Err(); err != nil {
 		return GrantView{}, err
 	}
-	ss, err := startFencedFor(root, g, journalAuthorityProtocol, nil)
+	proto := journalAuthorityProtocol
+	if resident {
+		proto = anchoredAuthorityProtocol
+	}
+	ss, err := startFencedFor(root, g, proto, nil)
 	if err != nil {
 		return GrantView{}, err
 	}
@@ -115,6 +128,12 @@ func runJournal(ctx context.Context, root, g string, b authorityChildSpec, hook 
 	}
 	a := &childAccounting{}
 	c := AuthorityCompletion{Outcome: "SUCCEEDED"}
+	var session *residentProcess
+	if resident {
+		session = &residentProcess{ctx: ctx, ss: ss, backend: b, accounting: a}
+		c.Resident = &ResidentEvidence{}
+	}
+
 	if hook != nil {
 		hook("AFTER_START")
 	}
@@ -177,9 +196,19 @@ func runJournal(ctx context.Context, root, g string, b authorityChildSpec, hook 
 		if err != nil {
 			break
 		}
-		v, pid, le := launchFencedFor(ctx, ss, w, b, a, journalAuthorityProtocol)
-		if hook != nil {
-			hook(fmt.Sprintf("AFTER_WAIT_%d", i))
+		var v FencedReply
+		var pid int
+		var le error
+		if resident {
+			v, pid, le = session.exchange(w)
+			if hook != nil {
+				hook(fmt.Sprintf("AFTER_REPLY_%d", i))
+			}
+		} else {
+			v, pid, le = launchFencedFor(ctx, ss, w, b, a, journalAuthorityProtocol)
+			if hook != nil {
+				hook(fmt.Sprintf("AFTER_WAIT_%d", i))
+			}
 		}
 		if le == nil {
 			// Bind reply to actual OS child PID; reducer also compares to durable CLAIM.
@@ -187,6 +216,9 @@ func runJournal(ctx context.Context, root, g string, b authorityChildSpec, hook 
 		}
 		if le != nil {
 			// Do not invent a failed-attempt record if Wait is uncertain or the authority has fenced it.
+			if resident {
+				_ = session.close(true)
+			}
 			if a.launched.Load() == a.reaped.Load() {
 				_ = journalEvent(ss, "ATTEMPT_FAILED", AttemptEvent{Index: i, ID: row.ID, PID: pid, Reason: "SUPERVISED_FAILURE"}, nil)
 			}
@@ -196,6 +228,13 @@ func runJournal(ctx context.Context, root, g string, b authorityChildSpec, hook 
 		if hook != nil {
 			hook(fmt.Sprintf("AFTER_VERIFIED_%d", i))
 		}
+	}
+	if resident {
+		e := session.close(err != nil)
+		if err == nil {
+			err = e
+		}
+		c.Resident.PID, c.Resident.Exchanges = session.pid, session.exchanges
 	}
 	c.Launched, c.Reaped = int(a.launched.Load()), int(a.reaped.Load())
 	if c.Launched != c.Reaped {

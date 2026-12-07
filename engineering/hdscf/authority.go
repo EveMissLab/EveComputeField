@@ -89,14 +89,21 @@ type Reservation struct {
 	Until          int           `json:"until"`
 	Adopt          []AdoptRef    `json:"adopt,omitempty"`
 }
+
+// ResidentEvidence is local cooperative process accounting, not remote attestation.
+type ResidentEvidence struct {
+	PID       int `json:"pid"`
+	Exchanges int `json:"exchanges"`
+}
 type AuthorityCompletion struct {
-	Outcome  string         `json:"outcome"`
-	Reason   string         `json:"reason"`
-	Launched int            `json:"launched"`
-	Reaped   int            `json:"reaped"`
-	Prime    *Result        `json:"prime"`
-	DAG      *DAGResult     `json:"dag"`
-	Journal  *JournalResult `json:"journal,omitempty"`
+	Outcome  string            `json:"outcome"`
+	Reason   string            `json:"reason"`
+	Launched int               `json:"launched"`
+	Reaped   int               `json:"reaped"`
+	Prime    *Result           `json:"prime"`
+	DAG      *DAGResult        `json:"dag"`
+	Journal  *JournalResult    `json:"journal,omitempty"`
+	Resident *ResidentEvidence `json:"resident,omitempty"`
 }
 type AuthorityEvent struct {
 	Kind       string               `json:"kind"`
@@ -133,20 +140,21 @@ type authorityState struct {
 	verifiedPrefix   []verifiedRecord // ephemeral, never serialized
 }
 type GrantView struct {
-	Grant        string          `json:"grant"`
-	Field        string          `json:"field"`
-	Epoch        int             `json:"epoch"`
-	Execution    string          `json:"execution"`
-	Kind         string          `json:"kind"`
-	State        string          `json:"state"`
-	Peak         Units           `json:"peak"`
-	Charge       int             `json:"charge"`
-	Until        int             `json:"until"`
-	ResultDigest string          `json:"result_digest"`
-	Reason       string          `json:"reason"`
-	Launched     int             `json:"launched"`
-	Reaped       int             `json:"reaped"`
-	Fence        *ExecutionFence `json:"fence,omitempty"`
+	Grant        string            `json:"grant"`
+	Field        string            `json:"field"`
+	Epoch        int               `json:"epoch"`
+	Execution    string            `json:"execution"`
+	Kind         string            `json:"kind"`
+	State        string            `json:"state"`
+	Peak         Units             `json:"peak"`
+	Charge       int               `json:"charge"`
+	Until        int               `json:"until"`
+	ResultDigest string            `json:"result_digest"`
+	Reason       string            `json:"reason"`
+	Launched     int               `json:"launched"`
+	Reaped       int               `json:"reaped"`
+	Resident     *ResidentEvidence `json:"resident,omitempty"`
+	Fence        *ExecutionFence   `json:"fence,omitempty"`
 }
 type FieldSpend struct {
 	Field string `json:"field"`
@@ -361,6 +369,7 @@ func grantView(e AuthorityEntry) GrantView {
 	}
 	if c := e.Completion; c != nil {
 		v.Launched, v.Reaped = c.Launched, c.Reaped
+		v.Resident = c.Resident
 		v.Reason = c.Reason
 		if c.Prime != nil {
 			v.ResultDigest = c.Prime.Digest
@@ -385,7 +394,7 @@ func viewAuthority(s *authorityState) AuthorityView {
 	return v
 }
 func validateCompletion(e *AuthorityEntry, c *AuthorityCompletion, now int) error {
-	if c == nil || c.Journal != nil {
+	if c == nil || c.Journal != nil || c.Resident != nil {
 		return fmt.Errorf("AUTH_COMPLETION")
 	}
 	r := e.Reservation

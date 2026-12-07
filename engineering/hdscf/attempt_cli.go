@@ -10,6 +10,27 @@ import (
 
 func journalCLI(args []string) error {
 	switch {
+	case len(args) == 1 && args[0] == "authority-journal-resident-worker":
+		if managedOnly {
+			return fmt.Errorf("MANAGED_ENTRY_DENIED")
+		}
+		return residentWorkerIO(os.Stdin, os.Stdout)
+	case len(args) == 3 && args[0] == "authority-journal-run-resident":
+		if managedOnly {
+			return fmt.Errorf("MANAGED_ENTRY_DENIED")
+		}
+		b, err := productionResidentChild()
+		if err != nil {
+			return err
+		}
+		ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+		defer cancel()
+		v, err := runResident(ctx, args[1], args[2], b, nil)
+		if v.Grant != "" {
+			fmt.Println(string(canonical(v)))
+		}
+		return err
+
 	case len(args) == 1 && args[0] == "authority-journal-worker":
 		return journalWorkerIO(os.Stdin, os.Stdout)
 	case len(args) == 3 && args[0] == "authority-init-journal":

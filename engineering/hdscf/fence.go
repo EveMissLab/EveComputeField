@@ -81,6 +81,9 @@ func applyFenced(s *authorityState, a AuthorityEvent) error {
 			return fmt.Errorf("FENCE_FINISH_STATE")
 		}
 		var err error
+		if a.Completion != nil && a.Completion.Resident != nil && s.Config.Protocol != anchoredAuthorityProtocol {
+			return fmt.Errorf("RESIDENT_V4_REQUIRED")
+		}
 		if isJournalProtocol(s.Config.Protocol) {
 			err = validateJournalCompletion(e, a.Completion, s.Tick)
 		} else {

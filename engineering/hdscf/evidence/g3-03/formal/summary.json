@@ -1,0 +1,748 @@
+{
+  "scope": "PASS_IN_LOCAL_BENCHMARK_SCOPE",
+  "blocks": 30,
+  "samples": 390,
+  "children": 780,
+  "authority_records": 2520,
+  "groups": [
+    {
+      "suite": "resident",
+      "kind": "prime",
+      "n": 100000,
+      "mode": "cold",
+      "samples": 30,
+      "wall_ms": {
+        "median": 128.344449,
+        "p95": 161.038572,
+        "min": 112.977035,
+        "max": 188.034643
+      },
+      "cpu_ms": {
+        "median": 99.51650000000001,
+        "p95": 130.758,
+        "min": 87.536,
+        "max": 161.248
+      },
+      "launched": 4,
+      "execute_ms": {
+        "median": 106.247667,
+        "p95": 135.376698,
+        "min": 91.687328,
+        "max": 152.05349
+      },
+      "cold_replay_ms": {
+        "median": 9.7805885,
+        "p95": 11.899377,
+        "min": 8.396191,
+        "max": 12.449594
+      },
+      "warm_replay_ms": {
+        "median": 3.1450069999999997,
+        "p95": 4.278909,
+        "min": 2.679297,
+        "max": 4.659902
+      },
+      "records": 15,
+      "exchanges": 4,
+      "charge": 17,
+      "bytes": {
+        "median": 832557.0,
+        "p95": 832557,
+        "min": 832557,
+        "max": 832557
+      },
+      "ipc_bytes": {
+        "median": 143590.0,
+        "p95": 143590,
+        "min": 143590,
+        "max": 143590
+      }
+    },
+    {
+      "suite": "resident",
+      "kind": "prime",
+      "n": 100000,
+      "mode": "resident",
+      "samples": 30,
+      "wall_ms": {
+        "median": 118.798777,
+        "p95": 158.466306,
+        "min": 108.269795,
+        "max": 168.588632
+      },
+      "cpu_ms": {
+        "median": 90.491,
+        "p95": 137.222,
+        "min": 80.698,
+        "max": 137.467
+      },
+      "launched": 1,
+      "execute_ms": {
+        "median": 95.7213785,
+        "p95": 134.932948,
+        "min": 85.145058,
+        "max": 138.385559
+      },
+      "cold_replay_ms": {
+        "median": 9.939979000000001,
+        "p95": 11.203044,
+        "min": 8.772293,
+        "max": 11.901685
+      },
+      "warm_replay_ms": {
+        "median": 2.986632,
+        "p95": 3.435119,
+        "min": 2.645521,
+        "max": 5.726177
+      },
+      "records": 15,
+      "exchanges": 4,
+      "charge": 17,
+      "bytes": {
+        "median": 832653.0,
+        "p95": 832653,
+        "min": 832653,
+        "max": 832653
+      },
+      "ipc_bytes": {
+        "median": 143638.0,
+        "p95": 143638,
+        "min": 143638,
+        "max": 143638
+      }
+    },
+    {
+      "suite": "resident",
+      "kind": "dag",
+      "n": 8,
+      "mode": "cold",
+      "samples": 30,
+      "wall_ms": {
+        "median": 163.810564,
+        "p95": 215.504254,
+        "min": 143.217232,
+        "max": 233.393471
+      },
+      "cpu_ms": {
+        "median": 101.77,
+        "p95": 142.905,
+        "min": 90.513,
+        "max": 143.759
+      },
+      "launched": 8,
+      "execute_ms": {
+        "median": 150.04952550000002,
+        "p95": 199.904226,
+        "min": 128.551546,
+        "max": 211.476768
+      },
+      "cold_replay_ms": {
+        "median": 2.2236015,
+        "p95": 4.682938,
+        "min": 1.84066,
+        "max": 5.066485
+      },
+      "warm_replay_ms": {
+        "median": 1.1896855,
+        "p95": 1.931216,
+        "min": 0.998794,
+        "max": 2.374353
+      },
+      "records": 27,
+      "exchanges": 8,
+      "charge": 41,
+      "bytes": {
+        "median": 69746.0,
+        "p95": 69746,
+        "min": 69746,
+        "max": 69746
+      },
+      "ipc_bytes": {
+        "median": 52210.0,
+        "p95": 52210,
+        "min": 52210,
+        "max": 52210
+      }
+    },
+    {
+      "suite": "resident",
+      "kind": "dag",
+      "n": 8,
+      "mode": "resident",
+      "samples": 30,
+      "wall_ms": {
+        "median": 144.8732705,
+        "p95": 203.758257,
+        "min": 126.912551,
+        "max": 307.772942
+      },
+      "cpu_ms": {
+        "median": 82.1045,
+        "p95": 119.67,
+        "min": 72.753,
+        "max": 138.9
+      },
+      "launched": 1,
+      "execute_ms": {
+        "median": 130.7941475,
+        "p95": 189.817362,
+        "min": 113.583178,
+        "max": 264.602173
+      },
+      "cold_replay_ms": {
+        "median": 1.9224225,
+        "p95": 2.476522,
+        "min": 1.736764,
+        "max": 3.242459
+      },
+      "warm_replay_ms": {
+        "median": 1.113636,
+        "p95": 1.312811,
+        "min": 0.96366,
+        "max": 1.459576
+      },
+      "records": 27,
+      "exchanges": 8,
+      "charge": 41,
+      "bytes": {
+        "median": 69842.0,
+        "p95": 69842,
+        "min": 69842,
+        "max": 69842
+      },
+      "ipc_bytes": {
+        "median": 52306.0,
+        "p95": 52306,
+        "min": 52306,
+        "max": 52306
+      }
+    },
+    {
+      "suite": "matrix",
+      "kind": "matrix",
+      "n": 128,
+      "mode": "serial",
+      "samples": 30,
+      "wall_ms": {
+        "median": 5.9618635,
+        "p95": 9.067526,
+        "min": 5.419756,
+        "max": 9.714141
+      },
+      "cpu_ms": {
+        "median": 5.8580000000000005,
+        "p95": 7.948,
+        "min": 5.481,
+        "max": 8.666
+      },
+      "launched": 0,
+      "compute_ms": {
+        "median": 2.49465,
+        "p95": 3.303541,
+        "min": 2.329245,
+        "max": 4.190356
+      },
+      "oracle_ms": {
+        "median": 2.314328,
+        "p95": 3.285114,
+        "min": 2.190516,
+        "max": 4.07405
+      },
+      "delivery_ms": {
+        "median": 1.1584979999999998,
+        "p95": 2.227807,
+        "min": 0.770159,
+        "max": 3.288232
+      },
+      "ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "output_bytes": 131072
+    },
+    {
+      "suite": "matrix",
+      "kind": "matrix",
+      "n": 128,
+      "mode": "parallel",
+      "samples": 30,
+      "wall_ms": {
+        "median": 4.794448,
+        "p95": 9.400858,
+        "min": 3.90043,
+        "max": 9.70867
+      },
+      "cpu_ms": {
+        "median": 6.640000000000001,
+        "p95": 9.808,
+        "min": 5.46,
+        "max": 11.414
+      },
+      "launched": 0,
+      "compute_ms": {
+        "median": 1.181651,
+        "p95": 1.76081,
+        "min": 0.765092,
+        "max": 3.435591
+      },
+      "oracle_ms": {
+        "median": 2.3718994999999996,
+        "p95": 5.011327,
+        "min": 2.216545,
+        "max": 5.105332
+      },
+      "delivery_ms": {
+        "median": 1.012809,
+        "p95": 4.402726,
+        "min": 0.733995,
+        "max": 5.245404
+      },
+      "ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "output_bytes": 131072
+    },
+    {
+      "suite": "matrix",
+      "kind": "matrix",
+      "n": 128,
+      "mode": "child",
+      "samples": 30,
+      "wall_ms": {
+        "median": 9.35099,
+        "p95": 12.993098,
+        "min": 7.56474,
+        "max": 19.981051
+      },
+      "cpu_ms": {
+        "median": 20.107,
+        "p95": 27.057,
+        "min": 16.207,
+        "max": 32.204
+      },
+      "launched": 4,
+      "compute_ms": {
+        "median": 5.2410165,
+        "p95": 8.191057,
+        "min": 4.221548,
+        "max": 9.044376
+      },
+      "oracle_ms": {
+        "median": 2.3928205,
+        "p95": 4.035753,
+        "min": 2.122263,
+        "max": 6.271248
+      },
+      "delivery_ms": {
+        "median": 1.1341615,
+        "p95": 3.06284,
+        "min": 0.825722,
+        "max": 5.518316
+      },
+      "ipc_bytes": {
+        "median": 175384.0,
+        "p95": 175384,
+        "min": 175384,
+        "max": 175384
+      },
+      "output_bytes": 131072
+    },
+    {
+      "suite": "matrix",
+      "kind": "matrix",
+      "n": 384,
+      "mode": "serial",
+      "samples": 30,
+      "wall_ms": {
+        "median": 119.102862,
+        "p95": 152.510788,
+        "min": 111.308299,
+        "max": 156.390661
+      },
+      "cpu_ms": {
+        "median": 120.2245,
+        "p95": 154.608,
+        "min": 112.282,
+        "max": 157.264
+      },
+      "launched": 0,
+      "compute_ms": {
+        "median": 54.166987500000005,
+        "p95": 69.165198,
+        "min": 51.448993,
+        "max": 71.465126
+      },
+      "oracle_ms": {
+        "median": 62.0894375,
+        "p95": 80.869183,
+        "min": 57.385873,
+        "max": 93.632128
+      },
+      "delivery_ms": {
+        "median": 2.5325889999999998,
+        "p95": 6.637099,
+        "min": 2.170305,
+        "max": 6.65138
+      },
+      "ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "output_bytes": 1179648
+    },
+    {
+      "suite": "matrix",
+      "kind": "matrix",
+      "n": 384,
+      "mode": "parallel",
+      "samples": 30,
+      "wall_ms": {
+        "median": 90.2689545,
+        "p95": 102.200094,
+        "min": 77.722247,
+        "max": 105.899411
+      },
+      "cpu_ms": {
+        "median": 140.9715,
+        "p95": 165.564,
+        "min": 117.745,
+        "max": 173.648
+      },
+      "launched": 0,
+      "compute_ms": {
+        "median": 26.8086215,
+        "p95": 41.251547,
+        "min": 15.049036,
+        "max": 42.409648
+      },
+      "oracle_ms": {
+        "median": 61.077511,
+        "p95": 69.807966,
+        "min": 57.204901,
+        "max": 77.983229
+      },
+      "delivery_ms": {
+        "median": 2.5110435,
+        "p95": 5.354097,
+        "min": 2.080762,
+        "max": 5.735201
+      },
+      "ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "output_bytes": 1179648
+    },
+    {
+      "suite": "matrix",
+      "kind": "matrix",
+      "n": 384,
+      "mode": "child",
+      "samples": 30,
+      "wall_ms": {
+        "median": 106.5856335,
+        "p95": 125.165851,
+        "min": 91.676522,
+        "max": 155.968006
+      },
+      "cpu_ms": {
+        "median": 196.35000000000002,
+        "p95": 235.283,
+        "min": 163.529,
+        "max": 296.715
+      },
+      "launched": 4,
+      "compute_ms": {
+        "median": 41.165837999999994,
+        "p95": 52.431115,
+        "min": 29.134928,
+        "max": 66.990526
+      },
+      "oracle_ms": {
+        "median": 61.3332385,
+        "p95": 72.299931,
+        "min": 58.090235,
+        "max": 83.905081
+      },
+      "delivery_ms": {
+        "median": 3.0576369999999997,
+        "p95": 6.27912,
+        "min": 2.210005,
+        "max": 7.479766
+      },
+      "ipc_bytes": {
+        "median": 1573488.0,
+        "p95": 1573488,
+        "min": 1573488,
+        "max": 1573488
+      },
+      "output_bytes": 1179648
+    },
+    {
+      "suite": "matrix",
+      "kind": "matrix",
+      "n": 640,
+      "mode": "serial",
+      "samples": 30,
+      "wall_ms": {
+        "median": 540.628303,
+        "p95": 651.371213,
+        "min": 515.557495,
+        "max": 663.016784
+      },
+      "cpu_ms": {
+        "median": 542.925,
+        "p95": 657.681,
+        "min": 516.642,
+        "max": 668.238
+      },
+      "launched": 0,
+      "compute_ms": {
+        "median": 247.301216,
+        "p95": 312.854119,
+        "min": 236.520603,
+        "max": 315.155592
+      },
+      "oracle_ms": {
+        "median": 283.525216,
+        "p95": 328.566224,
+        "min": 267.067223,
+        "max": 337.47792
+      },
+      "delivery_ms": {
+        "median": 6.589556999999999,
+        "p95": 14.298593,
+        "min": 4.07579,
+        "max": 16.150333
+      },
+      "ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "output_bytes": 3276800
+    },
+    {
+      "suite": "matrix",
+      "kind": "matrix",
+      "n": 640,
+      "mode": "parallel",
+      "samples": 30,
+      "wall_ms": {
+        "median": 381.4809555,
+        "p95": 432.077011,
+        "min": 334.577151,
+        "max": 438.054251
+      },
+      "cpu_ms": {
+        "median": 613.4055000000001,
+        "p95": 717.546,
+        "min": 509.8,
+        "max": 770.179
+      },
+      "launched": 0,
+      "compute_ms": {
+        "median": 93.5957365,
+        "p95": 121.902942,
+        "min": 63.069412,
+        "max": 124.424526
+      },
+      "oracle_ms": {
+        "median": 281.64211450000005,
+        "p95": 304.247096,
+        "min": 263.467451,
+        "max": 305.045481
+      },
+      "delivery_ms": {
+        "median": 6.4055195000000005,
+        "p95": 10.518018,
+        "min": 4.045498,
+        "max": 12.061362
+      },
+      "ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "output_bytes": 3276800
+    },
+    {
+      "suite": "matrix",
+      "kind": "matrix",
+      "n": 640,
+      "mode": "child",
+      "samples": 30,
+      "wall_ms": {
+        "median": 429.29618400000004,
+        "p95": 481.050266,
+        "min": 385.54671,
+        "max": 501.677214
+      },
+      "cpu_ms": {
+        "median": 748.9765,
+        "p95": 891.429,
+        "min": 646.632,
+        "max": 926.931
+      },
+      "launched": 4,
+      "compute_ms": {
+        "median": 138.7188755,
+        "p95": 170.378588,
+        "min": 104.30552,
+        "max": 180.660762
+      },
+      "oracle_ms": {
+        "median": 276.82858,
+        "p95": 317.794849,
+        "min": 263.797112,
+        "max": 322.124951
+      },
+      "delivery_ms": {
+        "median": 6.1620085,
+        "p95": 13.630774,
+        "min": 4.311428,
+        "max": 13.843023
+      },
+      "ipc_bytes": {
+        "median": 4369700.0,
+        "p95": 4369700,
+        "min": 4369700,
+        "max": 4369700
+      },
+      "output_bytes": 3276800
+    }
+  ],
+  "paired": [
+    {
+      "suite": "resident",
+      "kind": "prime",
+      "n": 100000,
+      "base": "cold",
+      "trial": "resident",
+      "wall_ratio": {
+        "median": 0.8971757537799606,
+        "p95": 1.1934637919692834,
+        "min": 0.5805253184116717,
+        "max": 1.3310295382641024
+      },
+      "faster": 21,
+      "pairs": 30
+    },
+    {
+      "suite": "resident",
+      "kind": "dag",
+      "n": 8,
+      "base": "cold",
+      "trial": "resident",
+      "wall_ratio": {
+        "median": 0.8856938416732295,
+        "p95": 1.256530326303191,
+        "min": 0.6628028384050002,
+        "max": 1.8581904456681404
+      },
+      "faster": 25,
+      "pairs": 30
+    },
+    {
+      "suite": "matrix",
+      "kind": "matrix",
+      "n": 128,
+      "base": "serial",
+      "trial": "parallel",
+      "wall_ratio": {
+        "median": 0.7830174612310064,
+        "p95": 1.5243336027157903,
+        "min": 0.4359871861032283,
+        "max": 1.6153808653138535
+      },
+      "faster": 24,
+      "pairs": 30
+    },
+    {
+      "suite": "matrix",
+      "kind": "matrix",
+      "n": 128,
+      "base": "serial",
+      "trial": "child",
+      "wall_ratio": {
+        "median": 1.5345269371940717,
+        "p95": 2.09864909047566,
+        "min": 0.9096213448003276,
+        "max": 3.452515037002863
+      },
+      "faster": 2,
+      "pairs": 30
+    },
+    {
+      "suite": "matrix",
+      "kind": "matrix",
+      "n": 384,
+      "base": "serial",
+      "trial": "parallel",
+      "wall_ratio": {
+        "median": 0.7155142498501037,
+        "p95": 0.8506465585987617,
+        "min": 0.6024927102206042,
+        "max": 0.8673329208781533
+      },
+      "faster": 30,
+      "pairs": 30
+    },
+    {
+      "suite": "matrix",
+      "kind": "matrix",
+      "n": 384,
+      "base": "serial",
+      "trial": "child",
+      "wall_ratio": {
+        "median": 0.8633324571064974,
+        "p95": 1.0109166382197334,
+        "min": 0.7279099074568263,
+        "max": 1.0917562779361005
+      },
+      "faster": 28,
+      "pairs": 30
+    },
+    {
+      "suite": "matrix",
+      "kind": "matrix",
+      "n": 640,
+      "base": "serial",
+      "trial": "parallel",
+      "wall_ratio": {
+        "median": 0.6953320991345879,
+        "p95": 0.8050174144618347,
+        "min": 0.5792698929035671,
+        "max": 0.8191847335155218
+      },
+      "faster": 30,
+      "pairs": 30
+    },
+    {
+      "suite": "matrix",
+      "kind": "matrix",
+      "n": 640,
+      "base": "serial",
+      "trial": "child",
+      "wall_ratio": {
+        "median": 0.7855204678717913,
+        "p95": 0.833317736256753,
+        "min": 0.6848387796093087,
+        "max": 0.882284125230483
+      },
+      "faster": 30,
+      "pairs": 30
+    }
+  ]
+}

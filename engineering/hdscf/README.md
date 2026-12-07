@@ -72,7 +72,8 @@ GitHub 內 `evidence/summary.json` 保存本次摘要及來源校驗；完整離
 | G2-04 | 受管入口、雙目錄錨點、待提交修復及本機故障 | PASS_IN_LOCAL_SCOPE（見 [G2-04.md](G2-04.md)） |
 | G3-01 | 完整本機成本基準與交易開銷消融 | PASS_IN_LOCAL_BENCHMARK_SCOPE（見 [G3-01.md](G3-01.md)） |
 | G3-02 | 精確前綴增量驗證、原子 ADOPT 批次及粒度 | PASS_IN_LOCAL_OPTIMIZATION_SCOPE（見 [G3-02.md](G3-02.md)） |
-| G3-03 | 高計算／通信比工作負載、冷重播與安全常駐成本 | NEXT；不解除 G1/G2 外部部署阻斷 |
+| G3-03 | 高計算量本機矩陣、冷重播與同 grant 常駐 | PASS_IN_LOCAL_EXPERIMENT_SCOPE（見 [G3-03.md](G3-03.md)） |
+| G3-04 | 高計算量契約正式接合與最小充分構成決策 | NEXT；不解除 G1/G2 外部部署阻斷 |
 | G3–G8 | 完整基準、真實模型、授權雙主機、GPU、能力與長期驗收 | 依原研究門檻 |
 
 所有外部資源調用仍由 G1/G2 阻斷；本輪不改原 Runtime、不採購、不開服務。

@@ -1,0 +1,143 @@
+{
+  "parent_zip_sha256": "804e5f0de57b038585d8f9aaaea5c77c685fd0369312fb973a51824f0177e83e",
+  "seed": 2026120803,
+  "blocks": 30,
+  "groups": [
+    [
+      "resident",
+      "prime",
+      100000,
+      "cold"
+    ],
+    [
+      "resident",
+      "prime",
+      100000,
+      "resident"
+    ],
+    [
+      "resident",
+      "dag",
+      8,
+      "cold"
+    ],
+    [
+      "resident",
+      "dag",
+      8,
+      "resident"
+    ],
+    [
+      "matrix",
+      "matrix",
+      128,
+      "serial"
+    ],
+    [
+      "matrix",
+      "matrix",
+      128,
+      "parallel"
+    ],
+    [
+      "matrix",
+      "matrix",
+      128,
+      "child"
+    ],
+    [
+      "matrix",
+      "matrix",
+      384,
+      "serial"
+    ],
+    [
+      "matrix",
+      "matrix",
+      384,
+      "parallel"
+    ],
+    [
+      "matrix",
+      "matrix",
+      384,
+      "child"
+    ],
+    [
+      "matrix",
+      "matrix",
+      640,
+      "serial"
+    ],
+    [
+      "matrix",
+      "matrix",
+      640,
+      "parallel"
+    ],
+    [
+      "matrix",
+      "matrix",
+      640,
+      "child"
+    ]
+  ],
+  "tags": "hdscf_incremental,hdscf_batch",
+  "source_sha256": {
+    "adopt_batch.go": "f3e4865c28050b8eccbf979ed04a0a09ef001ccb6bac9daf31fff2bed4600021",
+    "adopt_batch_linux.go": "22c3598b353e211d4638fb112fb96af41d63f1bf8abcfa9548291874c2bd3232",
+    "anchor.go": "a744f6e080ea8209a99a7dc12d0d20829e520b24ee1daa158adaff524db918b5",
+    "anchor_test.go": "d9a16fd4e86231f00df2b2c78fc01f6193294b57180699410f11541f9f691f31",
+    "attempt.go": "2236e89dff1ef8e051cb0e83a3deceb1b591547d258f8ced4bf2cc03d3fe113d",
+    "attempt_cli.go": "97fcd6aa2d750793daef0c373d2e59c2a679214b38cfd859d8299489952de418",
+    "attempt_linux.go": "3772c1cc4e62a7e49e0e5e6d690251c8cc1d377cf4735115430db368bd278f8b",
+    "attempt_other.go": "1ed84d82471451feb2403f504ba46775d433d0f2ba768fd5fd1140498bbc033b",
+    "attempt_test.go": "fd5c284f3c81d75279fc56b09b2e30c390ff45f4f2102ffa40d7ab39f37a2f65",
+    "authority.go": "40a9e4a19e14ef44a700984d01fde4f63df1fe5a13bf72d6c8012b7318ef5b31",
+    "authority_cli.go": "bd4685a5ef142dd1d6ee9685309f00cb4abe453942f40a5f0590b5f7cd3d8a36",
+    "authority_execute.go": "24b97766e29f5447131b776926f6ab53a006758323219219623e9c3fc54df1d4",
+    "authority_lock_linux.go": "ea397d30c399e5408c5f3f00aff8b740249f43f20844c77bf06b1b0585020da2",
+    "authority_lock_other.go": "9fab8f7871e079f5160b1dd4f532a416b063dc706bd50c3cd546e0131cfcbc0b",
+    "authority_test.go": "5d1df6ca768f57fc5c1680291e5158bbb7c578f8edfac73397ae9f656441fec5",
+    "dag.go": "1ecba40c9412bf2b0f44e8045df66d9ef3b9736f231bdc76257cca84842fbe52",
+    "dag_cli.go": "502a1f29845cb88553519a5385bfaf544679b8b883701c1e58b28439381e1e3b",
+    "dag_execute.go": "ca5a0b7ed41312ad632a03c7e0029b0f61599da19d8dd024518b924f196cc673",
+    "dag_test.go": "2400d98afc5dcb7c2b6224fb9ecb0f5739b0e91996650cc8e9058dffe66b145e",
+    "envelope.go": "72dbc223946e15d08d826e758b1e1942cfdd0f088b23b86e46b171f75ecc3b9d",
+    "envelope_test.go": "51818c90df89edf4aa37fe0a9c34e3b215cdcb963da12d2bac431ffde089836a",
+    "execute.go": "2f915a6bffff811d548f58c3be8e65f89d3efec49d00ba589131ae4515ca501a",
+    "execute_test.go": "d8b13cef326a95a683c0d5951f418a220bb25885cff1c6d4f9ec58a487f314d4",
+    "fence.go": "a081e121be78edc463ce83836f13a9ea7294aa972f74b3dfe5fd72c318f6c95a",
+    "fence_linux.go": "13c849fce62dfecce4f3dc19b82549a4ee26b28e2fd953ccfea986a1167b0a59",
+    "fence_other.go": "20dbda9579984d514224de56d0cd243430bdec297573c2288aae2875a73f33a4",
+    "fence_test.go": "08b26c66c884aa74f68db5057ddff6a251bdacc0d741325f94a5956bdde36672",
+    "g3_bench_test.go": "3b980103d000bd2027ddb08c4ce315e359c1e93ec573102fb180b84849dd0492",
+    "g3_grain_test.go": "b94aecf73816c9bd7b325d6585d1410154e5cef1b06047b66a61e734e0f9860b",
+    "g3_matrix_test.go": "40eb0315963791a097aa8cc00b20c670eafb13c0197e95e73388cedc579cbf21",
+    "g3_opt_test.go": "251b5c11d505cc8b6168abe8bc889f6545ff15935caec152e40d31f833a33213",
+    "g3_resident_bench_test.go": "4ba4bd0ce13d6912d7f085be5f936e92b6aa7e256a4dd073605059189ab0ce2b",
+    "incremental.go": "5e2e5f09fd0012387edeb737c66f9e7917b6ca60e78fdcc75c4338eec0b60c64",
+    "main.go": "18039547c0c74d8241602eeb67d436b4d42ab576c1926a8f3ffeb74f9866a7a7",
+    "managed_off.go": "becd79557b465d232568e4cedfe9ce79de294241a7f184e543ef32fd2c943d3c",
+    "managed_on.go": "abc1c544ed5111c600a10883851a0ab86f839133f9d503629a836a541dd8a631",
+    "opt_batch_off.go": "91f70d4993485fbaade1365c539fba74fca95ba6edeb713cf2a8520cee3c3dcd",
+    "opt_batch_on.go": "5a730e08dcb57d9827474c74f8e0f1165593968aeb664c1f9d060d6c53e96973",
+    "opt_incremental_off.go": "aad5649a50d095f06c8123ae581124e46df8eaf798aabd225da8af06d1073953",
+    "opt_incremental_on.go": "2364200c812cddd022e15643cf055f9c34ba2c39526d9824db0233f4c507adc0",
+    "recovery.go": "cb3bd1aa69bcce14f5be74614c8ec5b70f8fb805d4a4ede97730da0c686f1fb2",
+    "recovery_cli.go": "40ddac1b42d946af4e08d1935d114f514896fdfc51553a242119a87b5f928112",
+    "recovery_test.go": "89ca5dc7b82d4dd7289ac0ab792b5478b9856802417bd3a70ac6a2348bb84ec0",
+    "resident_linux.go": "d0eabaed8f173a7464d419ac21b98efa2edc0f3ddf7872bcc90520214dd6563e",
+    "resident_other.go": "902d7257759dca032ef27addd51d686cb29e8b75d36eb53f12170c4f270337ae",
+    "resident_test.go": "fe7c0358c11bbd24cccdd2d57254c6f3ef46ccbd593197429a4f5d3baafa8094"
+  },
+  "script_sha256": "9528bb83b48f7f7ca3a3bf60258aebc6f95c30ee1b1891f93d9fafbf49f8cc5d",
+  "matrix_sha256": {
+    "128": "ccb91d74f98ba3434a42aaf173511f7cab69b1f487f65db4455cb50b4dec1c7f",
+    "384": "443bd6488d6ce4259ea165d5bcd400af69123aa136ddf6b806dc764aee996dda",
+    "640": "b3c56bc75addafdad9d4488570b7c7a33060af5e7c3999c635ffe3e7b9199022"
+  },
+  "independent_oracle": "NumPy exact int64; each complete output checked",
+  "boundary": "Wall includes generation/plan/init, computation, verification, output write+sync+readback; excludes separate status replay diagnostics and outer test startup",
+  "order": "13 groups shuffled per block; fresh test process and directory; OS page cache not flushed"
+}

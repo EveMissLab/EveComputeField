@@ -323,8 +323,24 @@ func validateJournalCompletion(e *AuthorityEntry, c *AuthorityCompletion, now in
 			known++
 		}
 	}
-	if c.Launched < known {
-		return fmt.Errorf("JOURNAL_LAUNCH_COUNT")
+	fresh := len(e.Attempts) - len(e.Reservation.Adopt)
+	if c.Resident == nil {
+		if c.Launched < known {
+			return fmt.Errorf("JOURNAL_LAUNCH_COUNT")
+		}
+	} else {
+		x := c.Resident
+		if c.Launched > 1 || (c.Launched == 0 && (x.PID != 0 || x.Exchanges != 0)) || (c.Launched == 1 && x.PID <= 0) || x.Exchanges < known || x.Exchanges > fresh {
+			return fmt.Errorf("RESIDENT_ACCOUNTING")
+		}
+		for _, a := range e.Attempts {
+			if a.State != "ADOPTED" && a.PID > 0 && a.PID != x.PID {
+				return fmt.Errorf("RESIDENT_PID")
+			}
+		}
+		if c.Outcome == "SUCCEEDED" && (x.Exchanges != fresh || c.Launched != boolInt(fresh > 0)) {
+			return fmt.Errorf("RESIDENT_SUCCESS_COUNT")
+		}
 	}
 	if c.Outcome == "FAILED" {
 		if c.Journal != nil || (c.Reason != "EXECUTION_FAILED" && !(c.Reason == "EXPIRED" && now >= e.Reservation.Until) && !(c.Reason == "FENCED" && e.State == "STOPPING")) {
@@ -332,7 +348,7 @@ func validateJournalCompletion(e *AuthorityEntry, c *AuthorityCompletion, now in
 		}
 		return nil
 	}
-	if c.Outcome != "SUCCEEDED" || c.Reason != "" || now >= e.Reservation.Until || c.Launched != len(e.Attempts)-len(e.Reservation.Adopt) {
+	if c.Outcome != "SUCCEEDED" || c.Reason != "" || now >= e.Reservation.Until || (c.Resident == nil && c.Launched != fresh) {
 		return fmt.Errorf("JOURNAL_SUCCESS")
 	}
 	want, err := makeJournalResult(e)
@@ -460,4 +476,11 @@ func suggestJournal(root string, p AuthorityPlan) ([]AdoptRef, error) {
 		return nil
 	})
 	return ad, err
+}
+
+func boolInt(b bool) int {
+	if b {
+		return 1
+	}
+	return 0
 }

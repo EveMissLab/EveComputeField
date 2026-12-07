@@ -1,0 +1,9 @@
+{
+  "go": "go version go1.23.2 linux/amd64",
+  "kernel": "6.18.64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "cpu_max": "400000 100000",
+  "memory_max": "4294967296",
+  "numpy": "2.3.5",
+  "gomaxprocs": 4
+}
