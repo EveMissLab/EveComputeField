@@ -1,0 +1,190 @@
+{
+  "scope": "PASS_IN_LOCAL_SCOPE",
+  "g1": "PARTIAL/BLOCKING",
+  "g2": "NOT_RUN/BLOCKING",
+  "parent_commit": "1c999c02fc8b9b57e9085d23fa06c63ac2fb4d53",
+  "environment": "go version go1.23.2 linux/amd64",
+  "tests": {
+    "test": {
+      "all": {
+        "run": 220,
+        "pass": 217,
+        "skip": 3,
+        "fail": 0
+      },
+      "dag": {
+        "run": 91,
+        "pass": 90,
+        "skip": 1,
+        "fail": 0
+      }
+    },
+    "race": {
+      "all": {
+        "run": 220,
+        "pass": 217,
+        "skip": 3,
+        "fail": 0
+      },
+      "dag": {
+        "run": 91,
+        "pass": 90,
+        "skip": 1,
+        "fail": 0
+      }
+    }
+  },
+  "notes": {
+    "test": [
+      "dag_test.go:93: DAG actual_children=8 peak_supervised=3 outputs=21,5,0,21 workers=3 phases=8 ports=12 budget=41",
+      "dag_test.go:107: DAG actual_exit=17 launches=2 no result; no dependent wave",
+      "dag_test.go:182: DAG rehashed envelope mutations rejected before launch=36",
+      "dag_test.go:254: DAG offline PID provenance NOT established",
+      "dag_test.go:313: DAG 257-digit repeated-square exact result",
+      "dag_test.go:391: DAG finite graph/order/worker cases=416",
+      "envelope_test.go:169: finite_partition_cases=1555"
+    ],
+    "race": [
+      "dag_test.go:93: DAG actual_children=8 peak_supervised=3 outputs=21,5,0,21 workers=3 phases=8 ports=12 budget=41",
+      "dag_test.go:107: DAG actual_exit=17 launches=2 no result; no dependent wave",
+      "dag_test.go:182: DAG rehashed envelope mutations rejected before launch=36",
+      "dag_test.go:254: DAG offline PID provenance NOT established",
+      "dag_test.go:313: DAG 257-digit repeated-square exact result",
+      "dag_test.go:391: DAG finite graph/order/worker cases=416",
+      "envelope_test.go:169: finite_partition_cases=1555"
+    ]
+  },
+  "case_counts": {
+    "finite_dag": 416,
+    "rehashed_envelope": 36,
+    "invalid_graph": 20,
+    "worker_inputs": 7,
+    "result_mutations": 12,
+    "live_reply": 3,
+    "prior_finite_prime_partitions": 1555
+  },
+  "demo": {
+    "nodes": 8,
+    "ports": 12,
+    "workers": 3,
+    "phases": 8,
+    "charges": {
+      "planning": 2,
+      "execution": 24,
+      "transfer": 12,
+      "verification": 2,
+      "cleanup": 1,
+      "total": 41
+    },
+    "outputs": [
+      {
+        "node": "f",
+        "value": "21"
+      },
+      {
+        "node": "c",
+        "value": "5"
+      },
+      {
+        "node": "h",
+        "value": "0"
+      },
+      {
+        "node": "f",
+        "value": "21"
+      }
+    ],
+    "envelope_digest": "4ab6574fa3da226aa4e3351e1675d8e0c64ed0faa3eeacaad054badd99e73916",
+    "result_digest": "fe6b7583dd092b28f4bb456da8fb696a45ae4a0673ab7016ba9300ee7bb9f181",
+    "claims": [
+      {
+        "resource": "worker-slots",
+        "owner": "local-supervisor",
+        "slots": [
+          0,
+          2,
+          3,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "resource": "ipc-slots",
+        "owner": "local-supervisor",
+        "slots": [
+          0,
+          2,
+          3,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "resource": "operand-ports",
+        "owner": "local-supervisor",
+        "slots": [
+          0,
+          0,
+          6,
+          2,
+          2,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "resource": "logical-value-bytes",
+        "owner": "local-supervisor",
+        "slots": [
+          2064,
+          2064,
+          2064,
+          2064,
+          2064,
+          2064,
+          2064,
+          2064
+        ]
+      }
+    ]
+  },
+  "cli": [
+    "DAG_VERIFIED nodes=8 ports=12 workers=3 phases=8 all_in_units=41 result=17e2ad51b5ad5d213d9927918bfc59ca10565adf7037cb0217b51077a41082f5",
+    "DAG_VERIFIED_OFFLINE_CONTENT",
+    "canonical dag-plan bytes MATCH",
+    "rehashed omitted claim: exit=1 DAG_ENVELOPE_MISMATCH; no output"
+  ],
+  "sha256": {
+    "main.go": "1003a150d18ebf54c98a46cc84bb04feb2d0758dce2e7951a0beb58aaebca796",
+    "dag.go": "1ecba40c9412bf2b0f44e8045df66d9ef3b9736f231bdc76257cca84842fbe52",
+    "dag_execute.go": "ca5a0b7ed41312ad632a03c7e0029b0f61599da19d8dd024518b924f196cc673",
+    "dag_cli.go": "502a1f29845cb88553519a5385bfaf544679b8b883701c1e58b28439381e1e3b",
+    "dag_test.go": "2400d98afc5dcb7c2b6224fb9ecb0f5739b0e91996650cc8e9058dffe66b145e",
+    "README.md": "251a7c7796641fc27b27e9334d0d2d8052cff1b3ec9a6bf65141ae3c9ef2fe80",
+    "G1-03.md": "657219213e1784f0264ba78d2e8a05ab0c6773854583a487fbaf59218f977bce",
+    "examples/dag/request.json": "0fb927e7542dcf8bf57515a74ef62a296d26671c829bffff0f81c582203efaf3",
+    "examples/dag/envelope.json": "97e39da0355f4bb07922621631f9f5f9650488605e880cfaf27e481140d3c08c",
+    "evidence/g1-03/demo/request.json": "0fb927e7542dcf8bf57515a74ef62a296d26671c829bffff0f81c582203efaf3",
+    "evidence/g1-03/demo/envelope.json": "97e39da0355f4bb07922621631f9f5f9650488605e880cfaf27e481140d3c08c",
+    "evidence/g1-03/demo/result.json": "2a11f152c258bb8bb581c115eb1b28631fba78b13e137c209683a920ac3f7236",
+    "evidence/g1-03/test.jsonl": "675f43f6e205ddede1b9077097c066f8e57276b6b9e8ce8a4f21c8990038228c",
+    "evidence/g1-03/race.jsonl": "b31a4f605183d3e001610dde60a24dcc137e9a4cedbb4d7db3160be2d821c24d",
+    "evidence/g1-03/vet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/g1-03/cli.log": "d96ba34ad00d65e9a5c6c5ca832416e2419b8be3895b5f52cc8814a93888196e"
+  },
+  "limitations": [
+    "trusted local Request; no cross-run unique authority",
+    "bounded pure integer DAG; no arbitrary graph lowering",
+    "logical resource vectors, synthetic cost; not physical RAM or fees",
+    "offline PID provenance not established",
+    "DAG ADOPT and shared persistent reservation not implemented",
+    "no root repository tests, no remote host/GPU/LLM, no performance benchmark"
+  ]
+}
