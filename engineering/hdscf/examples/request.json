@@ -1,0 +1,1 @@
+{"field":"prime-demo","epoch":1,"execution":"exec-1","contract":"prime-bitmap-exact/v1","n":100000,"shards":8,"workers":4,"max_phases":6,"all_in_budget":40}

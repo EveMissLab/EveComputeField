@@ -1,0 +1,78 @@
+{
+  "scope": "PASS_IN_LOCAL_SCOPE",
+  "G1": "PARTIAL_BLOCKING",
+  "G2": "NOT_RUN_BLOCKING",
+  "parent": "838397fbe32cf75a825f1bc9d1a5bfa2cdef5d68",
+  "go_version": "go version go1.23.2 linux/amd64",
+  "commands": {
+    "go test -json -count=1 ./...": 0,
+    "go vet ./...": 0,
+    "go test -race -json -count=1 ./...": 0,
+    "go build": 0,
+    "demo": 0,
+    "offline_verify": 0
+  },
+  "tests": {
+    "test.jsonl": {
+      "run": 81,
+      "pass": 80,
+      "skip": 1,
+      "fail": 0,
+      "notes": [
+        "envelope_test.go:169: finite_partition_cases=1555",
+        "execute_test.go:77: actual_children=8 peak_supervised_launches=4 count=9592",
+        "execute_test.go:93: actual_exit=17; no result; subsequent waves not dispatched",
+        "execute_test.go:157: offline PID provenance NOT established"
+      ]
+    },
+    "race.jsonl": {
+      "run": 81,
+      "pass": 80,
+      "skip": 1,
+      "fail": 0,
+      "notes": [
+        "envelope_test.go:169: finite_partition_cases=1555",
+        "execute_test.go:77: actual_children=8 peak_supervised_launches=4 count=9592",
+        "execute_test.go:93: actual_exit=17; no result; subsequent waves not dispatched",
+        "execute_test.go:157: offline PID provenance NOT established"
+      ]
+    }
+  },
+  "finite_partition_cases": 1555,
+  "demo": {
+    "n": 100000,
+    "shards": 8,
+    "workers": 4,
+    "count": 9592,
+    "sum": 454396537,
+    "bitmap_sha256": "32f9f807dbaf0a49441275b2f91e1e92d852e663b4b35219be0cc30a2f81e2db",
+    "envelope_digest": "579f61d734670aa3c4d11155974e19d5f6b3545102a796009f475e6ca2254e8c",
+    "result_digest": "5326745f54c6ea1ce45dae6afa53f1ff3f7cbac869bb7d244a6e1f91e041d465",
+    "all_in_units": 29,
+    "result_file_sha256": "6d61425c736c0c35d7365834e4df7146a006b07b3c20d8e879dbadf9d47a2706"
+  },
+  "source_sha256": {
+    "README.md": "205cb4f780c31512939cabb54c1b87d7a665cbf9aedae436a939c25492204a80",
+    "envelope.go": "72dbc223946e15d08d826e758b1e1942cfdd0f088b23b86e46b171f75ecc3b9d",
+    "envelope_test.go": "51818c90df89edf4aa37fe0a9c34e3b215cdcb963da12d2bac431ffde089836a",
+    "examples/envelope.json": "76a85a6931f8baa6af34154931a9c1a2ff1c08e814840fa0a8825aa214519859",
+    "examples/request.json": "aa913cd7bcca89e1cfe724628e75e5af46ee67319e2a5bb98b8aa8c3c79a88f7",
+    "execute.go": "2f915a6bffff811d548f58c3be8e65f89d3efec49d00ba589131ae4515ca501a",
+    "execute_test.go": "d8b13cef326a95a683c0d5951f418a220bb25885cff1c6d4f9ec58a487f314d4",
+    "go.mod": "9f2c4df58710ec40c4fa5f9aff2efa409a2d596e9428e5ef16bfcdb372528b9d",
+    "main.go": "29644f170bd90488510ec9d820563b815db317fc2317f4fe6692d9bbd93080b2"
+  },
+  "raw_evidence_sha256": {
+    "evidence/demo/result.json": "6d61425c736c0c35d7365834e4df7146a006b07b3c20d8e879dbadf9d47a2706",
+    "evidence/race.jsonl": "b98792810f2f4e73fa47d0a36fb0abd03d927d28c21c92e47535c85d1ac6bf75",
+    "evidence/test.jsonl": "e2430ca6e7b268ab2b8c5f7035391e994e81dd96233cab8f35999377c0306e5e",
+    "evidence/vet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "limitations": [
+    "no production Runtime integration",
+    "no persistent grant registry or shared transaction",
+    "no historical PID authentication",
+    "no external host/GPU/model",
+    "no real cost or performance measurement"
+  ]
+}
