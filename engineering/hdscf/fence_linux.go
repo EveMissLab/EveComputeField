@@ -273,17 +273,19 @@ func finishFenced(ss *fenceSession, c AuthorityCompletion, hook func(string)) (G
 }
 
 type FencedWork struct {
-	Root  string            `json:"root"`
-	Grant string            `json:"grant"`
-	Fence ExecutionFence    `json:"fence"`
-	Prime *WorkerRequest    `json:"prime"`
-	DAG   *DAGWorkerRequest `json:"dag"`
+	Root   string            `json:"root"`
+	Grant  string            `json:"grant"`
+	Fence  ExecutionFence    `json:"fence"`
+	Prime  *WorkerRequest    `json:"prime"`
+	DAG    *DAGWorkerRequest `json:"dag"`
+	Matrix *MatrixWork       `json:"matrix,omitempty"`
 }
 type FencedReply struct {
-	Grant string         `json:"grant"`
-	Fence ExecutionFence `json:"fence"`
-	Prime *Reply         `json:"prime"`
-	DAG   *DAGReceipt    `json:"dag"`
+	Grant  string         `json:"grant"`
+	Fence  ExecutionFence `json:"fence"`
+	Prime  *Reply         `json:"prime"`
+	DAG    *DAGReceipt    `json:"dag"`
+	Matrix *MatrixReceipt `json:"matrix,omitempty"`
 }
 
 func fencedWorker(w FencedWork, f *os.File) (FencedReply, error) {
@@ -294,7 +296,7 @@ func fencedWorker(w FencedWork, f *os.File) (FencedReply, error) {
 	}
 	out.Grant = w.Grant
 	out.Fence = w.Fence
-	if r.Plan.Kind == "prime" && w.Prime != nil && w.DAG == nil && sameBytes(w.Prime.Envelope, r.Plan.Prime.Envelope) {
+	if r.Plan.Kind == "prime" && w.Prime != nil && w.DAG == nil && w.Matrix == nil && sameBytes(w.Prime.Envelope, r.Plan.Prime.Envelope) {
 		v, e := worker(*w.Prime)
 		if e != nil {
 			return out, e
@@ -302,7 +304,7 @@ func fencedWorker(w FencedWork, f *os.File) (FencedReply, error) {
 		out.Prime = &v
 		return out, nil
 	}
-	if r.Plan.Kind == "dag" && w.DAG != nil && w.Prime == nil && sameBytes(w.DAG.Envelope, r.Plan.DAG.Envelope) {
+	if r.Plan.Kind == "dag" && w.DAG != nil && w.Prime == nil && w.Matrix == nil && sameBytes(w.DAG.Envelope, r.Plan.DAG.Envelope) {
 		v, e := dagWorker(*w.DAG)
 		if e != nil {
 			return out, e
@@ -399,11 +401,11 @@ func runFenced(ctx context.Context, root, g string, b authorityChildSpec, hook f
 	case "prime":
 		p := r.Plan.Prime
 		c.Prime, err = execute(ctx, p.Request, p.Envelope, func(ctx context.Context, w WorkerRequest) (Reply, int, error) {
-			v, pid, e := launchFenced(ctx, ss, FencedWork{root, g, ss.fence, &w, nil}, b, a)
+			v, pid, e := launchFenced(ctx, ss, FencedWork{Root: root, Grant: g, Fence: ss.fence, Prime: &w}, b, a)
 			if e != nil {
 				return Reply{}, pid, e
 			}
-			if v.Prime == nil || v.DAG != nil {
+			if v.Prime == nil || v.DAG != nil || v.Matrix != nil {
 				return Reply{}, pid, fmt.Errorf("FENCE_REPLY_KIND")
 			}
 			return *v.Prime, pid, nil
@@ -411,11 +413,11 @@ func runFenced(ctx context.Context, root, g string, b authorityChildSpec, hook f
 	case "dag":
 		p := r.Plan.DAG
 		c.DAG, err = executeDAG(ctx, p.Request, p.Envelope, func(ctx context.Context, w DAGWorkerRequest) (DAGReceipt, int, error) {
-			v, pid, e := launchFenced(ctx, ss, FencedWork{root, g, ss.fence, nil, &w}, b, a)
+			v, pid, e := launchFenced(ctx, ss, FencedWork{Root: root, Grant: g, Fence: ss.fence, DAG: &w}, b, a)
 			if e != nil {
 				return DAGReceipt{}, pid, e
 			}
-			if v.DAG == nil || v.Prime != nil {
+			if v.DAG == nil || v.Prime != nil || v.Matrix != nil {
 				return DAGReceipt{}, pid, fmt.Errorf("FENCE_REPLY_KIND")
 			}
 			return *v.DAG, pid, nil

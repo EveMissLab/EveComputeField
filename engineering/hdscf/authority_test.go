@@ -47,7 +47,7 @@ func primeAuth(t *testing.T, f, x string, epoch, n, shards, workers int) Authori
 	if err != nil {
 		t.Fatal(err)
 	}
-	return AuthorityPlan{"prime", &PrimePlan{q, e}, nil}
+	return AuthorityPlan{Kind: "prime", Prime: &PrimePlan{q, e}}
 }
 func dagAuth(t *testing.T, f, x string, epoch int) AuthorityPlan {
 	t.Helper()
@@ -59,7 +59,7 @@ func dagAuth(t *testing.T, f, x string, epoch int) AuthorityPlan {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return AuthorityPlan{"dag", nil, &IntegerDAGPlan{q, e}}
+	return AuthorityPlan{Kind: "dag", DAG: &IntegerDAGPlan{q, e}}
 }
 func mustReserve(t *testing.T, d string, p AuthorityPlan, until int) GrantView {
 	t.Helper()
@@ -275,7 +275,7 @@ func TestAuthorityRealExecution(t *testing.T) {
 	d := authRoot(t, authSettings("dag-demo", "prime-demo"))
 	q := sampleRequest()
 	e := mustPlan(t, q)
-	p := AuthorityPlan{"prime", &PrimePlan{q, e}, nil}
+	p := AuthorityPlan{Kind: "prime", Prime: &PrimePlan{q, e}}
 	v := mustReserve(t, d, p, 10)
 	_, err := reserveAuthority(d, dagAuth(t, "dag-demo", "dag-exec-1", 1), 10, nil)
 	mustErr(t, err, "AUTH_CAPACITY")

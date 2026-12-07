@@ -13,23 +13,25 @@ type AdoptRef struct {
 	EvidenceSHA string `json:"evidence_sha256"`
 }
 type AttemptEvent struct {
-	Index  int         `json:"index"`
-	ID     string      `json:"id"`
-	PID    int         `json:"pid"`
-	Prime  *Reply      `json:"prime"`
-	DAG    *DAGReceipt `json:"dag"`
-	Source *AdoptRef   `json:"source"`
-	Reason string      `json:"reason"`
+	Index  int            `json:"index"`
+	ID     string         `json:"id"`
+	PID    int            `json:"pid"`
+	Prime  *Reply         `json:"prime"`
+	DAG    *DAGReceipt    `json:"dag"`
+	Matrix *MatrixReceipt `json:"matrix,omitempty"`
+	Source *AdoptRef      `json:"source"`
+	Reason string         `json:"reason"`
 }
 type AttemptEntry struct {
-	Index  int         `json:"index"`
-	ID     string      `json:"id"`
-	State  string      `json:"state"`
-	PID    int         `json:"pid"`
-	Prime  *Reply      `json:"prime"`
-	DAG    *DAGReceipt `json:"dag"`
-	Source *AdoptRef   `json:"source"`
-	Reason string      `json:"reason"`
+	Index  int            `json:"index"`
+	ID     string         `json:"id"`
+	State  string         `json:"state"`
+	PID    int            `json:"pid"`
+	Prime  *Reply         `json:"prime"`
+	DAG    *DAGReceipt    `json:"dag"`
+	Matrix *MatrixReceipt `json:"matrix,omitempty"`
+	Source *AdoptRef      `json:"source"`
+	Reason string         `json:"reason"`
 }
 type JournalProof struct {
 	Index       int       `json:"index"`
@@ -39,20 +41,23 @@ type JournalProof struct {
 	Source      *AdoptRef `json:"source"`
 }
 type JournalResultBody struct {
-	Grant     string         `json:"grant"`
-	Envelope  string         `json:"envelope_digest"`
-	Fence     ExecutionFence `json:"fence"`
-	Field     string         `json:"field"`
-	Epoch     int            `json:"epoch"`
-	Execution string         `json:"execution"`
-	Kind      string         `json:"kind"`
-	Evidence  string         `json:"evidence"`
-	Bitmap    []byte         `json:"bitmap"`
-	BitmapSHA string         `json:"bitmap_sha256"`
-	Count     int            `json:"count"`
-	Sum       int64          `json:"sum"`
-	Outputs   []DAGOutput    `json:"outputs"`
-	Proofs    []JournalProof `json:"proofs"`
+	Grant      string         `json:"grant"`
+	Envelope   string         `json:"envelope_digest"`
+	Fence      ExecutionFence `json:"fence"`
+	Field      string         `json:"field"`
+	Epoch      int            `json:"epoch"`
+	Execution  string         `json:"execution"`
+	Kind       string         `json:"kind"`
+	Evidence   string         `json:"evidence"`
+	Bitmap     []byte         `json:"bitmap"`
+	BitmapSHA  string         `json:"bitmap_sha256"`
+	Count      int            `json:"count"`
+	Sum        int64          `json:"sum"`
+	Outputs    []DAGOutput    `json:"outputs"`
+	Proofs     []JournalProof `json:"proofs"`
+	MatrixN    int            `json:"matrix_n,omitempty"`
+	MatrixData []byte         `json:"matrix_data,omitempty"`
+	MatrixSHA  string         `json:"matrix_sha256,omitempty"`
 }
 type JournalResult struct {
 	Body   JournalResultBody `json:"body"`
@@ -63,6 +68,10 @@ func initialAttempts(r Reservation) []AttemptEntry {
 	a := []AttemptEntry{}
 	if r.Plan.Kind == "prime" {
 		for i, j := range r.Plan.Prime.Envelope.Body.Jobs {
+			a = append(a, AttemptEntry{Index: i, ID: j.Attempt, State: "PENDING"})
+		}
+	} else if r.Plan.Kind == "matrix" {
+		for i, j := range r.Plan.Matrix.Envelope.Body.Jobs {
 			a = append(a, AttemptEntry{Index: i, ID: j.Attempt, State: "PENDING"})
 		}
 	} else {
@@ -114,6 +123,11 @@ func adoptionSource(s *authorityState, r Reservation, a AdoptRef) (*AttemptEntry
 		j := r.Plan.Prime.Envelope.Body.Jobs[a.Index]
 		if src.Prime == nil || src.Prime.Job.Lo != j.Lo || src.Prime.Job.Hi != j.Hi || src.Prime.Job.Shard != j.Shard {
 			return nil, fmt.Errorf("ADOPT_RANGE")
+		}
+	} else if r.Plan.Kind == "matrix" {
+		j := r.Plan.Matrix.Envelope.Body.Jobs[a.Index]
+		if src.Matrix == nil || src.Matrix.Job.Lo != j.Lo || src.Matrix.Job.Hi != j.Hi || src.Matrix.Job.Shard != j.Shard {
+			return nil, fmt.Errorf("ADOPT_MATRIX_RANGE")
 		}
 	} else {
 		j := r.Plan.DAG.Envelope.Body.Jobs[a.Index]
@@ -181,7 +195,7 @@ func applyAttempt(s *authorityState, a AuthorityEvent) error {
 		return fmt.Errorf("ATTEMPT_ID")
 	}
 	target := adoptionFor(r, x.Index)
-	empty := x.Prime == nil && x.DAG == nil && x.Source == nil && x.Reason == ""
+	empty := x.Prime == nil && x.DAG == nil && x.Matrix == nil && x.Source == nil && x.Reason == ""
 	switch a.Kind {
 	case "INTENT":
 		if target != nil || row.State != "PENDING" || x.PID != 0 || !empty {
@@ -200,15 +214,23 @@ func applyAttempt(s *authorityState, a AuthorityEvent) error {
 		}
 		if r.Plan.Kind == "prime" {
 			p := r.Plan.Prime
-			if x.Prime == nil || x.DAG != nil {
+			if x.Prime == nil || x.DAG != nil || x.Matrix != nil {
 				return fmt.Errorf("ATTEMPT_KIND")
 			}
 			if err := checkReply(p.Envelope, p.Envelope.Body.Jobs[x.Index], *x.Prime, x.PID, reference(p.Request.N)); err != nil {
 				return err
 			}
+		} else if r.Plan.Kind == "matrix" {
+			p := r.Plan.Matrix
+			if x.Matrix == nil || x.Prime != nil || x.DAG != nil {
+				return fmt.Errorf("ATTEMPT_KIND")
+			}
+			if err := checkMatrixReceipt(p, p.Envelope.Body.Jobs[x.Index], *x.Matrix, x.PID); err != nil {
+				return err
+			}
 		} else {
 			p := r.Plan.DAG
-			if x.DAG == nil || x.Prime != nil {
+			if x.DAG == nil || x.Prime != nil || x.Matrix != nil {
 				return fmt.Errorf("ATTEMPT_KIND")
 			}
 			j := p.Envelope.Body.Jobs[x.Index]
@@ -227,15 +249,16 @@ func applyAttempt(s *authorityState, a AuthorityEvent) error {
 		row.State = "VERIFIED"
 		row.Prime = x.Prime
 		row.DAG = x.DAG
+		row.Matrix = x.Matrix
 	case "ATTEMPT_FAILED":
-		if target != nil || (row.State != "INTENT" && row.State != "CLAIMED") || x.Prime != nil || x.DAG != nil || x.Source != nil || x.Reason != "SUPERVISED_FAILURE" || x.PID < 0 || (row.PID > 0 && x.PID != row.PID) {
+		if target != nil || (row.State != "INTENT" && row.State != "CLAIMED") || x.Prime != nil || x.DAG != nil || x.Matrix != nil || x.Source != nil || x.Reason != "SUPERVISED_FAILURE" || x.PID < 0 || (row.PID > 0 && x.PID != row.PID) {
 			return fmt.Errorf("ATTEMPT_FAILURE")
 		}
 		row.State = "FAILED"
 		row.PID = x.PID
 		row.Reason = x.Reason
 	case "ADOPT":
-		if target == nil || row.State != "PENDING" || x.Source == nil || *x.Source != *target || x.PID != 0 || x.Prime != nil || x.DAG != nil || x.Reason != "" {
+		if target == nil || row.State != "PENDING" || x.Source == nil || *x.Source != *target || x.PID != 0 || x.Prime != nil || x.DAG != nil || x.Matrix != nil || x.Reason != "" {
 			return fmt.Errorf("ATTEMPT_ADOPT")
 		}
 		src, err := adoptionSource(s, r, *target)
@@ -246,6 +269,12 @@ func applyAttempt(s *authorityState, a AuthorityEvent) error {
 			j := r.Plan.Prime.Envelope.Body.Jobs[x.Index]
 			if !bytes.Equal(src.Prime.Bitmap, reference(r.Plan.Prime.Request.N)[j.Lo:j.Hi]) {
 				return fmt.Errorf("ADOPT_VALUE")
+			}
+		} else if r.Plan.Kind == "matrix" {
+			p := r.Plan.Matrix
+			j := p.Envelope.Body.Jobs[x.Index]
+			if src.Matrix == nil || src.Matrix.DataSHA != digest(src.Matrix.Data) || !bytes.Equal(src.Matrix.Data, matrixAuthorityRows(p.Request, j.Lo, j.Hi, true)) {
+				return fmt.Errorf("ADOPT_MATRIX_VALUE")
 			}
 		} else {
 			p := r.Plan.DAG
@@ -271,6 +300,7 @@ func applyAttempt(s *authorityState, a AuthorityEvent) error {
 		row.Source = x.Source
 		row.Prime = src.Prime
 		row.DAG = src.DAG // original receipt, never a new PID/receipt
+		row.Matrix = src.Matrix
 	default:
 		return fmt.Errorf("ATTEMPT_EVENT_KIND")
 	}
@@ -296,6 +326,21 @@ func makeJournalResult(e *AuthorityEntry) (*JournalResult, error) {
 		}
 		b.BitmapSHA = digest(b.Bitmap)
 		b.Count, b.Sum = totals(b.Bitmap)
+	} else if r.Plan.Kind == "matrix" {
+		p := r.Plan.Matrix
+		b.MatrixN = p.Request.N
+		b.MatrixData = make([]byte, 8*p.Request.N*p.Request.N)
+		for i, a := range e.Attempts {
+			j := p.Envelope.Body.Jobs[i]
+			if a.Matrix == nil || len(a.Matrix.Data) != 8*p.Request.N*(j.Hi-j.Lo) {
+				return nil, fmt.Errorf("JOURNAL_MATRIX_COVERAGE")
+			}
+			copy(b.MatrixData[8*p.Request.N*j.Lo:8*p.Request.N*j.Hi], a.Matrix.Data)
+		}
+		if !bytes.Equal(b.MatrixData, matrixAuthorityRows(p.Request, 0, p.Request.N, true)) {
+			return nil, fmt.Errorf("JOURNAL_MATRIX_CONTENT")
+		}
+		b.MatrixSHA = digest(b.MatrixData)
 	} else {
 		v := journalValues(e)
 		ref, err := dagOracle(r.Plan.DAG.Request.Graph)

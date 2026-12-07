@@ -233,7 +233,7 @@ func TestFencePermitAndIdentity(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer ss.file.Close()
-	w := FencedWork{root, g.Grant, ss.fence, &WorkerRequest{p.Prime.Envelope, p.Prime.Envelope.Body.Jobs[0]}, nil}
+	w := FencedWork{Root: root, Grant: g.Grant, Fence: ss.fence, Prime: &WorkerRequest{p.Prime.Envelope, p.Prime.Envelope.Body.Jobs[0]}}
 	if _, err = fencedWorker(w, ss.file); err != nil {
 		t.Fatal(err)
 	}

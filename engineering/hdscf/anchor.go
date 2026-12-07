@@ -323,7 +323,7 @@ func managedScope(root string, c AuthorityConfig) error {
 // Explicit allowlist for the managed executable, not an OS security sandbox.
 func managedCommand(s string) bool {
 	switch s {
-	case "authority-anchor-reconcile", "authority-journal-plan-prime", "authority-journal-plan-dag", "authority-journal-suggest", "authority-journal-reserve", "authority-journal-run", "authority-journal-inspect", "authority-journal-verify", "authority-journal-worker", "authority-status", "authority-tick", "authority-cancel", "authority-fence", "authority-recover", "authority-export", "authority-checkpoint", "authority-verify-checkpoint", "verify", "dag-verify":
+	case "authority-anchor-reconcile", "authority-journal-plan-prime", "authority-journal-plan-dag", "authority-journal-plan-matrix", "authority-journal-choose-matrix", "authority-journal-suggest", "authority-journal-reserve", "authority-journal-run", "authority-journal-inspect", "authority-journal-verify", "authority-journal-worker", "authority-status", "authority-tick", "authority-cancel", "authority-fence", "authority-recover", "authority-export", "authority-checkpoint", "authority-verify-checkpoint", "verify", "dag-verify":
 		return true
 	}
 	return false

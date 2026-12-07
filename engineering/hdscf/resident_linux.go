@@ -70,7 +70,7 @@ func residentLoop(in io.Reader, out io.Writer, f *os.File, hook func(int, Fenced
 		}
 		if i == 0 {
 			first = w
-		} else if w.Root != first.Root || w.Grant != first.Grant || w.Fence != first.Fence || (w.Prime == nil) != (first.Prime == nil) {
+		} else if w.Root != first.Root || w.Grant != first.Grant || w.Fence != first.Fence || (w.Prime == nil) != (first.Prime == nil) || (w.DAG == nil) != (first.DAG == nil) || (w.Matrix == nil) != (first.Matrix == nil) {
 			return fmt.Errorf("RESIDENT_SCOPE")
 		}
 		// A v3 worker must not become a resident writer. Check under the normal locks.

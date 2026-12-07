@@ -18,6 +18,9 @@ func journalWork(root string, e *AuthorityEntry, i int) (FencedWork, error) {
 	if r.Plan.Kind == "prime" {
 		p := r.Plan.Prime
 		w.Prime = &WorkerRequest{p.Envelope, p.Envelope.Body.Jobs[i]}
+	} else if r.Plan.Kind == "matrix" {
+		p := r.Plan.Matrix
+		w.Matrix = &MatrixWork{p.Envelope, p.Envelope.Body.Jobs[i]}
 	} else {
 		p := r.Plan.DAG
 		j := p.Envelope.Body.Jobs[i]
@@ -66,6 +69,12 @@ func journalWorkerFor(w FencedWork, f *os.File, hook func(string), proto string)
 			return out, err
 		}
 		out.Prime = &r
+	} else if w.Matrix != nil {
+		r, err := matrixAuthorityWorker(*w.Matrix)
+		if err != nil {
+			return out, err
+		}
+		out.Matrix = &r
 	} else {
 		r, err := dagWorker(*w.DAG)
 		if err != nil {
@@ -212,7 +221,7 @@ func runJournalMode(ctx context.Context, root, g string, b authorityChildSpec, h
 		}
 		if le == nil {
 			// Bind reply to actual OS child PID; reducer also compares to durable CLAIM.
-			le = journalEvent(ss, "VERIFIED", AttemptEvent{Index: i, ID: row.ID, PID: pid, Prime: v.Prime, DAG: v.DAG}, stage("VERIFIED"))
+			le = journalEvent(ss, "VERIFIED", AttemptEvent{Index: i, ID: row.ID, PID: pid, Prime: v.Prime, DAG: v.DAG, Matrix: v.Matrix}, stage("VERIFIED"))
 		}
 		if le != nil {
 			// Do not invent a failed-attempt record if Wait is uncertain or the authority has fenced it.

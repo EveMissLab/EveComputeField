@@ -71,9 +71,10 @@ type IntegerDAGPlan struct {
 	Envelope DAGEnvelope `json:"envelope"`
 }
 type AuthorityPlan struct {
-	Kind  string          `json:"kind"`
-	Prime *PrimePlan      `json:"prime"`
-	DAG   *IntegerDAGPlan `json:"dag"`
+	Kind   string          `json:"kind"`
+	Prime  *PrimePlan      `json:"prime"`
+	DAG    *IntegerDAGPlan `json:"dag"`
+	Matrix *MatrixPlan     `json:"matrix,omitempty"`
 }
 type Reservation struct {
 	Grant          string        `json:"grant"`
@@ -242,7 +243,7 @@ func authorityReservation(c AuthorityConfig, seq int, p AuthorityPlan, until int
 	var phases int
 	switch p.Kind {
 	case "prime":
-		if p.Prime == nil || p.DAG != nil {
+		if p.Prime == nil || p.DAG != nil || p.Matrix != nil {
 			return r, fmt.Errorf("AUTH_PLAN_KIND")
 		}
 		q, e := p.Prime.Request, p.Prime.Envelope
@@ -257,7 +258,7 @@ func authorityReservation(c AuthorityConfig, seq int, p AuthorityPlan, until int
 		claims = e.Body.Claims
 		phases = e.Body.Phases
 	case "dag":
-		if p.DAG == nil || p.Prime != nil {
+		if p.DAG == nil || p.Prime != nil || p.Matrix != nil {
 			return r, fmt.Errorf("AUTH_PLAN_KIND")
 		}
 		q, e := p.DAG.Request, p.DAG.Envelope
@@ -269,6 +270,18 @@ func authorityReservation(c AuthorityConfig, seq int, p AuthorityPlan, until int
 			Contract string
 			Graph    DAGGraph
 		}{q.Contract, q.Graph}))
+		claims = e.Body.Claims
+		phases = e.Body.Phases
+	case "matrix":
+		if c.Protocol != anchoredAuthorityProtocol || p.Matrix == nil || p.Prime != nil || p.DAG != nil {
+			return r, fmt.Errorf("AUTH_MATRIX_V4_REQUIRED")
+		}
+		q, e := p.Matrix.Request, p.Matrix.Envelope
+		if err := BindMatrix(q, e); err != nil {
+			return r, err
+		}
+		r.Field, r.Epoch, r.Execution, r.EnvelopeDigest, r.Charge = q.Field, q.Epoch, q.Execution, e.Digest, e.Body.Charges.Total
+		r.Semantic = matrixSemantic(q)
 		claims = e.Body.Claims
 		phases = e.Body.Phases
 	default:

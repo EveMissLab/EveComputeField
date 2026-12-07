@@ -10,6 +10,27 @@ import (
 
 func journalCLI(args []string) error {
 	switch {
+	case len(args) == 3 && args[0] == "authority-journal-plan-matrix":
+		var q MatrixRequest
+		if err := readFile(args[1], &q); err != nil {
+			return err
+		}
+		e, err := BuildMatrix(q)
+		if err != nil {
+			return err
+		}
+		return writeNew(args[2], AuthorityPlan{Kind: "matrix", Matrix: &MatrixPlan{q, e}})
+	case len(args) == 3 && args[0] == "authority-journal-choose-matrix":
+		var q MatrixChoice
+		if err := readFile(args[1], &q); err != nil {
+			return err
+		}
+		r, err := ChooseMatrix(q)
+		if err != nil {
+			return err
+		}
+		return writeNew(args[2], r)
+
 	case len(args) == 1 && args[0] == "authority-journal-resident-worker":
 		if managedOnly {
 			return fmt.Errorf("MANAGED_ENTRY_DENIED")

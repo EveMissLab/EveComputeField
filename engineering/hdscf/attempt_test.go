@@ -480,7 +480,7 @@ func TestJournalAttemptNegative(t *testing.T) {
 	if err = journalEvent(ss, "INTENT", intent, nil); err == nil {
 		t.Fatal("duplicate intent")
 	}
-	w := FencedWork{root, g.Grant, ss.fence, &WorkerRequest{p.Prime.Envelope, p.Prime.Envelope.Body.Jobs[0]}, nil}
+	w := FencedWork{Root: root, Grant: g.Grant, Fence: ss.fence, Prime: &WorkerRequest{p.Prime.Envelope, p.Prime.Envelope.Body.Jobs[0]}}
 	bad := copyJSON(w)
 	bad.Prime.Job.Attempt = "other"
 	if err = journalClaim(bad, ss.file, nil); err == nil {
