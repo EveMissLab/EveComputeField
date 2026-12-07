@@ -15,9 +15,17 @@ import (
 const authorityProtocol = "hdscf-local-authority/v1"
 const fencedAuthorityProtocol = "hdscf-local-authority/v2"
 const journalAuthorityProtocol = "hdscf-local-authority/v3"
+const anchoredAuthorityProtocol = "hdscf-local-authority/v4"
+
+func isJournalProtocol(p string) bool {
+	return p == journalAuthorityProtocol || p == anchoredAuthorityProtocol
+}
+func matchesProtocol(actual, requested string) bool {
+	return actual == requested || requested == journalAuthorityProtocol && actual == anchoredAuthorityProtocol
+}
 
 func isFencedProtocol(p string) bool {
-	return p == fencedAuthorityProtocol || p == journalAuthorityProtocol
+	return p == fencedAuthorityProtocol || isJournalProtocol(p)
 }
 
 const maxAuthorityRecords = 512
@@ -51,6 +59,7 @@ type AuthorityConfig struct {
 	Protocol string            `json:"protocol"`
 	ID       string            `json:"id"`
 	Settings AuthoritySettings `json:"settings"`
+	Anchor   *AnchorBinding    `json:"anchor,omitempty"`
 }
 
 type PrimePlan struct {
@@ -160,6 +169,9 @@ func goodAuthorityConfig(c AuthorityConfig) bool {
 	if err != nil || len(b) != 16 || hex.EncodeToString(b) != c.ID || (c.Protocol != authorityProtocol && !isFencedProtocol(c.Protocol)) {
 		return false
 	}
+	if (c.Protocol == anchoredAuthorityProtocol) != (c.Anchor != nil) || c.Anchor != nil && !validAnchorBinding(*c.Anchor) {
+		return false
+	}
 	s := c.Settings
 	u := s.Capacity
 	if u.Workers < 1 || u.Workers > 4 || u.IPC < 1 || u.IPC > 4 || u.Ports < 0 || u.Ports > 8 || u.RetainedBytes < 1 || u.RetainedBytes > maxN || s.Budget < 0 || s.Budget > 1000000 || len(s.Fields) < 1 || len(s.Fields) > maxAuthorityGrants {
@@ -185,7 +197,10 @@ func initAuthorityProtocol(root string, settings AuthoritySettings, proto string
 	if _, err := rand.Read(nonce[:]); err != nil {
 		return err
 	}
-	c := AuthorityConfig{proto, hex.EncodeToString(nonce[:]), settings}
+	c := AuthorityConfig{Protocol: proto, ID: hex.EncodeToString(nonce[:]), Settings: settings}
+	return createAuthorityRoot(root, c)
+}
+func createAuthorityRoot(root string, c AuthorityConfig) error {
 	if !goodAuthorityConfig(c) {
 		return fmt.Errorf("AUTH_CONFIG_INVALID")
 	}
@@ -404,7 +419,7 @@ func validateCompletion(e *AuthorityEntry, c *AuthorityCompletion, now int) erro
 
 // applyAuthority validates an entire event before mutating state. Replay uses the same reducer.
 func applyAuthority(s *authorityState, a AuthorityEvent) error {
-	if s.Config.Protocol == journalAuthorityProtocol && a.Attempt != nil {
+	if isJournalProtocol(s.Config.Protocol) && a.Attempt != nil {
 		return applyAttempt(s, a)
 	}
 	if a.Attempt != nil {
@@ -426,7 +441,7 @@ func applyAuthority(s *authorityState, a AuthorityEvent) error {
 		if err != nil {
 			return err
 		}
-		if s.Config.Protocol == journalAuthorityProtocol {
+		if isJournalProtocol(s.Config.Protocol) {
 			if err := validateAdopt(s, *r); err != nil {
 				return err
 			}
@@ -467,7 +482,7 @@ func applyAuthority(s *authorityState, a AuthorityEvent) error {
 		}
 		s.Spent += r.Charge
 		v := AuthorityEntry{Reservation: *r, State: "RESERVED"}
-		if s.Config.Protocol == journalAuthorityProtocol {
+		if isJournalProtocol(s.Config.Protocol) {
 			v.Attempts = initialAttempts(*r)
 		}
 		s.Entries = append(s.Entries, v)
@@ -583,7 +598,7 @@ func replayAuthority(root string) (*authorityState, error) {
 		}
 		s.Seq = r.Body.Seq
 		s.Head = r.Digest
-		if c.Protocol == journalAuthorityProtocol && s.Seq+journalHeadroom(s) > maxAuthorityRecords {
+		if isJournalProtocol(c.Protocol) && s.Seq+journalHeadroom(s) > maxAuthorityRecords {
 			return nil, fmt.Errorf("JOURNAL_HEADROOM")
 		}
 	}
@@ -593,13 +608,16 @@ func replayAuthority(root string) (*authorityState, error) {
 // Publication uses a synced temp file, create-only link, then directory fsync.
 // Hooks exist only for internal fault-injection tests. A pending temp is not a commit.
 func publishAuthority(root string, r AuthorityRecord, hook func(string)) error {
+	return publishValue(root, recordName(r.Body.Seq), r, hook)
+}
+func publishValue(root, name string, value any, hook func(string)) error {
 	f, err := os.CreateTemp(root, ".pending-")
 	if err != nil {
 		return err
 	}
 	tmp := f.Name()
 	defer os.Remove(tmp)
-	b := canonical(r)
+	b := canonical(value)
 	n, err := f.Write(b)
 	if err == nil && n != len(b) {
 		err = io.ErrShortWrite
@@ -617,7 +635,7 @@ func publishAuthority(root string, r AuthorityRecord, hook func(string)) error {
 	if hook != nil {
 		hook("BEFORE_LINK")
 	}
-	if err = os.Link(tmp, filepath.Join(root, recordName(r.Body.Seq))); err != nil {
+	if err = os.Link(tmp, filepath.Join(root, name)); err != nil {
 		return err
 	}
 	if hook != nil {
@@ -632,7 +650,7 @@ func publishAuthority(root string, r AuthorityRecord, hook func(string)) error {
 	return nil
 }
 func appendAuthority(root string, s *authorityState, a AuthorityEvent, hook func(string)) error {
-	if s.Config.Protocol == journalAuthorityProtocol {
+	if isJournalProtocol(s.Config.Protocol) {
 		return appendJournalAuthority(root, s, a, hook)
 	}
 	if s.Seq >= maxAuthorityRecords {
@@ -675,6 +693,9 @@ func appendAuthority(root string, s *authorityState, a AuthorityEvent, hook func
 	return nil
 }
 func withAuthority(root string, f func(*authorityState) error) error {
+	return withAuthorityMode(root, false, f)
+}
+func withAuthorityMode(root string, repair bool, f func(*authorityState) error) error {
 	unlock, err := lockAuthority(root)
 	if err != nil {
 		return err
@@ -683,6 +704,24 @@ func withAuthority(root string, f func(*authorityState) error) error {
 	s, err := replayAuthority(root)
 	if err != nil {
 		return err
+	}
+	if managedOnly {
+		if err = managedScope(root, s.Config); err != nil {
+			return err
+		}
+	}
+	if s.Config.Protocol == anchoredAuthorityProtocol {
+		unlockAnchor, err := lockBoundAnchor(root, s.Config)
+		if err != nil {
+			return err
+		}
+		defer unlockAnchor()
+		s, err = checkAnchor(root, s, repair)
+		if err != nil {
+			return err
+		}
+	} else if repair {
+		return fmt.Errorf("ANCHOR_V4_REQUIRED")
 	}
 	// A previous caller may have died after link but before directory sync.
 	// Make the visible, valid journal durable before returning its state or using it.
@@ -694,7 +733,7 @@ func withAuthority(root string, f func(*authorityState) error) error {
 func reserveAuthority(root string, p AuthorityPlan, until int, hook func(string)) (GrantView, error) {
 	var v GrantView
 	err := withAuthority(root, func(s *authorityState) error {
-		if s.Config.Protocol == journalAuthorityProtocol {
+		if isJournalProtocol(s.Config.Protocol) {
 			return fmt.Errorf("JOURNAL_USE_RESERVE")
 		}
 		r, err := authorityReservation(s.Config, s.Seq+1, p, until)

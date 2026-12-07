@@ -92,7 +92,7 @@ func startFencedFor(root, g, proto string, hook func(string)) (*fenceSession, er
 	var ss *fenceSession
 	err := withAuthority(root, func(s *authorityState) error {
 		e := s.entry(g)
-		if s.Config.Protocol != proto || e == nil || e.State != "RESERVED" || s.Tick >= e.Reservation.Until {
+		if !matchesProtocol(s.Config.Protocol, proto) || e == nil || e.State != "RESERVED" || s.Tick >= e.Reservation.Until {
 			return fmt.Errorf("FENCE_START_STATE")
 		}
 		r := e.Reservation
@@ -162,7 +162,7 @@ func fencePermitFor(root, g string, x ExecutionFence, f *os.File, proto string) 
 }
 func permitLocked(s *authorityState, root, g string, x ExecutionFence, f *os.File, proto string) (*AuthorityEntry, error) {
 	e := s.entry(g)
-	if s.Config.Protocol != proto || e == nil || e.State != "ACTIVE" || e.Fence == nil || *e.Fence != x || s.Tick >= e.Reservation.Until {
+	if !matchesProtocol(s.Config.Protocol, proto) || e == nil || e.State != "ACTIVE" || e.Fence == nil || *e.Fence != x || s.Tick >= e.Reservation.Until {
 		return nil, fmt.Errorf("FENCE_NOT_ACTIVE")
 	}
 	if err := checkFenceFile(f, s.Config, e.Reservation, x); err != nil {

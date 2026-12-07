@@ -677,7 +677,7 @@ func TestAuthorityCompletionIntegrity(t *testing.T) {
 }
 func TestAuthorityJournalHeadroom(t *testing.T) {
 	// In-memory reducer boundary only: no forged disk history or real reservation.
-	c := AuthorityConfig{authorityProtocol, strings.Repeat("a", 32), authSettings("a")}
+	c := AuthorityConfig{Protocol: authorityProtocol, ID: strings.Repeat("a", 32), Settings: authSettings("a")}
 	s := &authorityState{Config: c, Seq: maxAuthorityRecords - 2, Head: "test", Entries: []AuthorityEntry{}}
 	p := primeAuth(t, "a", "x", 1, 64, 1, 1)
 	r, e := authorityReservation(c, s.Seq+1, p, 10)

@@ -57,6 +57,15 @@ func run(q Request, e Envelope, path string) error {
 	return nil
 }
 func cli(args []string) error {
+	if managedOnly && (len(args) == 0 || !managedCommand(args[0])) {
+		return fmt.Errorf("MANAGED_ENTRY_DENIED")
+	}
+	if managedOnly && !managedConfigured() {
+		return fmt.Errorf("MANAGED_UNPROVISIONED")
+	}
+	if len(args) > 0 && strings.HasPrefix(args[0], "authority-anchor-") {
+		return anchorCLI(args)
+	}
 	if len(args) > 0 && strings.HasPrefix(args[0], "authority-") {
 		return authorityCLI(args)
 	}

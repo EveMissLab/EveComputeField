@@ -88,7 +88,7 @@ func journalCLI(args []string) error {
 	case len(args) == 4 && args[0] == "authority-journal-inspect":
 		return withAuthority(args[1], func(s *authorityState) error {
 			e := s.entry(args[2])
-			if s.Config.Protocol != journalAuthorityProtocol || e == nil {
+			if !isJournalProtocol(s.Config.Protocol) || e == nil {
 				return fmt.Errorf("JOURNAL_GRANT")
 			}
 			return writeNew(args[3], e)

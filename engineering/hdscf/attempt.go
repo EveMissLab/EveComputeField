@@ -391,7 +391,13 @@ func appendJournalAuthority(root string, s *authorityState, a AuthorityEvent, ho
 	if s.Seq+1+journalHeadroom(&next) > maxAuthorityRecords {
 		return fmt.Errorf("JOURNAL_HEADROOM")
 	}
-	if err := publishAuthority(root, r, hook); err != nil {
+	publish := publishAuthority
+	if s.Config.Protocol == anchoredAuthorityProtocol {
+		publish = func(root string, r AuthorityRecord, hook func(string)) error {
+			return publishAnchored(root, s.Config, r, hook)
+		}
+	}
+	if err := publish(root, r, hook); err != nil {
 		return err
 	}
 	next.Seq = r.Body.Seq
@@ -402,7 +408,7 @@ func appendJournalAuthority(root string, s *authorityState, a AuthorityEvent, ho
 func reserveJournal(root string, p AuthorityPlan, until int, ad []AdoptRef) (GrantView, error) {
 	var v GrantView
 	err := withAuthority(root, func(s *authorityState) error {
-		if s.Config.Protocol != journalAuthorityProtocol {
+		if !isJournalProtocol(s.Config.Protocol) {
 			return fmt.Errorf("JOURNAL_PROTOCOL")
 		}
 		r, err := authorityReservation(s.Config, s.Seq+1, p, until)
@@ -430,7 +436,7 @@ func reserveJournal(root string, p AuthorityPlan, until int, ad []AdoptRef) (Gra
 func suggestJournal(root string, p AuthorityPlan) ([]AdoptRef, error) {
 	ad := []AdoptRef{}
 	err := withAuthority(root, func(s *authorityState) error {
-		if s.Config.Protocol != journalAuthorityProtocol {
+		if !isJournalProtocol(s.Config.Protocol) {
 			return fmt.Errorf("JOURNAL_PROTOCOL")
 		}
 		r, err := authorityReservation(s.Config, s.Seq+1, p, s.Tick+1)
