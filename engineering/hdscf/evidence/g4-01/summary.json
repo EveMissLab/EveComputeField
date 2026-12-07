@@ -1,0 +1,98 @@
+{
+  "status": "PASS_IN_LOCAL_INTENT_SCOPE",
+  "parent_commit": "af6f6df7772254fe21e32d25346c42f8a0a7300d",
+  "parent_zip_sha256": "1843715efee2a2b644a1f39ee65376d58f0d894b648e5de97aa4dce2d1c693f4",
+  "parent_manifest_checks": 4016,
+  "parent_evidence_unchanged": 3943,
+  "tests": {
+    "default": {
+      "run": 633,
+      "pass": 609,
+      "skip": 24
+    },
+    "combined": {
+      "run": 652,
+      "pass": 631,
+      "skip": 21
+    },
+    "race": {
+      "run": 652,
+      "pass": 631,
+      "skip": 21
+    }
+  },
+  "new_combined_pass": 69,
+  "finite_menu_cases": 4050,
+  "clarification_invalid_limit_cases": 27,
+  "rehash_decision_mutations": 17,
+  "authority_preflight_subtests": 10,
+  "concurrent_approval_calls": 12,
+  "concurrent_approval_success": 1,
+  "canonical_controls": 4,
+  "managed": {
+    "commands": 41,
+    "expected_rejections": 12,
+    "workers": 16,
+    "transactions": 57,
+    "spent": 76,
+    "held": {
+      "workers": 0,
+      "ipc": 0,
+      "ports": 0,
+      "retained_bytes": 0
+    },
+    "results": [
+      {
+        "kind": "prime",
+        "digest": "544097c72d7253ee6e00d5cb765b077a0e53b572321b8a0c0047c6832fcfc060",
+        "launched": 4,
+        "charge": 17,
+        "independent_oracle": true
+      },
+      {
+        "kind": "dag",
+        "digest": "bbdb19bba1a6f9577d619442a5900013eed03631aa71d9bef71d933c5e29a140",
+        "launched": 8,
+        "charge": 41,
+        "independent_oracle": true
+      },
+      {
+        "kind": "matrix",
+        "digest": "ba6f68f601557ebcef45a3e843013e8191cb05071218cf4cc7862fbf41a64640",
+        "launched": 4,
+        "charge": 18,
+        "independent_oracle": true
+      }
+    ]
+  },
+  "model_calls": 0,
+  "race_initial_interrupted": true,
+  "race_final_partitions": 8,
+  "race_top_level": 135,
+  "scope": "v4 local, typed bounded intents, serial menu, no enforced physical upper bounds, no model backend; existing trusted direct plan entry remains; intent/decision files external to authority journal; no external deployment",
+  "go_version": "go version go1.23.2 linux/amd64",
+  "build_sha256": {
+    "default": "ba61edd29a5ad0a3354ae5222ecd3bfbc86cfeeec58c622bea5668dbf7a508fb",
+    "combined": "b125c49c0f4e6e432478442e0fc3f073429f9b84dee8fe6fa041903d9fabf2da",
+    "managed": "325f006b9f555f5f383d87b369fafc0a992228a7db3d64906b6c2e788d19cd5e"
+  },
+  "vet": [
+    "default",
+    "combined",
+    "managed"
+  ],
+  "source_sha256": {
+    "intent.go": "f7b08702a6ce2eb5864da8fb67bd247bb1a44cf5a929f3d52dadb4ceb9b34890",
+    "intent_test.go": "cd88cb384c538eaa2e6dfbd38f7c190efd839205d29c7ceb2bd5fdf559c57e86",
+    "attempt_cli.go": "ef12b685f04fa77e9c7f3fdc251629bb09a375fb760af288f2f7f914d705e2fe",
+    "anchor.go": "a1aeda56dd0e60d73f4721da9c87c1c2e160b9c7cb38e18d23ffe4196301c401",
+    "g4_intent_managed_smoke.py": "1d922d91b546c2345b6cb77a98b440282dbe2e54744f8303c5085dfcbe6f86de",
+    "G4-01.md": "877f029849d3179cde1f46b342831509f3f9522d3ec4def0f44589d7fc5a2d37"
+  },
+  "parent_changed_files": [
+    "README.md",
+    "anchor.go",
+    "attempt_cli.go"
+  ],
+  "parent_unchanged": 4013
+}

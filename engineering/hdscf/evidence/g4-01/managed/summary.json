@@ -1,0 +1,148 @@
+{
+  "status": "PASS_IN_LOCAL_SCOPE",
+  "commands": 41,
+  "expected_rejections": 12,
+  "authority": {
+    "authority": "064600ec5b428215a9c9f942cd201afe",
+    "seq": 57,
+    "head": "a131bcbb9955893988252290c19b2d0d949fd061ba687fca9e755a591824ff3c",
+    "tick": 0,
+    "capacity": {
+      "workers": 4,
+      "ipc": 4,
+      "ports": 8,
+      "retained_bytes": 1000000
+    },
+    "held": {
+      "workers": 0,
+      "ipc": 0,
+      "ports": 0,
+      "retained_bytes": 0
+    },
+    "budget": 200,
+    "spent": 76,
+    "field_spent": [
+      {
+        "field": "dag",
+        "spent": 41,
+        "limit": 100
+      },
+      {
+        "field": "matrix",
+        "spent": 18,
+        "limit": 100
+      },
+      {
+        "field": "prime",
+        "spent": 17,
+        "limit": 100
+      }
+    ],
+    "grants": [
+      {
+        "grant": "064600ec5b428215a9c9f942cd201afe:000001",
+        "field": "prime",
+        "epoch": 1,
+        "execution": "prime-exec",
+        "kind": "prime",
+        "state": "SUCCEEDED",
+        "peak": {
+          "workers": 1,
+          "ipc": 1,
+          "ports": 0,
+          "retained_bytes": 1000
+        },
+        "charge": 17,
+        "until": 100,
+        "result_digest": "544097c72d7253ee6e00d5cb765b077a0e53b572321b8a0c0047c6832fcfc060",
+        "reason": "",
+        "launched": 4,
+        "reaped": 4,
+        "fence": {
+          "token": "e71956952a40d5f182f29703e6fbd8750c6cbd6f1f854b0a0448c73407113cc6",
+          "device": 27,
+          "inode": 1072988,
+          "start_seq": 2
+        }
+      },
+      {
+        "grant": "064600ec5b428215a9c9f942cd201afe:000016",
+        "field": "dag",
+        "epoch": 1,
+        "execution": "dag-exec",
+        "kind": "dag",
+        "state": "SUCCEEDED",
+        "peak": {
+          "workers": 1,
+          "ipc": 1,
+          "ports": 2,
+          "retained_bytes": 2064
+        },
+        "charge": 41,
+        "until": 100,
+        "result_digest": "bbdb19bba1a6f9577d619442a5900013eed03631aa71d9bef71d933c5e29a140",
+        "reason": "",
+        "launched": 8,
+        "reaped": 8,
+        "fence": {
+          "token": "4024dd7429844a1351c3810f94ae4007c167fd9293b881a9ea4fbd392c739b83",
+          "device": 27,
+          "inode": 1072927,
+          "start_seq": 17
+        }
+      },
+      {
+        "grant": "064600ec5b428215a9c9f942cd201afe:000043",
+        "field": "matrix",
+        "epoch": 1,
+        "execution": "matrix-exec",
+        "kind": "matrix",
+        "state": "SUCCEEDED",
+        "peak": {
+          "workers": 1,
+          "ipc": 1,
+          "ports": 0,
+          "retained_bytes": 8192
+        },
+        "charge": 18,
+        "until": 100,
+        "result_digest": "ba6f68f601557ebcef45a3e843013e8191cb05071218cf4cc7862fbf41a64640",
+        "reason": "",
+        "launched": 4,
+        "reaped": 4,
+        "fence": {
+          "token": "73c456611ded7b6a13f7101db0f147a047445997076091d3ec76c38f4f25b066",
+          "device": 27,
+          "inode": 1072821,
+          "start_seq": 44
+        }
+      }
+    ]
+  },
+  "managed_binary_sha256": "ae04fd12a204a8f975ed95ad4b678b1058b693e817e38c6cfca662c930565769",
+  "results": [
+    {
+      "kind": "prime",
+      "digest": "544097c72d7253ee6e00d5cb765b077a0e53b572321b8a0c0047c6832fcfc060",
+      "launched": 4,
+      "charge": 17,
+      "independent_oracle": true
+    },
+    {
+      "kind": "dag",
+      "digest": "bbdb19bba1a6f9577d619442a5900013eed03631aa71d9bef71d933c5e29a140",
+      "launched": 8,
+      "charge": 41,
+      "independent_oracle": true
+    },
+    {
+      "kind": "matrix",
+      "digest": "ba6f68f601557ebcef45a3e843013e8191cb05071218cf4cc7862fbf41a64640",
+      "launched": 4,
+      "charge": 18,
+      "independent_oracle": true
+    }
+  ],
+  "model_calls": 0,
+  "snapshot_warning": "original paths/inodes not live; evidence only"
+}

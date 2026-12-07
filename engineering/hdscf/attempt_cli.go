@@ -10,6 +10,30 @@ import (
 
 func journalCLI(args []string) error {
 	switch {
+	case len(args) == 4 && args[0] == "authority-journal-intent-preview":
+		var i ComputeIntent
+		if err := readFile(args[2], &i); err != nil {
+			return err
+		}
+		d, err := previewIntent(args[1], i)
+		if err != nil {
+			return err
+		}
+		return writeNew(args[3], d)
+	case len(args) == 4 && args[0] == "authority-journal-intent-reserve":
+		var i ComputeIntent
+		var d IntentDecision
+		if err := readFile(args[2], &i); err != nil {
+			return err
+		}
+		if err := readFile(args[3], &d); err != nil {
+			return err
+		}
+		v, err := reserveIntent(args[1], i, d)
+		if err == nil {
+			fmt.Println(string(canonical(v)))
+		}
+		return err
 	case len(args) == 3 && args[0] == "authority-journal-plan-matrix":
 		var q MatrixRequest
 		if err := readFile(args[1], &q); err != nil {

@@ -1,0 +1,1 @@
+{"protocol":"hdscf-bounded-intent/v1","field":"matrix","epoch":1,"execution":"hard","kind":"matrix","output":"full-int64-le-matrix","prime":null,"dag":null,"matrix":{"n":32,"seed_a":0,"seed_b":901},"limits":{"max_workers":4,"max_phases":11,"max_items_per_attempt":8,"all_in_budget":100,"until_tick":100,"max_wall_ns":1000000000000,"max_cpu_ns":0},"reuse":"previous-fresh"}

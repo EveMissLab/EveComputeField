@@ -1,0 +1,42 @@
+{
+  "groups": [
+    {
+      "name": "race-00.jsonl",
+      "test_regex": "^(TestAnchorGenesisAndManagedAllowlist|TestAnchorCrashHelper|TestAnchorNineCrashWindows|TestAnchorDivergence|TestAnchorRealExecutionAndAdopt|TestAnchorVerifiedCrashRecovery|TestAnchorConcurrentReserve|TestAnchorControlCrashHelper|TestAnchorControlPending|TestAnchorLiveOrphan|TestAnchorManagedScope|TestAnchorInvalidPending|TestAnchorPairedRollbackBoundary|TestJournalWorkerHelper|TestJournalCoordinatorHelper|TestJournalNormalAndAdopt|TestJournalRealCrashWindows|TestJournalClaimCrash)$"
+    },
+    {
+      "name": "race-01.jsonl",
+      "test_regex": "^(TestJournalFenceOrExpiry|TestJournalRejectBadReply|TestJournalAdoptNegative|TestJournalAttemptNegative|TestJournalAllAdoptAndNoRecursiveAdopt|TestJournalRehashedReplay|TestJournalHeadroomDurable|TestJournalSharedAuthority|TestAuthorityCapacityAndBudget|TestAuthorityEnvelopeAndIdentity|TestAuthorityExpiryAndUncertainRelease|TestAuthorityRealExecution|TestAuthorityRealFailure|TestAuthorityConcurrentGoroutines|TestAuthorityProcessHelper|TestAuthorityProcessCompetition|TestAuthorityActualCrashWindows|TestAuthorityJournalCorruption)$"
+    },
+    {
+      "name": "race-02.jsonl",
+      "test_regex": "^(TestAuthorityCompletionIntegrity|TestAuthorityJournalHeadroom|TestAuthorityConfigValidation|TestAuthorityOfflineHistoricalPIDBoundary|TestAuthorityGateWorker|TestAuthorityConcurrentLiveProcesses|TestAuthorityProcessBudgetCompetition|TestAuthorityRollbackAndRootBoundary|TestDAGWorkerHelper|TestDAGRealExecution|TestDAGRealFailure|TestDAGConfigSelection|TestDAGInvalidGraphs|TestDAGEnvelopeMutations|TestDAGWorkerInputMutations|TestDAGResultMutations|TestDAGLiveReplyFailure|TestDAGCancelled)$"
+    },
+    {
+      "name": "race-03.jsonl",
+      "test_regex": "^(TestDAGExtreme|TestDAGFiniteMenu|TestDAGCanonicalWire|TestEnvelopeMutations|TestBudgetAndDomain|TestCanonicalWire|TestFinitePartitions|TestWorkerHelper|TestRealExecution|TestRealChildFailure|TestReplyMutations|TestResultMutations|TestCancelledBeforeDispatch|TestFencedWorkerHelper|TestFencedCoordinatorHelper|TestFencedNormalAndFailure|TestFencePermitAndIdentity|TestActualOrphanFence)$"
+    },
+    {
+      "name": "race-04.jsonl",
+      "test_regex": "^(TestFencedCrashWindows|TestFenceFileReplacement|TestFenceCheckpoint|TestLegacyAuthorityNoRecovery|TestFencedHeadroom|TestFencedLiveFinishAndExpiry|TestG3Trial|TestOptGrainTrial|TestMatrixWorkerHelper|TestMatrixBoundedOracle|TestG3MatrixTrial|TestOptExactPrefix|TestOptWarmMutation|TestOptBatchAtomic|TestOptBatchReal|TestOptBatchCrashWindows|TestG3ResidentTrial|TestIntentFiniteMenu)$"
+    },
+    {
+      "name": "race-05.jsonl",
+      "test_regex": "^(TestIntentClarificationAndInvalid|TestIntentDecisionTamper|TestIntentAuthorityPreflight|TestIntentConcurrentApproval|TestIntentRealThreeContracts|TestIntentFailureAndAdoption|TestIntentCanonicalAndManaged|TestMatrixContractFinite|TestMatrixEnvelopeControls|TestMatrixWorkerReceiptControls|TestMatrixChoice|TestMatrixAuthorityWorkerHelper|TestMatrixAuthorityComplete|TestMatrixSharedAuthorityAndBudget|TestMatrixFailureAdopt|TestMatrixBadWorker|TestMatrixCoordinatorHelper|TestMatrixCoordinatorRecovery)$"
+    },
+    {
+      "name": "race-06.jsonl",
+      "test_regex": "^(TestMatrixFinishTamper|TestMatrixAuthorityBench|TestRecoveryCoordinator|TestTwoCoordinatorProcesses|TestAdoptRejectBeforeLaunch|TestFieldBudgetAndAlreadyComplete|TestDiskCorruption|TestResultLineageTampering|TestUnknownTerminationQuarantine|TestConcurrentNextLock|TestAllAdoptNoLaunch|TestImmutablePublication|TestAbandonedCoordinator|TestAttemptWavePrefix|TestFieldEnvelopeCLI|TestResidentWorkerHelper|TestResidentFrame|TestResidentComplete)$"
+    },
+    {
+      "name": "race-07.jsonl",
+      "test_regex": "^(TestResidentFailureAndAdopt|TestResidentFenceAndExpiry|TestResidentWrongPID|TestResidentRejectV3|TestResidentCompletionTamper|TestResidentCoordinatorHelper|TestResidentOrphan|TestResidentAllAdopt|TestResidentStreamScope)$"
+    }
+  ],
+  "test_counts": {
+    "run": 652,
+    "pass": 631,
+    "skip": 21
+  },
+  "top_level": 135
+}

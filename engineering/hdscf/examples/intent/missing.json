@@ -1,0 +1,1 @@
+{"protocol":"hdscf-bounded-intent/v1","field":"prime","epoch":1,"execution":"missing","kind":"prime","output":"full-bitmap","prime":{"n":1000},"dag":null,"matrix":null,"limits":{"max_workers":4,"max_phases":11,"max_items_per_attempt":250,"all_in_budget":null,"until_tick":100,"max_wall_ns":0,"max_cpu_ns":0},"reuse":"previous-fresh"}
