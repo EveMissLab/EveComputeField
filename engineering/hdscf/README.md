@@ -75,7 +75,8 @@ GitHub 內 `evidence/summary.json` 保存本次摘要及來源校驗；完整離
 | G3-03 | 高計算量本機矩陣、冷重播與同 grant 常駐 | PASS_IN_LOCAL_EXPERIMENT_SCOPE（見 [G3-03.md](G3-03.md)） |
 | G3-04 | 高計算量契約正式接合與最小充分構成決策 | PASS_IN_LOCAL_MATRIX_INTEGRATION_SCOPE（見 [G3-04.md](G3-04.md)） |
 | G4-01 | 受限意圖轉譯、P/F/U 最小配置、快照核准 | PASS_IN_LOCAL_INTENT_SCOPE（見 [G4-01.md](G4-01.md)） |
-| G4-02 | 候選規劃器介入、提案隔離與有限升級 | NEXT；不解除 G1/G2 外部部署阻斷 |
+| G4-02 | 候選規劃器介入、提案隔離與有限升級 | PASS_IN_LOCAL_PROPOSAL_SCOPE（見 [G4-02.md](G4-02.md)） |
+| G4-03 | 故障後有限再介入與持久規劃配額 | NEXT；不解除 G1/G2 外部部署阻斷 |
 | G3–G8 | 完整基準、真實模型、授權雙主機、GPU、能力與長期驗收 | 依原研究門檻 |
 
 所有外部資源調用仍由 G1/G2 阻斷；本輪不改原 Runtime、不採購、不開服務。

@@ -115,6 +115,7 @@ type AuthorityEvent struct {
 	Fence      *ExecutionFence      `json:"fence,omitempty"`
 	Attempt    *AttemptEvent        `json:"attempt,omitempty"`
 	Batch      []AttemptEvent       `json:"adopt_batch,omitempty"`
+	Proposal   *ProposalProof       `json:"proposal_approval,omitempty"`
 }
 type AuthorityRecordBody struct {
 	Authority string         `json:"authority"`
@@ -132,6 +133,7 @@ type AuthorityEntry struct {
 	Completion  *AuthorityCompletion `json:"completion"`
 	Fence       *ExecutionFence      `json:"fence,omitempty"`
 	Attempts    []AttemptEntry       `json:"attempts,omitempty"`
+	Proposal    *ProposalProof       `json:"proposal_approval,omitempty"`
 }
 type authorityState struct {
 	Config           AuthorityConfig
@@ -443,6 +445,14 @@ func validateCompletion(e *AuthorityEntry, c *AuthorityCompletion, now int) erro
 
 // applyAuthority validates an entire event before mutating state. Replay uses the same reducer.
 func applyAuthority(s *authorityState, a AuthorityEvent) error {
+	if a.Proposal != nil {
+		if s.Config.Protocol != anchoredAuthorityProtocol || a.Kind != "RESERVE" || a.Reserve == nil || a.Attempt != nil || a.Batch != nil || a.Fence != nil {
+			return fmt.Errorf("PROPOSAL_EVENT_SCOPE")
+		}
+		if err := checkProposalProof(s, *a.Proposal, *a.Reserve); err != nil {
+			return err
+		}
+	}
 	if a.Kind == "ADOPT_BATCH" || a.Batch != nil {
 		return applyAdoptBatch(s, a)
 	}
@@ -508,7 +518,7 @@ func applyAuthority(s *authorityState, a AuthorityEvent) error {
 			return fmt.Errorf("AUTH_CAPACITY")
 		}
 		s.Spent += r.Charge
-		v := AuthorityEntry{Reservation: *r, State: "RESERVED"}
+		v := AuthorityEntry{Reservation: *r, State: "RESERVED", Proposal: a.Proposal}
 		if isJournalProtocol(s.Config.Protocol) {
 			v.Attempts = initialAttempts(*r)
 		}

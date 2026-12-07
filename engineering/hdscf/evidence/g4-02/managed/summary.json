@@ -1,0 +1,155 @@
+{
+  "status": "PASS_IN_LOCAL_PROPOSAL_SCOPE",
+  "commands": 56,
+  "expected_rejections": 9,
+  "successful_stub_evaluations": 4,
+  "noninvoking_routes": 6,
+  "pure_route_calls": 1,
+  "model_calls": 0,
+  "proof_records": 3,
+  "authority": {
+    "authority": "cfef037a1691193f07aad0a27f254947",
+    "seq": 58,
+    "head": "6a87f9e2961851ccf132be3f983e257b2c8b6e3bc00aaecc604e3802f99d63de",
+    "tick": 1,
+    "capacity": {
+      "workers": 4,
+      "ipc": 4,
+      "ports": 8,
+      "retained_bytes": 1000000
+    },
+    "held": {
+      "workers": 0,
+      "ipc": 0,
+      "ports": 0,
+      "retained_bytes": 0
+    },
+    "budget": 200,
+    "spent": 76,
+    "field_spent": [
+      {
+        "field": "dag",
+        "spent": 41,
+        "limit": 100
+      },
+      {
+        "field": "matrix",
+        "spent": 18,
+        "limit": 100
+      },
+      {
+        "field": "prime",
+        "spent": 17,
+        "limit": 100
+      }
+    ],
+    "grants": [
+      {
+        "grant": "cfef037a1691193f07aad0a27f254947:000002",
+        "field": "prime",
+        "epoch": 1,
+        "execution": "prime-exec",
+        "kind": "prime",
+        "state": "SUCCEEDED",
+        "peak": {
+          "workers": 1,
+          "ipc": 1,
+          "ports": 0,
+          "retained_bytes": 1000
+        },
+        "charge": 17,
+        "until": 100,
+        "result_digest": "22caed86fcf2efe50d97aed93ba58c5443f9d5dea1a0d119d1d5fe33c7c37bc8",
+        "reason": "",
+        "launched": 4,
+        "reaped": 4,
+        "fence": {
+          "token": "ff465497358372df8fa18dc0231d1bf4934c4051e534c84d890ecae8c256e168",
+          "device": 27,
+          "inode": 1179698,
+          "start_seq": 3
+        }
+      },
+      {
+        "grant": "cfef037a1691193f07aad0a27f254947:000017",
+        "field": "dag",
+        "epoch": 1,
+        "execution": "dag-exec",
+        "kind": "dag",
+        "state": "SUCCEEDED",
+        "peak": {
+          "workers": 1,
+          "ipc": 1,
+          "ports": 2,
+          "retained_bytes": 2064
+        },
+        "charge": 41,
+        "until": 100,
+        "result_digest": "1fee8d3139b72fca22b47eae7fb13d799bb9857534fdf65ac3c80639016474e1",
+        "reason": "",
+        "launched": 8,
+        "reaped": 8,
+        "fence": {
+          "token": "af337096c06a9b1ea35dd73a96c2054f388824e7841a98a013b958720a6a35ca",
+          "device": 27,
+          "inode": 1179858,
+          "start_seq": 18
+        }
+      },
+      {
+        "grant": "cfef037a1691193f07aad0a27f254947:000044",
+        "field": "matrix",
+        "epoch": 1,
+        "execution": "matrix-exec",
+        "kind": "matrix",
+        "state": "SUCCEEDED",
+        "peak": {
+          "workers": 1,
+          "ipc": 1,
+          "ports": 0,
+          "retained_bytes": 8192
+        },
+        "charge": 18,
+        "until": 100,
+        "result_digest": "9fadd1f0f8bb0962ebd7ead8b293d4a94aa2215c15c411eb1812d9f8cf7dd7d0",
+        "reason": "",
+        "launched": 4,
+        "reaped": 4,
+        "fence": {
+          "token": "01e30c2c83139f56029f725c6adbb81a52f8cfcb0e866eb08cba1d8d557a3021",
+          "device": 27,
+          "inode": 1181250,
+          "start_seq": 45
+        }
+      }
+    ]
+  },
+  "managed_binary_sha256": "e366d5d66de9846a4bddef5cb8877a4d1e1e62f74b9ff3bf3af6f34c9288660d",
+  "results": [
+    {
+      "kind": "prime",
+      "digest": "22caed86fcf2efe50d97aed93ba58c5443f9d5dea1a0d119d1d5fe33c7c37bc8",
+      "launched": 4,
+      "reaped": 4,
+      "charge": 17,
+      "independent_oracle": true
+    },
+    {
+      "kind": "dag",
+      "digest": "1fee8d3139b72fca22b47eae7fb13d799bb9857534fdf65ac3c80639016474e1",
+      "launched": 8,
+      "reaped": 8,
+      "charge": 41,
+      "independent_oracle": true
+    },
+    {
+      "kind": "matrix",
+      "digest": "9fadd1f0f8bb0962ebd7ead8b293d4a94aa2215c15c411eb1812d9f8cf7dd7d0",
+      "launched": 4,
+      "reaped": 4,
+      "charge": 18,
+      "independent_oracle": true
+    }
+  ],
+  "snapshot_warning": "original paths/inodes not live; evidence only"
+}

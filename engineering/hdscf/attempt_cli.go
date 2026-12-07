@@ -10,6 +10,60 @@ import (
 
 func journalCLI(args []string) error {
 	switch {
+	case len(args) == 1 && args[0] == "authority-journal-proposal-stub":
+		return proposalWorkerIO(os.Stdin, os.Stdout)
+	case len(args) == 5 && (args[0] == "authority-journal-proposal-route" || args[0] == "authority-journal-proposal-evaluate"):
+		var i ComputeIntent
+		var p ProposalPolicy
+		if err := readFile(args[2], &i); err != nil {
+			return err
+		}
+		if err := readFile(args[3], &p); err != nil {
+			return err
+		}
+		var r ProposalReport
+		var err error
+		if args[0] == "authority-journal-proposal-route" {
+			r, err = previewProposal(args[1], i, p)
+		} else {
+			b, e := productionProposalChild()
+			if e != nil {
+				return e
+			}
+			r, err = evaluateProposal(context.Background(), args[1], i, p, b)
+		}
+		if err != nil {
+			return err
+		}
+		return writeNew(args[4], r)
+	case len(args) == 7 && args[0] == "authority-journal-proposal-review":
+		var i ComputeIntent
+		var p ProposalPolicy
+		var t ProposalTicket
+		var r ProposalReply
+		for j, v := range []any{&i, &p, &t, &r} {
+			if err := readFile(args[j+2], v); err != nil {
+				return err
+			}
+		}
+		out, err := reviewProposalAt(args[1], i, p, t, r)
+		if err != nil {
+			return err
+		}
+		return writeNew(args[6], out)
+	case len(args) == 6 && args[0] == "authority-journal-proposal-reserve":
+		var p ProposalProof
+		for j, v := range []any{&p.Original, &p.Policy, &p.Report, &p.Approval} {
+			if err := readFile(args[j+2], v); err != nil {
+				return err
+			}
+		}
+		v, err := reserveProposal(args[1], p, nil)
+		if err == nil {
+			fmt.Println(string(canonical(v)))
+		}
+		return err
+
 	case len(args) == 4 && args[0] == "authority-journal-intent-preview":
 		var i ComputeIntent
 		if err := readFile(args[2], &i); err != nil {

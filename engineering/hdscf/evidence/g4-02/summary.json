@@ -1,0 +1,103 @@
+{
+  "status": "PASS_IN_LOCAL_PROPOSAL_SCOPE",
+  "parent_commit": "ae77e0569df9cde6f82dc23fa9898bc813e5a170",
+  "parent_zip_sha256": "21a41f0f21b2520a53b899ebf8c37d5a5de0923c7ea554171480dea13813e3cf",
+  "parent_manifest_checks": 4244,
+  "parent_evidence_unchanged": 4162,
+  "changed_parent_files": [
+    "README.md",
+    "anchor.go",
+    "attempt_cli.go",
+    "authority.go"
+  ],
+  "tests": {
+    "default": {
+      "run": 717,
+      "pass": 691,
+      "skip": 26,
+      "fail": 0
+    },
+    "combined": {
+      "run": 736,
+      "pass": 713,
+      "skip": 23,
+      "fail": 0
+    },
+    "proposal": {
+      "run": 84,
+      "pass": 82,
+      "skip": 2,
+      "fail": 0
+    },
+    "race": {
+      "run": 736,
+      "pass": 713,
+      "skip": 23,
+      "fail": 0
+    }
+  },
+  "race_top_level": 147,
+  "race_groups": 9,
+  "new_combined_pass": 82,
+  "route_no_launch_table_cases": 17,
+  "child_cases": 9,
+  "child_negative_cases": 8,
+  "ticket_reply_mutations": 14,
+  "wire_extra_or_duplicate_cases": 5,
+  "approval_mutations": 15,
+  "concurrent_approval_calls": 12,
+  "concurrent_approval_success": 1,
+  "actual_crash_windows": 9,
+  "managed": {
+    "commands": 56,
+    "expected_rejections": 9,
+    "successful_stub_evaluations": 4,
+    "noninvoking_routes": 6,
+    "pure_route_calls": 1,
+    "proposal_approval_records": 3,
+    "transactions": 58,
+    "launched": 16,
+    "reaped": 16,
+    "spent_synthetic": 76,
+    "held": {
+      "workers": 0,
+      "ipc": 0,
+      "ports": 0,
+      "retained_bytes": 0
+    },
+    "independent_oracle": true
+  },
+  "model_calls": 0,
+  "vet_build": {
+    "default": "PASS",
+    "combined": "PASS",
+    "managed": "PASS"
+  },
+  "limits": {
+    "max_calls_per_evaluate": 1,
+    "timeout_ms_max": 2000,
+    "ticket_reply_max_bytes": 8192,
+    "stderr_max_bytes": 4096,
+    "wait_delay_ms": 100
+  },
+  "known_limits": [
+    "one-shot call bound not durable aggregate quota",
+    "fixed same-UID trusted stub, no OS sandbox or arbitrary code provider",
+    "no authenticated approval or model provenance",
+    "paired rewrite may remove optional proof; legacy direct reserve remains",
+    "old W0 reserve not durable full intent",
+    "no new performance, physical costs or network model evaluation",
+    "G1/G2 external deployment blocking, root runtime not tested"
+  ],
+  "correction": "first-proposal.jsonl retains failed helper flag parsing; inserted -- separator and reran all suites",
+  "source_sha256": {
+    "proposal.go": "0b2adb0a36c92dd426291ae794251fe28e8c7e7507ed4bd009087b5e8ac93f57",
+    "proposal_test.go": "ac7a40c9367d30aa74157f451f4b2a20f96665332939367e150be55f73345a98",
+    "authority.go": "126c57591fb0dc66864120a395eb1150c6c7cfe71ed088d4012bbbe6c98939e1",
+    "attempt_cli.go": "0b54b467d43f37cca15eddc4042d0a6521d555a0f704eefeb0fb14bcef14b288",
+    "anchor.go": "af9c377d801110fcd08d4645fa06c21767609deb9c41446fa154b332e8a0a1cd",
+    "g4_proposal_managed_smoke.py": "4a64ece5e9f56a33e66c76018d6413b3a0e9791a37e2b08adccdf854923574aa",
+    "G4-02.md": "c8ff0014bb26f9d65a990265763401ff33a78d18cabad24d7220905c1f65539f",
+    "README.md": "5539e1d033bc3840b510c815b93c0543ab1269750d46f709735ad5d5901c22d4"
+  }
+}
