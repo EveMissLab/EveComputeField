@@ -1,0 +1,408 @@
+{
+  "main": [
+    {
+      "n": 0,
+      "total": 8787,
+      "counts": {
+        "timing": 6336,
+        "optimizer": 1664,
+        "gates": 324,
+        "interval": 441,
+        "scenario": 10,
+        "invalid": 12
+      }
+    },
+    {
+      "n": 1,
+      "total": 9534,
+      "counts": {
+        "graphs": 52,
+        "partitions": 1916,
+        "negative": 16,
+        "affine": 7020,
+        "permutation": 512,
+        "scenarios": 5,
+        "invalid": 13
+      }
+    },
+    {
+      "n": 2,
+      "total": 6022,
+      "counts": {
+        "alias": 7,
+        "placement": 4980,
+        "enumeration": 384,
+        "permutation": 384,
+        "tri": 243,
+        "scenarios": 12,
+        "invalid": 12
+      }
+    },
+    {
+      "n": 3,
+      "total": 3320,
+      "counts": {
+        "schedule": 1350,
+        "routes": 972,
+        "gates": 243,
+        "barrier": 729,
+        "scenario": 11,
+        "invalid": 15
+      }
+    },
+    {
+      "n": 4,
+      "total": 915,
+      "counts": {
+        "exact": 216,
+        "pareto": 216,
+        "monotonic": 216,
+        "gates": 243,
+        "scenarios": 16,
+        "invalid": 8
+      }
+    },
+    {
+      "n": 5,
+      "total": 8628,
+      "counts": {
+        "orders": 36,
+        "capacity": 90,
+        "mutations": 22,
+        "traces": 256,
+        "events": 8192,
+        "scenarios": 18,
+        "invalid": 14
+      }
+    },
+    {
+      "n": 6,
+      "total": 115,
+      "counts": {
+        "crashReplay": 69,
+        "deliveryOrder": 8,
+        "identity": 20,
+        "scenarios": 11,
+        "invalid": 7
+      }
+    },
+    {
+      "n": 7,
+      "total": 8917,
+      "counts": {
+        "dag": 513,
+        "receiptOrder": 537,
+        "coverage": 16,
+        "negative": 12,
+        "reuse": 22,
+        "interval": 2610,
+        "concrete": 5120,
+        "policy": 24,
+        "risk": 53,
+        "invalid": 10
+      }
+    },
+    {
+      "n": 8,
+      "total": 2791,
+      "counts": {
+        "menu": 1728,
+        "gate": 729,
+        "economics": 297,
+        "registry": 6,
+        "scope": 12,
+        "lifecycle": 14,
+        "invalid": 5
+      }
+    },
+    {
+      "n": 9,
+      "total": 1151,
+      "counts": {
+        "menu": 243,
+        "search": 648,
+        "delta": 225,
+        "holds": 12,
+        "settlement": 7,
+        "scenarios": 10,
+        "invalid": 6
+      }
+    }
+  ],
+  "total": 50180,
+  "cross": [
+    {
+      "n": 2,
+      "groups": 6,
+      "cutPorts": 3,
+      "wan": 3,
+      "status": "FEASIBLE_IN_MODEL"
+    },
+    {
+      "n": 3,
+      "groups": 6,
+      "scope": "direct simultaneous synthetic communication projection only"
+    },
+    {
+      "n": 4,
+      "groups": 7,
+      "splitTime": 5,
+      "splitCost": 7,
+      "ports": 3,
+      "lan": 3,
+      "fusedTime": 4,
+      "scope": "pinned 01 semantics; 02 static resource fixture; 03 direct communication only"
+    },
+    {
+      "n": 5,
+      "groups": 4,
+      "resources": 8,
+      "authorities": [
+        "a",
+        "b",
+        "s"
+      ],
+      "time": 6,
+      "cost": 8,
+      "worstBudget": 10,
+      "peaks": {
+        "slot-a": 1,
+        "slot-b": 1,
+        "mem-a": 2,
+        "mem-b": 2,
+        "buf-a": 1,
+        "buf-b": 1,
+        "power": 2,
+        "wire": 1
+      },
+      "scope": "fixed 04 plan; slot vectors and synthetic authority registry"
+    },
+    {
+      "n": 6,
+      "groups": 4,
+      "workerClosedBeforeShared": true,
+      "remainingSharedBeforeItsProof": 1,
+      "parentClosed": "CLOSED",
+      "verifiedArtifacts": 1,
+      "scope": "synthetic projection; separate shared-authority proof; not an execution adapter"
+    },
+    {
+      "n": 7,
+      "groups": 5,
+      "exactGraph": [
+        "15",
+        "5"
+      ],
+      "crossEpoch": "6",
+      "reused": 1,
+      "auditClass": "AUDITED",
+      "missPpmUpper": 250000,
+      "fullUnitAudit": "EXACT_IN_SCOPE"
+    },
+    {
+      "n": 8,
+      "placements": 36,
+      "econ": 12,
+      "evidence": 2,
+      "groups": 50,
+      "scope": "fixed 04 fixture, 07 evidence gate, AIDCC-10 economic arithmetic"
+    },
+    {
+      "n": 9,
+      "odiip": 81,
+      "car": 1,
+      "lifetime": 1,
+      "recipe": 1,
+      "groups": 84,
+      "x02": {
+        "raw": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "low": [
+          0,
+          1
+        ],
+        "remaining": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "backfillBefore": 1,
+        "backfillAfter": 0
+      }
+    }
+  ],
+  "crossTotal": 166,
+  "formatCount": 15,
+  "probes": {
+    "groups": 8,
+    "loweringPositive": 1,
+    "items": [
+      {
+        "name": "omitted-claim",
+        "parentAccepted": true,
+        "guardRejected": true
+      },
+      {
+        "name": "understated-charge",
+        "parentAccepted": true,
+        "guardRejected": true
+      },
+      {
+        "name": "shifted-vector",
+        "parentAccepted": true,
+        "guardRejected": true
+      },
+      {
+        "name": "node-order-lowering",
+        "sourceAccepted": true,
+        "targetRejected": true,
+        "explicitTopoProjectionAccepted": true
+      },
+      {
+        "name": "execution-budget-not-all-in",
+        "executionCap": 4,
+        "planningCost": 2,
+        "fieldCommitted": 6
+      },
+      {
+        "name": "result-label-not-content",
+        "flagAccepted": true,
+        "outputStored": false
+      },
+      {
+        "name": "worker-close-not-all-authorities",
+        "sharedHeld": 1
+      },
+      {
+        "name": "baseline-and-joint-proof",
+        "peakVsKeep": 5,
+        "peakVsODIIP": -4,
+        "jointVsODIIP": 1
+      }
+    ]
+  },
+  "sourcePins": [
+    {
+      "key": "h0",
+      "repository_full_name": "EveMissLab/EveComputeField",
+      "path": "research/HDSCF/HDSCF-00.md",
+      "ref": "b41d5280cd5240eccf258e32b737fadee86b9e30",
+      "sha": "e9e5abf6f5acb6260185a964bedf9b5beaf19fcf"
+    },
+    {
+      "key": "h1",
+      "repository_full_name": "EveMissLab/EveComputeField",
+      "path": "research/HDSCF/HDSCF-01.md",
+      "ref": "b41d5280cd5240eccf258e32b737fadee86b9e30",
+      "sha": "8e3093607e04b418d7fd166850434ebc6ccc976d"
+    },
+    {
+      "key": "h2",
+      "repository_full_name": "EveMissLab/EveComputeField",
+      "path": "research/HDSCF/HDSCF-02.md",
+      "ref": "b41d5280cd5240eccf258e32b737fadee86b9e30",
+      "sha": "451a47cae43d20545ac77a758872180ae04eadee"
+    },
+    {
+      "key": "h3",
+      "repository_full_name": "EveMissLab/EveComputeField",
+      "path": "research/HDSCF/HDSCF-03.md",
+      "ref": "b41d5280cd5240eccf258e32b737fadee86b9e30",
+      "sha": "dd45e132ac9cc6ba5d0511a9e71777df6ebc0046"
+    },
+    {
+      "key": "h4",
+      "repository_full_name": "EveMissLab/EveComputeField",
+      "path": "research/HDSCF/HDSCF-04.md",
+      "ref": "b41d5280cd5240eccf258e32b737fadee86b9e30",
+      "sha": "3b98de384fc7ba667ced2c8c24f9c05e20820871"
+    },
+    {
+      "key": "h5",
+      "repository_full_name": "EveMissLab/EveComputeField",
+      "path": "research/HDSCF/HDSCF-05.md",
+      "ref": "b41d5280cd5240eccf258e32b737fadee86b9e30",
+      "sha": "7f29b29981c9e1357b54b9b426a07bc28af7c29a"
+    },
+    {
+      "key": "h6",
+      "repository_full_name": "EveMissLab/EveComputeField",
+      "path": "research/HDSCF/HDSCF-06.md",
+      "ref": "b41d5280cd5240eccf258e32b737fadee86b9e30",
+      "sha": "bdc52664f983999bfb65ba94b0c0b66d966f7b55"
+    },
+    {
+      "key": "h7",
+      "repository_full_name": "EveMissLab/EveComputeField",
+      "path": "research/HDSCF/HDSCF-07.md",
+      "ref": "b41d5280cd5240eccf258e32b737fadee86b9e30",
+      "sha": "3b98dad2f54b7d45ef5a18f8bd842542bbbf3072"
+    },
+    {
+      "key": "h8",
+      "repository_full_name": "EveMissLab/EveComputeField",
+      "path": "research/HDSCF/HDSCF-08.md",
+      "ref": "b41d5280cd5240eccf258e32b737fadee86b9e30",
+      "sha": "d76f5a1766c76edc10f3b7e4e6b172cddd2a0e0b"
+    },
+    {
+      "key": "h9",
+      "repository_full_name": "EveMissLab/EveComputeField",
+      "path": "research/HDSCF/HDSCF-09.md",
+      "ref": "b41d5280cd5240eccf258e32b737fadee86b9e30",
+      "sha": "55bf41a580d04d743375d3fecd17b4f8bd99ba2e"
+    },
+    {
+      "key": "h10",
+      "repository_full_name": "EveMissLab/EveComputeField",
+      "path": "research/HDSCF/HDSCF-10.md",
+      "ref": "b41d5280cd5240eccf258e32b737fadee86b9e30",
+      "sha": "970d10b446fa84d237b20b94dace5c7866c2aa02"
+    },
+    {
+      "key": "a8",
+      "repository_full_name": "EveMissLab/EveComputeField",
+      "path": "research/AIDCC/AIDCC-08.md",
+      "ref": "b52fc0845c8fde0d30cd093864dcd3150713e4c1",
+      "sha": "55172b7a97f2e00b6af91a51cd4060f36e1364d1"
+    },
+    {
+      "key": "a10",
+      "repository_full_name": "EveMissLab/EveComputeField",
+      "path": "research/AIDCC/AIDCC-10.md",
+      "ref": "b52fc0845c8fde0d30cd093864dcd3150713e4c1",
+      "sha": "3c94a481b2303acca7c0b4e6c612bfcbf317882c"
+    },
+    {
+      "key": "s6",
+      "repository_full_name": "EveMissLab/Frontier-Scaling-Lab",
+      "path": "docs/sdieb/SDIEB-06.md",
+      "ref": "a65346cd0a637f0433fa6e6b9801b7efe94630f6",
+      "sha": "de06b59ac89098bdd4525c0f4d3af65ea833dd30"
+    },
+    {
+      "key": "s7",
+      "repository_full_name": "EveMissLab/Frontier-Scaling-Lab",
+      "path": "docs/sdieb/SDIEB-07.md",
+      "ref": "a65346cd0a637f0433fa6e6b9801b7efe94630f6",
+      "sha": "2f3ce262d277a0066772e9ff466b0b764481a290"
+    }
+  ],
+  "local": {
+    "scope": "separate actual Go replay and caller-boundary probes; see HDSCF-11.md and local archive",
+    "replaySamples": 300,
+    "originalFormalSamples": 300,
+    "pilotSamples": 300,
+    "goInterfaceNegative": 10,
+    "goGuardPositive": 3
+  }
+}
