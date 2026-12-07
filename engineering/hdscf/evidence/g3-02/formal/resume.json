@@ -1,0 +1,8 @@
+{
+  "block": 19,
+  "retained_valid_rows": 313,
+  "next_ordinal": 9,
+  "interrupted_directory": "19-09-prime-v4-baseline-0",
+  "reason": "outer container call timeout; no complete trial.json; previous completed rows retained",
+  "resume_source_sha256": "54ecf89454265dcc2ea2583f598007267f6bcf559fb8ea550baefef171472cee"
+}

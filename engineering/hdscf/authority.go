@@ -106,6 +106,7 @@ type AuthorityEvent struct {
 	Completion *AuthorityCompletion `json:"completion"`
 	Fence      *ExecutionFence      `json:"fence,omitempty"`
 	Attempt    *AttemptEvent        `json:"attempt,omitempty"`
+	Batch      []AttemptEvent       `json:"adopt_batch,omitempty"`
 }
 type AuthorityRecordBody struct {
 	Authority string         `json:"authority"`
@@ -129,6 +130,7 @@ type authorityState struct {
 	Tick, Seq, Spent int
 	Head             string
 	Entries          []AuthorityEntry
+	verifiedPrefix   []verifiedRecord // ephemeral, never serialized
 }
 type GrantView struct {
 	Grant        string          `json:"grant"`
@@ -419,6 +421,9 @@ func validateCompletion(e *AuthorityEntry, c *AuthorityCompletion, now int) erro
 
 // applyAuthority validates an entire event before mutating state. Replay uses the same reducer.
 func applyAuthority(s *authorityState, a AuthorityEvent) error {
+	if a.Kind == "ADOPT_BATCH" || a.Batch != nil {
+		return applyAdoptBatch(s, a)
+	}
 	if isJournalProtocol(s.Config.Protocol) && a.Attempt != nil {
 		return applyAttempt(s, a)
 	}
@@ -548,6 +553,12 @@ func readAuthorityFile(p string, v any) error {
 	return readCanonical(f, v, maxAuthorityWire)
 }
 func replayAuthority(root string) (*authorityState, error) {
+	if incrementalEnabled {
+		return replayIncremental(root)
+	}
+	return replayAuthorityFull(root)
+}
+func replayAuthorityFull(root string) (*authorityState, error) {
 	var c AuthorityConfig
 	if err := readAuthorityFile(filepath.Join(root, "config.json"), &c); err != nil {
 		return nil, err
@@ -556,6 +567,34 @@ func replayAuthority(root string) (*authorityState, error) {
 		return nil, fmt.Errorf("AUTH_CONFIG_INVALID")
 	}
 	s := &authorityState{Config: c, Head: digest(canonical(c)), Entries: []AuthorityEntry{}}
+	names, err := authorityNames(root, c)
+	if err != nil {
+		return nil, err
+	}
+	for i, n := range names {
+		if n != recordName(i+1) {
+			return nil, fmt.Errorf("AUTH_JOURNAL_GAP")
+		}
+		var r AuthorityRecord
+		if err = readAuthorityFile(filepath.Join(root, n), &r); err != nil {
+			return nil, err
+		}
+		if !sameBytes(r, authorityRecord(s, r.Body.Event)) {
+			return nil, fmt.Errorf("AUTH_CHAIN")
+		}
+		if err = applyAuthority(s, r.Body.Event); err != nil {
+			return nil, fmt.Errorf("AUTH_REPLAY %d: %w", i+1, err)
+		}
+		s.Seq = r.Body.Seq
+		s.Head = r.Digest
+		if isJournalProtocol(c.Protocol) && s.Seq+journalHeadroom(s) > maxAuthorityRecords {
+			return nil, fmt.Errorf("JOURNAL_HEADROOM")
+		}
+	}
+	return s, nil
+}
+
+func authorityNames(root string, c AuthorityConfig) ([]string, error) {
 	entries, err := os.ReadDir(root)
 	if err != nil {
 		return nil, err
@@ -582,27 +621,7 @@ func replayAuthority(root string) (*authorityState, error) {
 	if len(names) > maxAuthorityRecords {
 		return nil, fmt.Errorf("AUTH_JOURNAL_LIMIT")
 	}
-	for i, n := range names {
-		if n != recordName(i+1) {
-			return nil, fmt.Errorf("AUTH_JOURNAL_GAP")
-		}
-		var r AuthorityRecord
-		if err = readAuthorityFile(filepath.Join(root, n), &r); err != nil {
-			return nil, err
-		}
-		if !sameBytes(r, authorityRecord(s, r.Body.Event)) {
-			return nil, fmt.Errorf("AUTH_CHAIN")
-		}
-		if err = applyAuthority(s, r.Body.Event); err != nil {
-			return nil, fmt.Errorf("AUTH_REPLAY %d: %w", i+1, err)
-		}
-		s.Seq = r.Body.Seq
-		s.Head = r.Digest
-		if isJournalProtocol(c.Protocol) && s.Seq+journalHeadroom(s) > maxAuthorityRecords {
-			return nil, fmt.Errorf("JOURNAL_HEADROOM")
-		}
-	}
-	return s, nil
+	return names, nil
 }
 
 // Publication uses a synced temp file, create-only link, then directory fsync.
@@ -728,6 +747,7 @@ func withAuthorityMode(root string, repair bool, f func(*authorityState) error) 
 	if err = syncDir(root); err != nil {
 		return err
 	}
+	s.verifiedPrefix = nil // do not expose internal byte witnesses to callbacks
 	return f(s)
 }
 func reserveAuthority(root string, p AuthorityPlan, until int, hook func(string)) (GrantView, error) {

@@ -118,11 +118,37 @@ func runJournal(ctx context.Context, root, g string, b authorityChildSpec, hook 
 	if hook != nil {
 		hook("AFTER_START")
 	}
-	for i, row := range initialAttempts(ss.reservation) {
+	rows := initialAttempts(ss.reservation)
+	for i := 0; i < len(rows); i++ {
+		row := rows[i]
 		if err = ctx.Err(); err != nil {
 			break
 		}
 		if ad := adoptionFor(ss.reservation, i); ad != nil {
+			if batchEnabled {
+				xs := []AttemptEvent{}
+				for j := i; j < len(rows); j++ {
+					src := adoptionFor(ss.reservation, j)
+					if src == nil {
+						break
+					}
+					xs = append(xs, AttemptEvent{Index: j, ID: rows[j].ID, Source: src})
+				}
+				if len(xs) > 1 {
+					used, e := journalAdoptBatch(ss, xs, stage("ADOPT_BATCH"))
+					if e != nil {
+						err = e
+						break
+					}
+					if used {
+						if hook != nil {
+							hook(fmt.Sprintf("AFTER_ADOPT_BATCH_%d_%d", i, i+len(xs)-1))
+						}
+						i += len(xs) - 1
+						continue
+					}
+				}
+			}
 			err = journalEvent(ss, "ADOPT", AttemptEvent{Index: i, ID: row.ID, Source: ad}, stage("ADOPT"))
 			if err != nil {
 				break

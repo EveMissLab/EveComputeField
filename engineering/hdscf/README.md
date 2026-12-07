@@ -1,5 +1,7 @@
 # HDSCF-G1-01｜本機統一執行封套與強制准入入口
 
+> 最新本機工程基準：[G3-01 完整本機成本基準](G3-01.md)；G1/G2 外部部署阻斷仍成立。
+
 > 後續工程：[G1-02 持久成果、ADOPT 與局部重構](G1-02.md)、[G1-03 有界 DAG 與配置轉譯](G1-03.md) 以及 [G2-01 持久共同資源權威](G2-01.md) 均已完成限定本機驗收。G1/G2 整體仍 `PARTIAL/BLOCKING`。以下保留 G1-01 的歷史驗收敘述。
 
 - 日期：2026-12-08（Asia/Taipei）
@@ -68,7 +70,9 @@ GitHub 內 `evidence/summary.json` 保存本次摘要及來源校驗；完整離
 | G2-02 | v2 持久執行身份、合作式核心鎖 fencing、崩潰後回收、外部 checkpoint | PASS_IN_LOCAL_SCOPE（見 [G2-02.md](G2-02.md)） |
 | G2-03 | v3 逐 attempt 持久收據、共用權威 ADOPT／重構 | PASS_IN_LOCAL_SCOPE（見 [G2-03.md](G2-03.md)） |
 | G2-04 | 受管入口、雙目錄錨點、待提交修復及本機故障 | PASS_IN_LOCAL_SCOPE（見 [G2-04.md](G2-04.md)） |
-| G3-01 | 完整本機成本基準與交易開銷消融 | NEXT；不解除 G1/G2 外部部署阻斷 |
+| G3-01 | 完整本機成本基準與交易開銷消融 | PASS_IN_LOCAL_BENCHMARK_SCOPE（見 [G3-01.md](G3-01.md)） |
+| G3-02 | 精確前綴增量驗證、原子 ADOPT 批次及粒度 | PASS_IN_LOCAL_OPTIMIZATION_SCOPE（見 [G3-02.md](G3-02.md)） |
+| G3-03 | 高計算／通信比工作負載、冷重播與安全常駐成本 | NEXT；不解除 G1/G2 外部部署阻斷 |
 | G3–G8 | 完整基準、真實模型、授權雙主機、GPU、能力與長期驗收 | 依原研究門檻 |
 
 所有外部資源調用仍由 G1/G2 阻斷；本輪不改原 Runtime、不採購、不開服務。

@@ -1,0 +1,4683 @@
+{
+  "scope": "PASS_IN_LOCAL_BENCHMARK_SCOPE",
+  "parent": "6e8283c309da0832bfd9919e0ab325b952c305cd",
+  "blocks": 30,
+  "total_samples": 930,
+  "groups": [
+    {
+      "kind": "prime",
+      "n": 10000,
+      "mode": "direct",
+      "samples": 30,
+      "wall_ms": {
+        "median": 1.3030685000000002,
+        "p95": 3.38868,
+        "min": 1.034887,
+        "max": 5.72186
+      },
+      "outer_ms": {
+        "median": 3.6977450000000003,
+        "p95": 7.004831,
+        "min": 2.920004,
+        "max": 8.153098
+      },
+      "cpu_ms": {
+        "median": 0.878,
+        "p95": 1.291,
+        "min": 0.742,
+        "max": 2.855
+      },
+      "outer_cpu_ms": {
+        "median": 2.8355,
+        "p95": 3.958,
+        "min": 2.263,
+        "max": 4.802
+      },
+      "self_rss_kib": {
+        "median": 102956.0,
+        "p95": 106280,
+        "min": 102936,
+        "max": 106664
+      },
+      "child_rss_kib": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "disk_bytes": {
+        "median": 13499.0,
+        "p95": 13499,
+        "min": 13499,
+        "max": 13499
+      },
+      "disk_allocated_bytes": {
+        "median": 16384.0,
+        "p95": 16384,
+        "min": 16384,
+        "max": 16384
+      },
+      "files": {
+        "median": 1.0,
+        "p95": 1,
+        "min": 1,
+        "max": 1
+      },
+      "records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "anchor_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "charge": 0,
+      "launched": 0,
+      "prefix_launched": 0,
+      "adopted": 0,
+      "retry_ms": null,
+      "stages_ms": {
+        "plan": {
+          "median": 0.118448,
+          "p95": 0.189676,
+          "min": 0.101062,
+          "max": 0.190607
+        },
+        "execute": {
+          "median": 0.0254285,
+          "p95": 0.064086,
+          "min": 0.024347,
+          "max": 0.13284
+        },
+        "delivery": {
+          "median": 1.1384785,
+          "p95": 3.234848,
+          "min": 0.894626,
+          "max": 5.554428
+        }
+      },
+      "result_sha": "646b05242e4a051ac8a846918a7219db9ec72bf6bf9b512cd121808d454a6799"
+    },
+    {
+      "kind": "prime",
+      "n": 10000,
+      "mode": "serial",
+      "samples": 30,
+      "wall_ms": {
+        "median": 1.3635525,
+        "p95": 2.988867,
+        "min": 1.087616,
+        "max": 3.595921
+      },
+      "outer_ms": {
+        "median": 3.690709,
+        "p95": 6.023108,
+        "min": 2.833544,
+        "max": 7.359735
+      },
+      "cpu_ms": {
+        "median": 0.9655,
+        "p95": 1.27,
+        "min": 0.744,
+        "max": 1.303
+      },
+      "outer_cpu_ms": {
+        "median": 2.92,
+        "p95": 4.096,
+        "min": 2.253,
+        "max": 4.371
+      },
+      "self_rss_kib": {
+        "median": 102962.0,
+        "p95": 106408,
+        "min": 102936,
+        "max": 106536
+      },
+      "child_rss_kib": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "disk_bytes": {
+        "median": 13499.0,
+        "p95": 13499,
+        "min": 13499,
+        "max": 13499
+      },
+      "disk_allocated_bytes": {
+        "median": 16384.0,
+        "p95": 16384,
+        "min": 16384,
+        "max": 16384
+      },
+      "files": {
+        "median": 1.0,
+        "p95": 1,
+        "min": 1,
+        "max": 1
+      },
+      "records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "anchor_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "charge": 0,
+      "launched": 0,
+      "prefix_launched": 0,
+      "adopted": 0,
+      "retry_ms": null,
+      "stages_ms": {
+        "plan": {
+          "median": 0.121478,
+          "p95": 0.18605,
+          "min": 0.102364,
+          "max": 0.251028
+        },
+        "execute": {
+          "median": 0.0333055,
+          "p95": 0.094392,
+          "min": 0.030186,
+          "max": 0.096355
+        },
+        "delivery": {
+          "median": 1.1569765,
+          "p95": 2.810269,
+          "min": 0.919053,
+          "max": 3.429671
+        }
+      },
+      "result_sha": "646b05242e4a051ac8a846918a7219db9ec72bf6bf9b512cd121808d454a6799"
+    },
+    {
+      "kind": "prime",
+      "n": 10000,
+      "mode": "parallel",
+      "samples": 30,
+      "wall_ms": {
+        "median": 1.3520445,
+        "p95": 2.522246,
+        "min": 1.037937,
+        "max": 3.830414
+      },
+      "outer_ms": {
+        "median": 3.8407425,
+        "p95": 6.664239,
+        "min": 2.845882,
+        "max": 6.676217
+      },
+      "cpu_ms": {
+        "median": 1.0015,
+        "p95": 1.486,
+        "min": 0.844,
+        "max": 1.969
+      },
+      "outer_cpu_ms": {
+        "median": 3.0445,
+        "p95": 4.681,
+        "min": 2.339,
+        "max": 5.746
+      },
+      "self_rss_kib": {
+        "median": 102956.0,
+        "p95": 106152,
+        "min": 102936,
+        "max": 106664
+      },
+      "child_rss_kib": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "disk_bytes": {
+        "median": 13499.0,
+        "p95": 13499,
+        "min": 13499,
+        "max": 13499
+      },
+      "disk_allocated_bytes": {
+        "median": 16384.0,
+        "p95": 16384,
+        "min": 16384,
+        "max": 16384
+      },
+      "files": {
+        "median": 1.0,
+        "p95": 1,
+        "min": 1,
+        "max": 1
+      },
+      "records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "anchor_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "charge": 0,
+      "launched": 0,
+      "prefix_launched": 0,
+      "adopted": 0,
+      "retry_ms": null,
+      "stages_ms": {
+        "plan": {
+          "median": 0.114247,
+          "p95": 0.213641,
+          "min": 0.09959,
+          "max": 0.29943
+        },
+        "execute": {
+          "median": 0.06435450000000001,
+          "p95": 0.097777,
+          "min": 0.049474,
+          "max": 0.1197
+        },
+        "delivery": {
+          "median": 1.1431455,
+          "p95": 2.319391,
+          "min": 0.869668,
+          "max": 3.599717
+        }
+      },
+      "result_sha": "646b05242e4a051ac8a846918a7219db9ec72bf6bf9b512cd121808d454a6799"
+    },
+    {
+      "kind": "prime",
+      "n": 10000,
+      "mode": "child",
+      "samples": 30,
+      "wall_ms": {
+        "median": 5.2444545,
+        "p95": 10.531148,
+        "min": 4.596116,
+        "max": 14.335723
+      },
+      "outer_ms": {
+        "median": 7.4309855,
+        "p95": 14.590616,
+        "min": 6.534503,
+        "max": 31.519361
+      },
+      "cpu_ms": {
+        "median": 10.23,
+        "p95": 14.425,
+        "min": 8.675,
+        "max": 15.613
+      },
+      "outer_cpu_ms": {
+        "median": 11.998000000000001,
+        "p95": 17.152,
+        "min": 10.446,
+        "max": 31.966
+      },
+      "self_rss_kib": {
+        "median": 102962.0,
+        "p95": 106280,
+        "min": 102936,
+        "max": 106664
+      },
+      "child_rss_kib": {
+        "median": 4936.0,
+        "p95": 5064,
+        "min": 4808,
+        "max": 5064
+      },
+      "ipc_bytes": {
+        "median": 21472.0,
+        "p95": 21472,
+        "min": 21472,
+        "max": 21472
+      },
+      "prefix_ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "disk_bytes": {
+        "median": 28294.0,
+        "p95": 28294,
+        "min": 28294,
+        "max": 28294
+      },
+      "disk_allocated_bytes": {
+        "median": 32768.0,
+        "p95": 32768,
+        "min": 32768,
+        "max": 32768
+      },
+      "files": {
+        "median": 2.0,
+        "p95": 2,
+        "min": 2,
+        "max": 2
+      },
+      "records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "anchor_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "charge": 0,
+      "launched": 4,
+      "prefix_launched": 0,
+      "adopted": 0,
+      "retry_ms": null,
+      "stages_ms": {
+        "plan": {
+          "median": 0.1228795,
+          "p95": 0.157717,
+          "min": 0.105989,
+          "max": 0.249635
+        },
+        "execute": {
+          "median": 2.9064365,
+          "p95": 5.90747,
+          "min": 2.331739,
+          "max": 10.575299
+        },
+        "export_verify": {
+          "median": 1.1778775,
+          "p95": 3.062238,
+          "min": 0.871631,
+          "max": 4.719342
+        },
+        "delivery": {
+          "median": 0.895803,
+          "p95": 2.134692,
+          "min": 0.692651,
+          "max": 3.20934
+        }
+      },
+      "result_sha": "646b05242e4a051ac8a846918a7219db9ec72bf6bf9b512cd121808d454a6799"
+    },
+    {
+      "kind": "prime",
+      "n": 10000,
+      "mode": "child-serial",
+      "samples": 30,
+      "wall_ms": {
+        "median": 9.1070895,
+        "p95": 13.394998,
+        "min": 7.062348,
+        "max": 32.101447
+      },
+      "outer_ms": {
+        "median": 11.5335285,
+        "p95": 20.199718,
+        "min": 8.996908,
+        "max": 42.251111
+      },
+      "cpu_ms": {
+        "median": 10.597,
+        "p95": 15.007,
+        "min": 7.796,
+        "max": 15.636
+      },
+      "outer_cpu_ms": {
+        "median": 12.567,
+        "p95": 18.346,
+        "min": 9.105,
+        "max": 19.889
+      },
+      "self_rss_kib": {
+        "median": 102956.0,
+        "p95": 106280,
+        "min": 102936,
+        "max": 106664
+      },
+      "child_rss_kib": {
+        "median": 4936.0,
+        "p95": 5192,
+        "min": 4680,
+        "max": 5320
+      },
+      "ipc_bytes": {
+        "median": 21592.0,
+        "p95": 21592,
+        "min": 21592,
+        "max": 21592
+      },
+      "prefix_ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "disk_bytes": {
+        "median": 28294.0,
+        "p95": 28294,
+        "min": 28294,
+        "max": 28294
+      },
+      "disk_allocated_bytes": {
+        "median": 32768.0,
+        "p95": 32768,
+        "min": 32768,
+        "max": 32768
+      },
+      "files": {
+        "median": 2.0,
+        "p95": 2,
+        "min": 2,
+        "max": 2
+      },
+      "records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "anchor_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "charge": 0,
+      "launched": 4,
+      "prefix_launched": 0,
+      "adopted": 0,
+      "retry_ms": null,
+      "stages_ms": {
+        "plan": {
+          "median": 0.1427095,
+          "p95": 0.220292,
+          "min": 0.09956,
+          "max": 0.281293
+        },
+        "execute": {
+          "median": 7.0044830000000005,
+          "p95": 10.972322,
+          "min": 5.002118,
+          "max": 29.021553
+        },
+        "export_verify": {
+          "median": 1.2289165,
+          "p95": 1.892718,
+          "min": 0.915428,
+          "max": 3.115108
+        },
+        "delivery": {
+          "median": 0.877165,
+          "p95": 1.297833,
+          "min": 0.722648,
+          "max": 1.343431
+        }
+      },
+      "result_sha": "646b05242e4a051ac8a846918a7219db9ec72bf6bf9b512cd121808d454a6799"
+    },
+    {
+      "kind": "prime",
+      "n": 10000,
+      "mode": "v3",
+      "samples": 30,
+      "wall_ms": {
+        "median": 52.951179499999995,
+        "p95": 63.106494,
+        "min": 47.430859,
+        "max": 65.144746
+      },
+      "outer_ms": {
+        "median": 58.231603,
+        "p95": 69.484418,
+        "min": 51.438024,
+        "max": 72.607533
+      },
+      "cpu_ms": {
+        "median": 39.623000000000005,
+        "p95": 49.494,
+        "min": 34.522,
+        "max": 52.466
+      },
+      "outer_cpu_ms": {
+        "median": 42.795,
+        "p95": 53.428,
+        "min": 37.823,
+        "max": 56.053
+      },
+      "self_rss_kib": {
+        "median": 102962.0,
+        "p95": 106152,
+        "min": 102936,
+        "max": 106664
+      },
+      "child_rss_kib": {
+        "median": 8776.0,
+        "p95": 9160,
+        "min": 8136,
+        "max": 9288
+      },
+      "ipc_bytes": {
+        "median": 23316.0,
+        "p95": 23316,
+        "min": 23316,
+        "max": 23316
+      },
+      "prefix_ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "disk_bytes": {
+        "median": 68899.0,
+        "p95": 68899,
+        "min": 68899,
+        "max": 68899
+      },
+      "disk_allocated_bytes": {
+        "median": 131072.0,
+        "p95": 131072,
+        "min": 131072,
+        "max": 131072
+      },
+      "files": {
+        "median": 20.0,
+        "p95": 20,
+        "min": 20,
+        "max": 20
+      },
+      "records": {
+        "median": 15.0,
+        "p95": 15,
+        "min": 15,
+        "max": 15
+      },
+      "anchor_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "charge": 17,
+      "launched": 4,
+      "prefix_launched": 0,
+      "adopted": 0,
+      "retry_ms": null,
+      "stages_ms": {
+        "plan": {
+          "median": 0.1245725,
+          "p95": 0.345119,
+          "min": 0.100521,
+          "max": 0.388555
+        },
+        "init": {
+          "median": 1.9270445,
+          "p95": 3.602662,
+          "min": 1.443422,
+          "max": 5.200145
+        },
+        "reserve": {
+          "median": 1.553057,
+          "p95": 2.878312,
+          "min": 1.226025,
+          "max": 3.42262
+        },
+        "execute": {
+          "median": 43.4348825,
+          "p95": 53.279511,
+          "min": 38.719872,
+          "max": 53.724436
+        },
+        "export_verify": {
+          "median": 4.301042,
+          "p95": 6.716376,
+          "min": 3.649271,
+          "max": 10.275843
+        },
+        "delivery": {
+          "median": 0.852833,
+          "p95": 1.431094,
+          "min": 0.602977,
+          "max": 3.439396
+        }
+      },
+      "result_sha": "646b05242e4a051ac8a846918a7219db9ec72bf6bf9b512cd121808d454a6799"
+    },
+    {
+      "kind": "prime",
+      "n": 10000,
+      "mode": "v4",
+      "samples": 30,
+      "wall_ms": {
+        "median": 102.133025,
+        "p95": 137.921668,
+        "min": 86.385949,
+        "max": 177.163054
+      },
+      "outer_ms": {
+        "median": 109.7488155,
+        "p95": 160.598569,
+        "min": 92.851694,
+        "max": 183.425063
+      },
+      "cpu_ms": {
+        "median": 70.828,
+        "p95": 83.449,
+        "min": 58.529,
+        "max": 109.397
+      },
+      "outer_cpu_ms": {
+        "median": 76.36449999999999,
+        "p95": 115.321,
+        "min": 63.22,
+        "max": 122.392
+      },
+      "self_rss_kib": {
+        "median": 102962.0,
+        "p95": 106408,
+        "min": 102936,
+        "max": 106664
+      },
+      "child_rss_kib": {
+        "median": 9800.0,
+        "p95": 10440,
+        "min": 9288,
+        "max": 10440
+      },
+      "ipc_bytes": {
+        "median": 23316.0,
+        "p95": 23316,
+        "min": 23316,
+        "max": 23316
+      },
+      "prefix_ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "disk_bytes": {
+        "median": 112269.0,
+        "p95": 112269,
+        "min": 112269,
+        "max": 112269
+      },
+      "disk_allocated_bytes": {
+        "median": 286720.0,
+        "p95": 286720,
+        "min": 286720,
+        "max": 286720
+      },
+      "files": {
+        "median": 52.0,
+        "p95": 52,
+        "min": 52,
+        "max": 52
+      },
+      "records": {
+        "median": 15.0,
+        "p95": 15,
+        "min": 15,
+        "max": 15
+      },
+      "anchor_records": {
+        "median": 15.0,
+        "p95": 15,
+        "min": 15,
+        "max": 15
+      },
+      "prefix_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "charge": 17,
+      "launched": 4,
+      "prefix_launched": 0,
+      "adopted": 0,
+      "retry_ms": null,
+      "stages_ms": {
+        "plan": {
+          "median": 0.14606,
+          "p95": 0.280692,
+          "min": 0.100671,
+          "max": 0.351379
+        },
+        "init": {
+          "median": 3.4013530000000003,
+          "p95": 6.219999,
+          "min": 2.467513,
+          "max": 6.578269
+        },
+        "reserve": {
+          "median": 3.144469,
+          "p95": 4.560738,
+          "min": 2.542726,
+          "max": 4.668676
+        },
+        "execute": {
+          "median": 86.15446349999999,
+          "p95": 121.118506,
+          "min": 73.756465,
+          "max": 158.962325
+        },
+        "export_verify": {
+          "median": 7.1162835,
+          "p95": 12.937378,
+          "min": 6.240897,
+          "max": 18.211308
+        },
+        "delivery": {
+          "median": 0.838271,
+          "p95": 2.422383,
+          "min": 0.659713,
+          "max": 5.387227
+        }
+      },
+      "result_sha": "646b05242e4a051ac8a846918a7219db9ec72bf6bf9b512cd121808d454a6799"
+    },
+    {
+      "kind": "prime",
+      "n": 10000,
+      "mode": "v3-recompute",
+      "samples": 30,
+      "wall_ms": {
+        "median": 101.73057,
+        "p95": 148.56144,
+        "min": 88.220057,
+        "max": 199.283959
+      },
+      "outer_ms": {
+        "median": 108.817624,
+        "p95": 156.607277,
+        "min": 94.530944,
+        "max": 207.709102
+      },
+      "cpu_ms": {
+        "median": 80.296,
+        "p95": 115.978,
+        "min": 69.588,
+        "max": 127.159
+      },
+      "outer_cpu_ms": {
+        "median": 86.8015,
+        "p95": 123.309,
+        "min": 75.003,
+        "max": 134.333
+      },
+      "self_rss_kib": {
+        "median": 102962.0,
+        "p95": 106280,
+        "min": 102936,
+        "max": 106408
+      },
+      "child_rss_kib": {
+        "median": 10184.0,
+        "p95": 10696,
+        "min": 9672,
+        "max": 10776
+      },
+      "ipc_bytes": {
+        "median": 23364.0,
+        "p95": 23364,
+        "min": 23364,
+        "max": 23364
+      },
+      "prefix_ipc_bytes": {
+        "median": 11674.0,
+        "p95": 11674,
+        "min": 11674,
+        "max": 11674
+      },
+      "disk_bytes": {
+        "median": 85832.0,
+        "p95": 85832,
+        "min": 85832,
+        "max": 85832
+      },
+      "disk_allocated_bytes": {
+        "median": 192512.0,
+        "p95": 192512,
+        "min": 192512,
+        "max": 192512
+      },
+      "files": {
+        "median": 33.0,
+        "p95": 33,
+        "min": 33,
+        "max": 33
+      },
+      "records": {
+        "median": 27.0,
+        "p95": 27,
+        "min": 27,
+        "max": 27
+      },
+      "anchor_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_records": {
+        "median": 12.0,
+        "p95": 12,
+        "min": 12,
+        "max": 12
+      },
+      "charge": 34,
+      "launched": 4,
+      "prefix_launched": 3,
+      "adopted": 0,
+      "retry_ms": {
+        "median": 67.7384665,
+        "p95": 111.538447,
+        "min": 57.183543,
+        "max": 156.804657
+      },
+      "stages_ms": {
+        "plan": {
+          "median": 0.13282549999999999,
+          "p95": 0.318379,
+          "min": 0.105709,
+          "max": 0.530368
+        },
+        "init": {
+          "median": 1.8377855,
+          "p95": 4.459401,
+          "min": 1.3959,
+          "max": 5.160345
+        },
+        "failed_prefix": {
+          "median": 32.641988,
+          "p95": 41.930688,
+          "min": 27.773077,
+          "max": 48.851604
+        },
+        "prefix_snapshot": {
+          "median": 0.0538915,
+          "p95": 0.208413,
+          "min": 0.044307,
+          "max": 0.251494
+        },
+        "retry_plan": {
+          "median": 0.0211415,
+          "p95": 0.083406,
+          "min": 0.014753,
+          "max": 0.105809
+        },
+        "reserve": {
+          "median": 1.859388,
+          "p95": 3.404934,
+          "min": 1.477063,
+          "max": 5.71183
+        },
+        "execute": {
+          "median": 57.588249000000005,
+          "p95": 90.477729,
+          "min": 49.714167,
+          "max": 103.0287
+        },
+        "export_verify": {
+          "median": 5.212629,
+          "p95": 10.08659,
+          "min": 4.340051,
+          "max": 63.65039
+        },
+        "delivery": {
+          "median": 0.8952169999999999,
+          "p95": 1.266676,
+          "min": 0.633944,
+          "max": 1.274418
+        }
+      },
+      "result_sha": "646b05242e4a051ac8a846918a7219db9ec72bf6bf9b512cd121808d454a6799"
+    },
+    {
+      "kind": "prime",
+      "n": 10000,
+      "mode": "v3-adopt",
+      "samples": 30,
+      "wall_ms": {
+        "median": 86.319405,
+        "p95": 117.88541,
+        "min": 71.953422,
+        "max": 122.578274
+      },
+      "outer_ms": {
+        "median": 94.7187725,
+        "p95": 124.039881,
+        "min": 78.973602,
+        "max": 131.17936
+      },
+      "cpu_ms": {
+        "median": 65.594,
+        "p95": 83.52,
+        "min": 54.7,
+        "max": 97.529
+      },
+      "outer_cpu_ms": {
+        "median": 74.027,
+        "p95": 88.997,
+        "min": 60.001,
+        "max": 102.331
+      },
+      "self_rss_kib": {
+        "median": 102962.0,
+        "p95": 106152,
+        "min": 102936,
+        "max": 106664
+      },
+      "child_rss_kib": {
+        "median": 9928.0,
+        "p95": 10312,
+        "min": 9288,
+        "max": 10312
+      },
+      "ipc_bytes": {
+        "median": 11678.0,
+        "p95": 11678,
+        "min": 11678,
+        "max": 11678
+      },
+      "prefix_ipc_bytes": {
+        "median": 11666.0,
+        "p95": 11666,
+        "min": 11666,
+        "max": 11666
+      },
+      "disk_bytes": {
+        "median": 77173.0,
+        "p95": 77173,
+        "min": 77173,
+        "max": 77173
+      },
+      "disk_allocated_bytes": {
+        "median": 167936.0,
+        "p95": 167936,
+        "min": 167936,
+        "max": 167936
+      },
+      "files": {
+        "median": 29.0,
+        "p95": 29,
+        "min": 29,
+        "max": 29
+      },
+      "records": {
+        "median": 23.0,
+        "p95": 23,
+        "min": 23,
+        "max": 23
+      },
+      "anchor_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_records": {
+        "median": 12.0,
+        "p95": 12,
+        "min": 12,
+        "max": 12
+      },
+      "charge": 34,
+      "launched": 2,
+      "prefix_launched": 3,
+      "adopted": 2,
+      "retry_ms": {
+        "median": 46.601211500000005,
+        "p95": 62.152749,
+        "min": 39.945721,
+        "max": 64.883078
+      },
+      "stages_ms": {
+        "plan": {
+          "median": 0.123646,
+          "p95": 0.238228,
+          "min": 0.09956,
+          "max": 0.252931
+        },
+        "init": {
+          "median": 1.9745865,
+          "p95": 5.897194,
+          "min": 1.352245,
+          "max": 8.178437
+        },
+        "failed_prefix": {
+          "median": 33.74935,
+          "p95": 61.188917,
+          "min": 27.361934,
+          "max": 62.742905
+        },
+        "prefix_snapshot": {
+          "median": 0.054391999999999996,
+          "p95": 0.127302,
+          "min": 0.044307,
+          "max": 0.201934
+        },
+        "retry_plan": {
+          "median": 1.1484079999999999,
+          "p95": 2.105523,
+          "min": 0.899073,
+          "max": 2.228945
+        },
+        "reserve": {
+          "median": 1.5957865,
+          "p95": 3.976199,
+          "min": 1.272815,
+          "max": 5.480772
+        },
+        "execute": {
+          "median": 37.644633,
+          "p95": 49.714497,
+          "min": 32.686718,
+          "max": 52.285616
+        },
+        "export_verify": {
+          "median": 4.6422165,
+          "p95": 6.588835,
+          "min": 3.985668,
+          "max": 11.06047
+        },
+        "delivery": {
+          "median": 0.9393579999999999,
+          "p95": 1.484063,
+          "min": 0.710419,
+          "max": 1.504414
+        }
+      },
+      "result_sha": "646b05242e4a051ac8a846918a7219db9ec72bf6bf9b512cd121808d454a6799"
+    },
+    {
+      "kind": "prime",
+      "n": 10000,
+      "mode": "v4-recompute",
+      "samples": 30,
+      "wall_ms": {
+        "median": 209.1277375,
+        "p95": 257.655856,
+        "min": 174.783076,
+        "max": 279.973185
+      },
+      "outer_ms": {
+        "median": 220.8703355,
+        "p95": 269.454671,
+        "min": 185.652283,
+        "max": 294.486235
+      },
+      "cpu_ms": {
+        "median": 154.216,
+        "p95": 181.832,
+        "min": 132.183,
+        "max": 224.303
+      },
+      "outer_cpu_ms": {
+        "median": 165.79500000000002,
+        "p95": 193.269,
+        "min": 142.415,
+        "max": 238.847
+      },
+      "self_rss_kib": {
+        "median": 102962.0,
+        "p95": 106280,
+        "min": 102936,
+        "max": 106664
+      },
+      "child_rss_kib": {
+        "median": 10532.0,
+        "p95": 10880,
+        "min": 10000,
+        "max": 10884
+      },
+      "ipc_bytes": {
+        "median": 23364.0,
+        "p95": 23364,
+        "min": 23364,
+        "max": 23364
+      },
+      "prefix_ipc_bytes": {
+        "median": 11674.0,
+        "p95": 11674,
+        "min": 11674,
+        "max": 11674
+      },
+      "disk_bytes": {
+        "median": 147920.0,
+        "p95": 147920,
+        "min": 147920,
+        "max": 147920
+      },
+      "disk_allocated_bytes": {
+        "median": 454656.0,
+        "p95": 454656,
+        "min": 454656,
+        "max": 454656
+      },
+      "files": {
+        "median": 89.0,
+        "p95": 89,
+        "min": 89,
+        "max": 89
+      },
+      "records": {
+        "median": 27.0,
+        "p95": 27,
+        "min": 27,
+        "max": 27
+      },
+      "anchor_records": {
+        "median": 27.0,
+        "p95": 27,
+        "min": 27,
+        "max": 27
+      },
+      "prefix_records": {
+        "median": 12.0,
+        "p95": 12,
+        "min": 12,
+        "max": 12
+      },
+      "charge": 34,
+      "launched": 4,
+      "prefix_launched": 3,
+      "adopted": 0,
+      "retry_ms": {
+        "median": 139.232549,
+        "p95": 181.539965,
+        "min": 117.748549,
+        "max": 203.824741
+      },
+      "stages_ms": {
+        "plan": {
+          "median": 0.118588,
+          "p95": 0.292129,
+          "min": 0.101552,
+          "max": 0.427453
+        },
+        "init": {
+          "median": 3.361769,
+          "p95": 6.311137,
+          "min": 2.391579,
+          "max": 6.475544
+        },
+        "failed_prefix": {
+          "median": 64.133635,
+          "p95": 84.279774,
+          "min": 52.797347,
+          "max": 89.217143
+        },
+        "prefix_snapshot": {
+          "median": 0.1191295,
+          "p95": 0.184758,
+          "min": 0.09273,
+          "max": 0.211598
+        },
+        "retry_plan": {
+          "median": 0.019935,
+          "p95": 0.038888,
+          "min": 0.014802,
+          "max": 0.068363
+        },
+        "reserve": {
+          "median": 4.8918615,
+          "p95": 7.635854,
+          "min": 3.431975,
+          "max": 14.446255
+        },
+        "execute": {
+          "median": 121.95668599999999,
+          "p95": 165.744887,
+          "min": 104.077093,
+          "max": 187.501808
+        },
+        "export_verify": {
+          "median": 9.657916,
+          "p95": 14.646822,
+          "min": 8.636186,
+          "max": 24.699777
+        },
+        "delivery": {
+          "median": 0.8816315,
+          "p95": 1.159185,
+          "min": 0.675737,
+          "max": 1.40878
+        }
+      },
+      "result_sha": "646b05242e4a051ac8a846918a7219db9ec72bf6bf9b512cd121808d454a6799"
+    },
+    {
+      "kind": "prime",
+      "n": 10000,
+      "mode": "v4-adopt",
+      "samples": 30,
+      "wall_ms": {
+        "median": 169.27571799999998,
+        "p95": 216.422382,
+        "min": 146.117284,
+        "max": 221.623269
+      },
+      "outer_ms": {
+        "median": 181.2345785,
+        "p95": 229.423386,
+        "min": 156.913789,
+        "max": 232.629081
+      },
+      "cpu_ms": {
+        "median": 118.128,
+        "p95": 151.201,
+        "min": 102.411,
+        "max": 152.098
+      },
+      "outer_cpu_ms": {
+        "median": 128.202,
+        "p95": 162.349,
+        "min": 113.23,
+        "max": 163.239
+      },
+      "self_rss_kib": {
+        "median": 102962.0,
+        "p95": 106280,
+        "min": 102936,
+        "max": 106664
+      },
+      "child_rss_kib": {
+        "median": 10344.0,
+        "p95": 10760,
+        "min": 9800,
+        "max": 10824
+      },
+      "ipc_bytes": {
+        "median": 11678.0,
+        "p95": 11678,
+        "min": 11678,
+        "max": 11678
+      },
+      "prefix_ipc_bytes": {
+        "median": 11666.0,
+        "p95": 11666,
+        "min": 11666,
+        "max": 11666
+      },
+      "disk_bytes": {
+        "median": 129634.0,
+        "p95": 129634,
+        "min": 129634,
+        "max": 129634
+      },
+      "disk_allocated_bytes": {
+        "median": 389120.0,
+        "p95": 389120,
+        "min": 389120,
+        "max": 389120
+      },
+      "files": {
+        "median": 77.0,
+        "p95": 77,
+        "min": 77,
+        "max": 77
+      },
+      "records": {
+        "median": 23.0,
+        "p95": 23,
+        "min": 23,
+        "max": 23
+      },
+      "anchor_records": {
+        "median": 23.0,
+        "p95": 23,
+        "min": 23,
+        "max": 23
+      },
+      "prefix_records": {
+        "median": 12.0,
+        "p95": 12,
+        "min": 12,
+        "max": 12
+      },
+      "charge": 34,
+      "launched": 2,
+      "prefix_launched": 3,
+      "adopted": 2,
+      "retry_ms": {
+        "median": 95.8919635,
+        "p95": 133.748713,
+        "min": 85.612711,
+        "max": 138.356382
+      },
+      "stages_ms": {
+        "plan": {
+          "median": 0.131538,
+          "p95": 0.301905,
+          "min": 0.097226,
+          "max": 0.680975
+        },
+        "init": {
+          "median": 4.024717,
+          "p95": 8.368193,
+          "min": 2.47884,
+          "max": 10.496425
+        },
+        "failed_prefix": {
+          "median": 64.5517145,
+          "p95": 79.891086,
+          "min": 55.537074,
+          "max": 91.425882
+        },
+        "prefix_snapshot": {
+          "median": 0.106766,
+          "p95": 0.224067,
+          "min": 0.096045,
+          "max": 0.356146
+        },
+        "retry_plan": {
+          "median": 2.4381345,
+          "p95": 4.986543,
+          "min": 1.791465,
+          "max": 5.887394
+        },
+        "reserve": {
+          "median": 4.7498975,
+          "p95": 6.994284,
+          "min": 3.993264,
+          "max": 7.532378
+        },
+        "execute": {
+          "median": 78.91041849999999,
+          "p95": 107.777,
+          "min": 69.629704,
+          "max": 121.903172
+        },
+        "export_verify": {
+          "median": 9.2227815,
+          "p95": 13.168181,
+          "min": 7.725795,
+          "max": 16.207249
+        },
+        "delivery": {
+          "median": 0.894301,
+          "p95": 1.246466,
+          "min": 0.629267,
+          "max": 2.997999
+        }
+      },
+      "result_sha": "646b05242e4a051ac8a846918a7219db9ec72bf6bf9b512cd121808d454a6799"
+    },
+    {
+      "kind": "prime",
+      "n": 100000,
+      "mode": "direct",
+      "samples": 30,
+      "wall_ms": {
+        "median": 4.319427,
+        "p95": 7.74799,
+        "min": 3.602882,
+        "max": 8.171548
+      },
+      "outer_ms": {
+        "median": 7.867459500000001,
+        "p95": 13.137208,
+        "min": 5.44934,
+        "max": 15.287194
+      },
+      "cpu_ms": {
+        "median": 4.294,
+        "p95": 7.122,
+        "min": 3.531,
+        "max": 8.157
+      },
+      "outer_cpu_ms": {
+        "median": 6.7705,
+        "p95": 12.105,
+        "min": 5.238,
+        "max": 15.51
+      },
+      "self_rss_kib": {
+        "median": 102962.0,
+        "p95": 106408,
+        "min": 102936,
+        "max": 106664
+      },
+      "child_rss_kib": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "disk_bytes": {
+        "median": 133501.0,
+        "p95": 133501,
+        "min": 133501,
+        "max": 133501
+      },
+      "disk_allocated_bytes": {
+        "median": 135168.0,
+        "p95": 135168,
+        "min": 135168,
+        "max": 135168
+      },
+      "files": {
+        "median": 1.0,
+        "p95": 1,
+        "min": 1,
+        "max": 1
+      },
+      "records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "anchor_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "charge": 0,
+      "launched": 0,
+      "prefix_launched": 0,
+      "adopted": 0,
+      "retry_ms": null,
+      "stages_ms": {
+        "plan": {
+          "median": 0.124968,
+          "p95": 0.210697,
+          "min": 0.096084,
+          "max": 0.363898
+        },
+        "execute": {
+          "median": 0.27232,
+          "p95": 0.46513,
+          "min": 0.241163,
+          "max": 0.526162
+        },
+        "delivery": {
+          "median": 3.8872115,
+          "p95": 6.834075,
+          "min": 3.17639,
+          "max": 7.750845
+        }
+      },
+      "result_sha": "cf2ae8917ffed2076fec29280f80472330cd22c883c3fac29b8c622be963eeda"
+    },
+    {
+      "kind": "prime",
+      "n": 100000,
+      "mode": "serial",
+      "samples": 30,
+      "wall_ms": {
+        "median": 4.4901095,
+        "p95": 6.33352,
+        "min": 3.842522,
+        "max": 7.151612
+      },
+      "outer_ms": {
+        "median": 7.7895544999999995,
+        "p95": 11.062218,
+        "min": 6.181042,
+        "max": 11.453725
+      },
+      "cpu_ms": {
+        "median": 4.6635,
+        "p95": 6.711,
+        "min": 3.79,
+        "max": 6.844
+      },
+      "outer_cpu_ms": {
+        "median": 7.0875,
+        "p95": 9.847,
+        "min": 5.333,
+        "max": 11.848
+      },
+      "self_rss_kib": {
+        "median": 102956.0,
+        "p95": 106408,
+        "min": 102936,
+        "max": 106664
+      },
+      "child_rss_kib": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "disk_bytes": {
+        "median": 133501.0,
+        "p95": 133501,
+        "min": 133501,
+        "max": 133501
+      },
+      "disk_allocated_bytes": {
+        "median": 135168.0,
+        "p95": 135168,
+        "min": 135168,
+        "max": 135168
+      },
+      "files": {
+        "median": 1.0,
+        "p95": 1,
+        "min": 1,
+        "max": 1
+      },
+      "records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "anchor_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "charge": 0,
+      "launched": 0,
+      "prefix_launched": 0,
+      "adopted": 0,
+      "retry_ms": null,
+      "stages_ms": {
+        "plan": {
+          "median": 0.135744,
+          "p95": 0.260702,
+          "min": 0.101042,
+          "max": 0.395906
+        },
+        "execute": {
+          "median": 0.333177,
+          "p95": 0.530327,
+          "min": 0.281424,
+          "max": 0.878962
+        },
+        "delivery": {
+          "median": 4.009709000000001,
+          "p95": 5.298844,
+          "min": 3.404303,
+          "max": 6.561264
+        }
+      },
+      "result_sha": "cf2ae8917ffed2076fec29280f80472330cd22c883c3fac29b8c622be963eeda"
+    },
+    {
+      "kind": "prime",
+      "n": 100000,
+      "mode": "parallel",
+      "samples": 30,
+      "wall_ms": {
+        "median": 5.0237425,
+        "p95": 8.434522,
+        "min": 4.276967,
+        "max": 8.658484
+      },
+      "outer_ms": {
+        "median": 7.640264999999999,
+        "p95": 11.257871,
+        "min": 6.447583,
+        "max": 13.479354
+      },
+      "cpu_ms": {
+        "median": 5.7059999999999995,
+        "p95": 7.475,
+        "min": 4.65,
+        "max": 7.556
+      },
+      "outer_cpu_ms": {
+        "median": 7.8149999999999995,
+        "p95": 12.284,
+        "min": 6.505,
+        "max": 14.134
+      },
+      "self_rss_kib": {
+        "median": 102956.0,
+        "p95": 106280,
+        "min": 102936,
+        "max": 106664
+      },
+      "child_rss_kib": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "disk_bytes": {
+        "median": 133501.0,
+        "p95": 133501,
+        "min": 133501,
+        "max": 133501
+      },
+      "disk_allocated_bytes": {
+        "median": 135168.0,
+        "p95": 135168,
+        "min": 135168,
+        "max": 135168
+      },
+      "files": {
+        "median": 1.0,
+        "p95": 1,
+        "min": 1,
+        "max": 1
+      },
+      "records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "anchor_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "charge": 0,
+      "launched": 0,
+      "prefix_launched": 0,
+      "adopted": 0,
+      "retry_ms": null,
+      "stages_ms": {
+        "plan": {
+          "median": 0.127232,
+          "p95": 0.286631,
+          "min": 0.095664,
+          "max": 0.386531
+        },
+        "execute": {
+          "median": 0.33701749999999997,
+          "p95": 0.494479,
+          "min": 0.239135,
+          "max": 0.582747
+        },
+        "delivery": {
+          "median": 4.431252499999999,
+          "p95": 7.937745,
+          "min": 3.666333,
+          "max": 8.29621
+        }
+      },
+      "result_sha": "cf2ae8917ffed2076fec29280f80472330cd22c883c3fac29b8c622be963eeda"
+    },
+    {
+      "kind": "prime",
+      "n": 100000,
+      "mode": "child",
+      "samples": 30,
+      "wall_ms": {
+        "median": 14.243671500000001,
+        "p95": 18.136437,
+        "min": 11.99144,
+        "max": 20.074393
+      },
+      "outer_ms": {
+        "median": 17.280597,
+        "p95": 20.722225,
+        "min": 14.070313,
+        "max": 23.627365
+      },
+      "cpu_ms": {
+        "median": 21.722,
+        "p95": 30.227,
+        "min": 19.732,
+        "max": 32.614
+      },
+      "outer_cpu_ms": {
+        "median": 24.0485,
+        "p95": 34.814,
+        "min": 21.603,
+        "max": 35.972
+      },
+      "self_rss_kib": {
+        "median": 102962.0,
+        "p95": 106280,
+        "min": 102936,
+        "max": 106664
+      },
+      "child_rss_kib": {
+        "median": 5320.0,
+        "p95": 5448,
+        "min": 5192,
+        "max": 5448
+      },
+      "ipc_bytes": {
+        "median": 141538.0,
+        "p95": 141538,
+        "min": 141538,
+        "max": 141538
+      },
+      "prefix_ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "disk_bytes": {
+        "median": 268305.0,
+        "p95": 268305,
+        "min": 268305,
+        "max": 268305
+      },
+      "disk_allocated_bytes": {
+        "median": 270336.0,
+        "p95": 270336,
+        "min": 270336,
+        "max": 270336
+      },
+      "files": {
+        "median": 2.0,
+        "p95": 2,
+        "min": 2,
+        "max": 2
+      },
+      "records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "anchor_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "charge": 0,
+      "launched": 4,
+      "prefix_launched": 0,
+      "adopted": 0,
+      "retry_ms": null,
+      "stages_ms": {
+        "plan": {
+          "median": 0.12313550000000001,
+          "p95": 0.311939,
+          "min": 0.099369,
+          "max": 0.415185
+        },
+        "execute": {
+          "median": 6.2556985,
+          "p95": 8.670818,
+          "min": 5.365794,
+          "max": 10.598168
+        },
+        "export_verify": {
+          "median": 3.8753295000000003,
+          "p95": 5.320987,
+          "min": 3.07002,
+          "max": 6.08693
+        },
+        "delivery": {
+          "median": 3.6593419999999997,
+          "p95": 5.457688,
+          "min": 2.768196,
+          "max": 7.29669
+        }
+      },
+      "result_sha": "cf2ae8917ffed2076fec29280f80472330cd22c883c3fac29b8c622be963eeda"
+    },
+    {
+      "kind": "prime",
+      "n": 100000,
+      "mode": "child-serial",
+      "samples": 30,
+      "wall_ms": {
+        "median": 17.853320500000002,
+        "p95": 22.847557,
+        "min": 16.247565,
+        "max": 26.230457
+      },
+      "outer_ms": {
+        "median": 20.424034,
+        "p95": 25.404178,
+        "min": 18.676911,
+        "max": 28.663924
+      },
+      "cpu_ms": {
+        "median": 20.904,
+        "p95": 25.057,
+        "min": 18.64,
+        "max": 25.623
+      },
+      "outer_cpu_ms": {
+        "median": 22.8145,
+        "p95": 27.564,
+        "min": 20.706,
+        "max": 27.855
+      },
+      "self_rss_kib": {
+        "median": 102962.0,
+        "p95": 106408,
+        "min": 102936,
+        "max": 106664
+      },
+      "child_rss_kib": {
+        "median": 6600.0,
+        "p95": 7112,
+        "min": 6344,
+        "max": 7112
+      },
+      "ipc_bytes": {
+        "median": 141670.0,
+        "p95": 141670,
+        "min": 141670,
+        "max": 141670
+      },
+      "prefix_ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "disk_bytes": {
+        "median": 268305.0,
+        "p95": 268305,
+        "min": 268305,
+        "max": 268305
+      },
+      "disk_allocated_bytes": {
+        "median": 270336.0,
+        "p95": 270336,
+        "min": 270336,
+        "max": 270336
+      },
+      "files": {
+        "median": 2.0,
+        "p95": 2,
+        "min": 2,
+        "max": 2
+      },
+      "records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "anchor_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "charge": 0,
+      "launched": 4,
+      "prefix_launched": 0,
+      "adopted": 0,
+      "retry_ms": null,
+      "stages_ms": {
+        "plan": {
+          "median": 0.13879350000000001,
+          "p95": 0.224237,
+          "min": 0.104868,
+          "max": 0.245149
+        },
+        "execute": {
+          "median": 10.8949845,
+          "p95": 14.499725,
+          "min": 9.50522,
+          "max": 17.245436
+        },
+        "export_verify": {
+          "median": 3.1840314999999997,
+          "p95": 4.109545,
+          "min": 2.74111,
+          "max": 4.651414
+        },
+        "delivery": {
+          "median": 3.5751425,
+          "p95": 4.826813,
+          "min": 2.919153,
+          "max": 5.232754
+        }
+      },
+      "result_sha": "cf2ae8917ffed2076fec29280f80472330cd22c883c3fac29b8c622be963eeda"
+    },
+    {
+      "kind": "prime",
+      "n": 100000,
+      "mode": "v3",
+      "samples": 30,
+      "wall_ms": {
+        "median": 116.36877899999999,
+        "p95": 150.063208,
+        "min": 103.313529,
+        "max": 179.295504
+      },
+      "outer_ms": {
+        "median": 128.78823849999998,
+        "p95": 169.200006,
+        "min": 115.087102,
+        "max": 190.673883
+      },
+      "cpu_ms": {
+        "median": 110.0935,
+        "p95": 143.018,
+        "min": 96.417,
+        "max": 152.098
+      },
+      "outer_cpu_ms": {
+        "median": 122.6715,
+        "p95": 162.737,
+        "min": 106.767,
+        "max": 164.374
+      },
+      "self_rss_kib": {
+        "median": 102962.0,
+        "p95": 106280,
+        "min": 102936,
+        "max": 106408
+      },
+      "child_rss_kib": {
+        "median": 10096.0,
+        "p95": 11208,
+        "min": 9672,
+        "max": 12200
+      },
+      "ipc_bytes": {
+        "median": 143386.0,
+        "p95": 143386,
+        "min": 143386,
+        "max": 143386
+      },
+      "prefix_ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "disk_bytes": {
+        "median": 548931.0,
+        "p95": 548931,
+        "min": 548931,
+        "max": 548931
+      },
+      "disk_allocated_bytes": {
+        "median": 602112.0,
+        "p95": 602112,
+        "min": 602112,
+        "max": 602112
+      },
+      "files": {
+        "median": 20.0,
+        "p95": 20,
+        "min": 20,
+        "max": 20
+      },
+      "records": {
+        "median": 15.0,
+        "p95": 15,
+        "min": 15,
+        "max": 15
+      },
+      "anchor_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "charge": 17,
+      "launched": 4,
+      "prefix_launched": 0,
+      "adopted": 0,
+      "retry_ms": null,
+      "stages_ms": {
+        "plan": {
+          "median": 0.127317,
+          "p95": 0.257918,
+          "min": 0.100001,
+          "max": 0.506291
+        },
+        "init": {
+          "median": 1.780615,
+          "p95": 4.566872,
+          "min": 1.234518,
+          "max": 5.189338
+        },
+        "reserve": {
+          "median": 1.5381445,
+          "p95": 2.708716,
+          "min": 1.10304,
+          "max": 4.6682
+        },
+        "execute": {
+          "median": 89.725692,
+          "p95": 121.966985,
+          "min": 79.801943,
+          "max": 150.993369
+        },
+        "export_verify": {
+          "median": 18.4191445,
+          "p95": 21.626309,
+          "min": 16.033171,
+          "max": 22.075028
+        },
+        "delivery": {
+          "median": 3.246556,
+          "p95": 3.830825,
+          "min": 2.722347,
+          "max": 3.964906
+        }
+      },
+      "result_sha": "cf2ae8917ffed2076fec29280f80472330cd22c883c3fac29b8c622be963eeda"
+    },
+    {
+      "kind": "prime",
+      "n": 100000,
+      "mode": "v4",
+      "samples": 30,
+      "wall_ms": {
+        "median": 196.0968,
+        "p95": 260.024642,
+        "min": 174.770957,
+        "max": 303.796782
+      },
+      "outer_ms": {
+        "median": 216.153907,
+        "p95": 277.667251,
+        "min": 190.010536,
+        "max": 322.23961
+      },
+      "cpu_ms": {
+        "median": 181.5525,
+        "p95": 230.267,
+        "min": 156.965,
+        "max": 284.182
+      },
+      "outer_cpu_ms": {
+        "median": 200.389,
+        "p95": 248.182,
+        "min": 173.543,
+        "max": 303.324
+      },
+      "self_rss_kib": {
+        "median": 102962.0,
+        "p95": 106280,
+        "min": 102936,
+        "max": 106664
+      },
+      "child_rss_kib": {
+        "median": 10340.0,
+        "p95": 10908,
+        "min": 9928,
+        "max": 10928
+      },
+      "ipc_bytes": {
+        "median": 143386.0,
+        "p95": 143386,
+        "min": 143386,
+        "max": 143386
+      },
+      "prefix_ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "disk_bytes": {
+        "median": 832333.0,
+        "p95": 832333,
+        "min": 832333,
+        "max": 832333
+      },
+      "disk_allocated_bytes": {
+        "median": 991232.0,
+        "p95": 991232,
+        "min": 991232,
+        "max": 991232
+      },
+      "files": {
+        "median": 52.0,
+        "p95": 52,
+        "min": 52,
+        "max": 52
+      },
+      "records": {
+        "median": 15.0,
+        "p95": 15,
+        "min": 15,
+        "max": 15
+      },
+      "anchor_records": {
+        "median": 15.0,
+        "p95": 15,
+        "min": 15,
+        "max": 15
+      },
+      "prefix_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "charge": 17,
+      "launched": 4,
+      "prefix_launched": 0,
+      "adopted": 0,
+      "retry_ms": null,
+      "stages_ms": {
+        "plan": {
+          "median": 0.1299655,
+          "p95": 0.316316,
+          "min": 0.100131,
+          "max": 0.343116
+        },
+        "init": {
+          "median": 3.264983,
+          "p95": 6.944735,
+          "min": 2.157787,
+          "max": 6.998291
+        },
+        "reserve": {
+          "median": 3.280076,
+          "p95": 6.519098,
+          "min": 2.582766,
+          "max": 7.105087
+        },
+        "execute": {
+          "median": 154.9283845,
+          "p95": 220.386835,
+          "min": 136.674012,
+          "max": 255.706712
+        },
+        "export_verify": {
+          "median": 29.703281,
+          "p95": 43.647832,
+          "min": 27.548243,
+          "max": 50.938855
+        },
+        "delivery": {
+          "median": 3.2962935,
+          "p95": 4.237136,
+          "min": 2.637258,
+          "max": 4.473972
+        }
+      },
+      "result_sha": "cf2ae8917ffed2076fec29280f80472330cd22c883c3fac29b8c622be963eeda"
+    },
+    {
+      "kind": "prime",
+      "n": 100000,
+      "mode": "v3-recompute",
+      "samples": 30,
+      "wall_ms": {
+        "median": 234.589089,
+        "p95": 288.283236,
+        "min": 212.234331,
+        "max": 288.605666
+      },
+      "outer_ms": {
+        "median": 262.615616,
+        "p95": 314.157411,
+        "min": 236.117747,
+        "max": 324.528709
+      },
+      "cpu_ms": {
+        "median": 230.915,
+        "p95": 276.313,
+        "min": 212.889,
+        "max": 293.394
+      },
+      "outer_cpu_ms": {
+        "median": 260.9735,
+        "p95": 313.501,
+        "min": 241.807,
+        "max": 327.484
+      },
+      "self_rss_kib": {
+        "median": 102962.0,
+        "p95": 106280,
+        "min": 102936,
+        "max": 106664
+      },
+      "child_rss_kib": {
+        "median": 10722.0,
+        "p95": 12740,
+        "min": 10176,
+        "max": 14148
+      },
+      "ipc_bytes": {
+        "median": 143434.0,
+        "p95": 143434,
+        "min": 143434,
+        "max": 143434
+      },
+      "prefix_ipc_bytes": {
+        "median": 71708.0,
+        "p95": 71708,
+        "min": 71708,
+        "max": 71708
+      },
+      "disk_bytes": {
+        "median": 625886.0,
+        "p95": 625886,
+        "min": 625886,
+        "max": 625886
+      },
+      "disk_allocated_bytes": {
+        "median": 720896.0,
+        "p95": 720896,
+        "min": 720896,
+        "max": 720896
+      },
+      "files": {
+        "median": 33.0,
+        "p95": 33,
+        "min": 33,
+        "max": 33
+      },
+      "records": {
+        "median": 27.0,
+        "p95": 27,
+        "min": 27,
+        "max": 27
+      },
+      "anchor_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_records": {
+        "median": 12.0,
+        "p95": 12,
+        "min": 12,
+        "max": 12
+      },
+      "charge": 34,
+      "launched": 4,
+      "prefix_launched": 3,
+      "adopted": 0,
+      "retry_ms": {
+        "median": 179.747864,
+        "p95": 228.258835,
+        "min": 166.990742,
+        "max": 231.716576
+      },
+      "stages_ms": {
+        "plan": {
+          "median": 0.1329095,
+          "p95": 0.220101,
+          "min": 0.107742,
+          "max": 0.417529
+        },
+        "init": {
+          "median": 1.9165035000000001,
+          "p95": 5.521734,
+          "min": 1.138533,
+          "max": 5.936424
+        },
+        "failed_prefix": {
+          "median": 51.695522,
+          "p95": 60.221683,
+          "min": 43.926017,
+          "max": 70.587672
+        },
+        "prefix_snapshot": {
+          "median": 0.050371,
+          "p95": 0.098829,
+          "min": 0.045498,
+          "max": 0.116906
+        },
+        "retry_plan": {
+          "median": 0.017922,
+          "p95": 0.021823,
+          "min": 0.015132,
+          "max": 0.024407
+        },
+        "reserve": {
+          "median": 3.7362655,
+          "p95": 4.802908,
+          "min": 2.878532,
+          "max": 5.662236
+        },
+        "execute": {
+          "median": 148.3645325,
+          "p95": 195.450042,
+          "min": 135.79927,
+          "max": 198.451555
+        },
+        "export_verify": {
+          "median": 23.805601000000003,
+          "p95": 29.434434,
+          "min": 21.538647,
+          "max": 32.233595
+        },
+        "delivery": {
+          "median": 3.4364134999999996,
+          "p95": 5.375289,
+          "min": 2.750679,
+          "max": 6.516081
+        }
+      },
+      "result_sha": "cf2ae8917ffed2076fec29280f80472330cd22c883c3fac29b8c622be963eeda"
+    },
+    {
+      "kind": "prime",
+      "n": 100000,
+      "mode": "v3-adopt",
+      "samples": 30,
+      "wall_ms": {
+        "median": 184.97409950000002,
+        "p95": 210.243008,
+        "min": 169.844361,
+        "max": 232.284534
+      },
+      "outer_ms": {
+        "median": 209.83948800000002,
+        "p95": 253.56068,
+        "min": 191.915403,
+        "max": 255.01357
+      },
+      "cpu_ms": {
+        "median": 180.836,
+        "p95": 210.559,
+        "min": 163.114,
+        "max": 227.171
+      },
+      "outer_cpu_ms": {
+        "median": 206.916,
+        "p95": 253.495,
+        "min": 186.856,
+        "max": 267.434
+      },
+      "self_rss_kib": {
+        "median": 102962.0,
+        "p95": 106280,
+        "min": 102936,
+        "max": 106664
+      },
+      "child_rss_kib": {
+        "median": 10624.0,
+        "p95": 15816,
+        "min": 9928,
+        "max": 23888
+      },
+      "ipc_bytes": {
+        "median": 71714.0,
+        "p95": 71714,
+        "min": 71714,
+        "max": 71714
+      },
+      "prefix_ipc_bytes": {
+        "median": 71700.0,
+        "p95": 71700,
+        "min": 71700,
+        "max": 71700
+      },
+      "disk_bytes": {
+        "median": 557224.0,
+        "p95": 557224,
+        "min": 557224,
+        "max": 557224
+      },
+      "disk_allocated_bytes": {
+        "median": 643072.0,
+        "p95": 643072,
+        "min": 643072,
+        "max": 643072
+      },
+      "files": {
+        "median": 29.0,
+        "p95": 29,
+        "min": 29,
+        "max": 29
+      },
+      "records": {
+        "median": 23.0,
+        "p95": 23,
+        "min": 23,
+        "max": 23
+      },
+      "anchor_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_records": {
+        "median": 12.0,
+        "p95": 12,
+        "min": 12,
+        "max": 12
+      },
+      "charge": 34,
+      "launched": 2,
+      "prefix_launched": 3,
+      "adopted": 2,
+      "retry_ms": {
+        "median": 130.536986,
+        "p95": 150.846746,
+        "min": 121.570884,
+        "max": 172.875876
+      },
+      "stages_ms": {
+        "plan": {
+          "median": 0.1220385,
+          "p95": 0.184227,
+          "min": 0.100931,
+          "max": 0.218679
+        },
+        "init": {
+          "median": 1.8908045,
+          "p95": 3.514639,
+          "min": 1.264663,
+          "max": 4.101196
+        },
+        "failed_prefix": {
+          "median": 51.5901545,
+          "p95": 60.873905,
+          "min": 44.49655,
+          "max": 67.155027
+        },
+        "prefix_snapshot": {
+          "median": 0.0488335,
+          "p95": 0.066,
+          "min": 0.043595,
+          "max": 0.116595
+        },
+        "retry_plan": {
+          "median": 3.096945,
+          "p95": 7.670774,
+          "min": 2.566993,
+          "max": 7.718305
+        },
+        "reserve": {
+          "median": 3.7313725,
+          "p95": 4.391238,
+          "min": 3.162539,
+          "max": 4.623983
+        },
+        "execute": {
+          "median": 98.63477449999999,
+          "p95": 117.553897,
+          "min": 92.48262,
+          "max": 139.098252
+        },
+        "export_verify": {
+          "median": 21.348659,
+          "p95": 28.315796,
+          "min": 19.166638,
+          "max": 30.05051
+        },
+        "delivery": {
+          "median": 3.2004835,
+          "p95": 4.562675,
+          "min": 2.654389,
+          "max": 4.899763
+        }
+      },
+      "result_sha": "cf2ae8917ffed2076fec29280f80472330cd22c883c3fac29b8c622be963eeda"
+    },
+    {
+      "kind": "prime",
+      "n": 100000,
+      "mode": "v4-recompute",
+      "samples": 30,
+      "wall_ms": {
+        "median": 425.837513,
+        "p95": 476.455886,
+        "min": 366.498416,
+        "max": 569.682903
+      },
+      "outer_ms": {
+        "median": 470.18210050000005,
+        "p95": 518.761467,
+        "min": 404.148183,
+        "max": 616.164181
+      },
+      "cpu_ms": {
+        "median": 404.62699999999995,
+        "p95": 448.806,
+        "min": 341.556,
+        "max": 485.059
+      },
+      "outer_cpu_ms": {
+        "median": 450.952,
+        "p95": 499.324,
+        "min": 383.028,
+        "max": 537.59
+      },
+      "self_rss_kib": {
+        "median": 102962.0,
+        "p95": 106280,
+        "min": 102936,
+        "max": 106408
+      },
+      "child_rss_kib": {
+        "median": 11340.0,
+        "p95": 14784,
+        "min": 10552,
+        "max": 15832
+      },
+      "ipc_bytes": {
+        "median": 143434.0,
+        "p95": 143434,
+        "min": 143434,
+        "max": 143434
+      },
+      "prefix_ipc_bytes": {
+        "median": 71708.0,
+        "p95": 71708,
+        "min": 71708,
+        "max": 71708
+      },
+      "disk_bytes": {
+        "median": 988028.0,
+        "p95": 988028,
+        "min": 988028,
+        "max": 988028
+      },
+      "disk_allocated_bytes": {
+        "median": 1273856.0,
+        "p95": 1273856,
+        "min": 1273856,
+        "max": 1273856
+      },
+      "files": {
+        "median": 89.0,
+        "p95": 89,
+        "min": 89,
+        "max": 89
+      },
+      "records": {
+        "median": 27.0,
+        "p95": 27,
+        "min": 27,
+        "max": 27
+      },
+      "anchor_records": {
+        "median": 27.0,
+        "p95": 27,
+        "min": 27,
+        "max": 27
+      },
+      "prefix_records": {
+        "median": 12.0,
+        "p95": 12,
+        "min": 12,
+        "max": 12
+      },
+      "charge": 34,
+      "launched": 4,
+      "prefix_launched": 3,
+      "adopted": 0,
+      "retry_ms": {
+        "median": 317.397102,
+        "p95": 360.553381,
+        "min": 279.788694,
+        "max": 383.955006
+      },
+      "stages_ms": {
+        "plan": {
+          "median": 0.1167205,
+          "p95": 0.298199,
+          "min": 0.09954,
+          "max": 0.354594
+        },
+        "init": {
+          "median": 3.288098,
+          "p95": 11.798564,
+          "min": 2.652682,
+          "max": 14.517697
+        },
+        "failed_prefix": {
+          "median": 98.9870195,
+          "p95": 137.002064,
+          "min": 83.117142,
+          "max": 173.588901
+        },
+        "prefix_snapshot": {
+          "median": 0.10882449999999999,
+          "p95": 0.187723,
+          "min": 0.096035,
+          "max": 0.204988
+        },
+        "retry_plan": {
+          "median": 0.0189085,
+          "p95": 0.030085,
+          "min": 0.017266,
+          "max": 0.033611
+        },
+        "reserve": {
+          "median": 7.307311,
+          "p95": 12.713442,
+          "min": 6.079985,
+          "max": 18.000352
+        },
+        "execute": {
+          "median": 263.48979899999995,
+          "p95": 307.427751,
+          "min": 234.74822,
+          "max": 324.248158
+        },
+        "export_verify": {
+          "median": 39.9722565,
+          "p95": 53.287999,
+          "min": 33.976941,
+          "max": 56.692371
+        },
+        "delivery": {
+          "median": 3.4922405000000003,
+          "p95": 4.259004,
+          "min": 2.968788,
+          "max": 5.744675
+        }
+      },
+      "result_sha": "cf2ae8917ffed2076fec29280f80472330cd22c883c3fac29b8c622be963eeda"
+    },
+    {
+      "kind": "prime",
+      "n": 100000,
+      "mode": "v4-adopt",
+      "samples": 30,
+      "wall_ms": {
+        "median": 317.43188050000003,
+        "p95": 389.264391,
+        "min": 285.687545,
+        "max": 508.186887
+      },
+      "outer_ms": {
+        "median": 354.1526655,
+        "p95": 431.596199,
+        "min": 318.599357,
+        "max": 544.748298
+      },
+      "cpu_ms": {
+        "median": 296.485,
+        "p95": 352.832,
+        "min": 268.591,
+        "max": 561.569
+      },
+      "outer_cpu_ms": {
+        "median": 338.4415,
+        "p95": 398.193,
+        "min": 304.074,
+        "max": 603.224
+      },
+      "self_rss_kib": {
+        "median": 102962.0,
+        "p95": 106280,
+        "min": 102936,
+        "max": 106408
+      },
+      "child_rss_kib": {
+        "median": 11134.0,
+        "p95": 14392,
+        "min": 10288,
+        "max": 15812
+      },
+      "ipc_bytes": {
+        "median": 71714.0,
+        "p95": 71714,
+        "min": 71714,
+        "max": 71714
+      },
+      "prefix_ipc_bytes": {
+        "median": 71700.0,
+        "p95": 71700,
+        "min": 71700,
+        "max": 71700
+      },
+      "disk_bytes": {
+        "median": 849736.0,
+        "p95": 849736,
+        "min": 849736,
+        "max": 849736
+      },
+      "disk_allocated_bytes": {
+        "median": 1101824.0,
+        "p95": 1101824,
+        "min": 1101824,
+        "max": 1101824
+      },
+      "files": {
+        "median": 77.0,
+        "p95": 77,
+        "min": 77,
+        "max": 77
+      },
+      "records": {
+        "median": 23.0,
+        "p95": 23,
+        "min": 23,
+        "max": 23
+      },
+      "anchor_records": {
+        "median": 23.0,
+        "p95": 23,
+        "min": 23,
+        "max": 23
+      },
+      "prefix_records": {
+        "median": 12.0,
+        "p95": 12,
+        "min": 12,
+        "max": 12
+      },
+      "charge": 34,
+      "launched": 2,
+      "prefix_launched": 3,
+      "adopted": 2,
+      "retry_ms": {
+        "median": 218.50652100000002,
+        "p95": 286.425188,
+        "min": 199.210176,
+        "max": 396.326003
+      },
+      "stages_ms": {
+        "plan": {
+          "median": 0.120557,
+          "p95": 0.255685,
+          "min": 0.101904,
+          "max": 0.308875
+        },
+        "init": {
+          "median": 3.2701455,
+          "p95": 8.143764,
+          "min": 2.481945,
+          "max": 8.748735
+        },
+        "failed_prefix": {
+          "median": 94.79906650000001,
+          "p95": 117.712376,
+          "min": 83.071613,
+          "max": 126.833918
+        },
+        "prefix_snapshot": {
+          "median": 0.112274,
+          "p95": 0.158979,
+          "min": 0.097447,
+          "max": 0.225609
+        },
+        "retry_plan": {
+          "median": 5.326573,
+          "p95": 5.938436,
+          "min": 4.678095,
+          "max": 6.570142
+        },
+        "reserve": {
+          "median": 7.273383,
+          "p95": 11.099562,
+          "min": 6.349775,
+          "max": 14.020598
+        },
+        "execute": {
+          "median": 165.81526000000002,
+          "p95": 232.190042,
+          "min": 151.350256,
+          "max": 327.475491
+        },
+        "export_verify": {
+          "median": 36.052996500000006,
+          "p95": 51.832651,
+          "min": 30.231874,
+          "max": 56.788286
+        },
+        "delivery": {
+          "median": 3.421176,
+          "p95": 4.822508,
+          "min": 2.627083,
+          "max": 9.719276
+        }
+      },
+      "result_sha": "cf2ae8917ffed2076fec29280f80472330cd22c883c3fac29b8c622be963eeda"
+    },
+    {
+      "kind": "dag",
+      "n": 8,
+      "mode": "direct",
+      "samples": 30,
+      "wall_ms": {
+        "median": 1.1677215,
+        "p95": 1.89337,
+        "min": 0.895217,
+        "max": 4.642736
+      },
+      "outer_ms": {
+        "median": 3.451324,
+        "p95": 4.766092,
+        "min": 2.849298,
+        "max": 10.041812
+      },
+      "cpu_ms": {
+        "median": 0.7124999999999999,
+        "p95": 1.463,
+        "min": 0.565,
+        "max": 1.619
+      },
+      "outer_cpu_ms": {
+        "median": 2.622,
+        "p95": 4.32,
+        "min": 2.173,
+        "max": 5.909
+      },
+      "self_rss_kib": {
+        "median": 102956.0,
+        "p95": 106408,
+        "min": 102936,
+        "max": 106664
+      },
+      "child_rss_kib": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "disk_bytes": {
+        "median": 388.0,
+        "p95": 388,
+        "min": 388,
+        "max": 388
+      },
+      "disk_allocated_bytes": {
+        "median": 4096.0,
+        "p95": 4096,
+        "min": 4096,
+        "max": 4096
+      },
+      "files": {
+        "median": 1.0,
+        "p95": 1,
+        "min": 1,
+        "max": 1
+      },
+      "records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "anchor_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "charge": 0,
+      "launched": 0,
+      "prefix_launched": 0,
+      "adopted": 0,
+      "retry_ms": null,
+      "stages_ms": {
+        "plan": {
+          "median": 0.281153,
+          "p95": 0.509947,
+          "min": 0.224829,
+          "max": 1.034917
+        },
+        "execute": {
+          "median": 0.0162645,
+          "p95": 0.083055,
+          "min": 0.012449,
+          "max": 0.142965
+        },
+        "delivery": {
+          "median": 0.8009854999999999,
+          "p95": 1.313266,
+          "min": 0.573183,
+          "max": 4.322514
+        }
+      },
+      "result_sha": "44a96f32de315f1d732383991cf95a7b3738b36d7b0074032f8afecd3c9a12ea"
+    },
+    {
+      "kind": "dag",
+      "n": 8,
+      "mode": "child",
+      "samples": 30,
+      "wall_ms": {
+        "median": 12.8378915,
+        "p95": 19.205761,
+        "min": 11.064901,
+        "max": 48.669311
+      },
+      "outer_ms": {
+        "median": 14.960388,
+        "p95": 21.972845,
+        "min": 13.159844,
+        "max": 51.108987
+      },
+      "cpu_ms": {
+        "median": 20.387999999999998,
+        "p95": 26.26,
+        "min": 16.978,
+        "max": 29.908
+      },
+      "outer_cpu_ms": {
+        "median": 22.572000000000003,
+        "p95": 30.002,
+        "min": 19.015,
+        "max": 32.457
+      },
+      "self_rss_kib": {
+        "median": 102962.0,
+        "p95": 106408,
+        "min": 102936,
+        "max": 106664
+      },
+      "child_rss_kib": {
+        "median": 5832.0,
+        "p95": 6024,
+        "min": 5512,
+        "max": 6216
+      },
+      "ipc_bytes": {
+        "median": 48162.0,
+        "p95": 48162,
+        "min": 48162,
+        "max": 48162
+      },
+      "prefix_ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "disk_bytes": {
+        "median": 7324.0,
+        "p95": 7324,
+        "min": 7324,
+        "max": 7324
+      },
+      "disk_allocated_bytes": {
+        "median": 12288.0,
+        "p95": 12288,
+        "min": 12288,
+        "max": 12288
+      },
+      "files": {
+        "median": 2.0,
+        "p95": 2,
+        "min": 2,
+        "max": 2
+      },
+      "records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "anchor_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "charge": 0,
+      "launched": 8,
+      "prefix_launched": 0,
+      "adopted": 0,
+      "retry_ms": null,
+      "stages_ms": {
+        "plan": {
+          "median": 0.2874025,
+          "p95": 0.940033,
+          "min": 0.224538,
+          "max": 0.968367
+        },
+        "execute": {
+          "median": 10.673323,
+          "p95": 16.399068,
+          "min": 8.734894,
+          "max": 46.708551
+        },
+        "export_verify": {
+          "median": 1.2253485,
+          "p95": 1.764034,
+          "min": 0.8975,
+          "max": 4.011537
+        },
+        "delivery": {
+          "median": 0.5869985,
+          "p95": 0.7715,
+          "min": 0.358509,
+          "max": 0.775237
+        }
+      },
+      "result_sha": "44a96f32de315f1d732383991cf95a7b3738b36d7b0074032f8afecd3c9a12ea"
+    },
+    {
+      "kind": "dag",
+      "n": 8,
+      "mode": "child-serial",
+      "samples": 30,
+      "wall_ms": {
+        "median": 16.653728,
+        "p95": 30.27878,
+        "min": 14.452484,
+        "max": 37.240206
+      },
+      "outer_ms": {
+        "median": 19.55857,
+        "p95": 32.587825,
+        "min": 16.319327,
+        "max": 39.933588
+      },
+      "cpu_ms": {
+        "median": 19.631999999999998,
+        "p95": 34.652,
+        "min": 17.243,
+        "max": 42.534
+      },
+      "outer_cpu_ms": {
+        "median": 22.250500000000002,
+        "p95": 36.654,
+        "min": 18.591,
+        "max": 45.184
+      },
+      "self_rss_kib": {
+        "median": 102956.0,
+        "p95": 106408,
+        "min": 102936,
+        "max": 106408
+      },
+      "child_rss_kib": {
+        "median": 5704.0,
+        "p95": 5832,
+        "min": 5320,
+        "max": 5960
+      },
+      "ipc_bytes": {
+        "median": 48434.0,
+        "p95": 48434,
+        "min": 48434,
+        "max": 48434
+      },
+      "prefix_ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "disk_bytes": {
+        "median": 7324.0,
+        "p95": 7324,
+        "min": 7324,
+        "max": 7324
+      },
+      "disk_allocated_bytes": {
+        "median": 12288.0,
+        "p95": 12288,
+        "min": 12288,
+        "max": 12288
+      },
+      "files": {
+        "median": 2.0,
+        "p95": 2,
+        "min": 2,
+        "max": 2
+      },
+      "records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "anchor_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "charge": 0,
+      "launched": 8,
+      "prefix_launched": 0,
+      "adopted": 0,
+      "retry_ms": null,
+      "stages_ms": {
+        "plan": {
+          "median": 0.32457349999999996,
+          "p95": 0.57795,
+          "min": 0.263847,
+          "max": 0.670369
+        },
+        "execute": {
+          "median": 14.4355985,
+          "p95": 27.80628,
+          "min": 12.435804,
+          "max": 33.327597
+        },
+        "export_verify": {
+          "median": 1.2459799999999999,
+          "p95": 2.328093,
+          "min": 0.928577,
+          "max": 2.849028
+        },
+        "delivery": {
+          "median": 0.567374,
+          "p95": 1.277292,
+          "min": 0.446062,
+          "max": 1.76118
+        }
+      },
+      "result_sha": "44a96f32de315f1d732383991cf95a7b3738b36d7b0074032f8afecd3c9a12ea"
+    },
+    {
+      "kind": "dag",
+      "n": 8,
+      "mode": "v3",
+      "samples": 30,
+      "wall_ms": {
+        "median": 104.069353,
+        "p95": 159.338222,
+        "min": 89.761733,
+        "max": 183.076178
+      },
+      "outer_ms": {
+        "median": 109.85057499999999,
+        "p95": 167.68107,
+        "min": 94.179675,
+        "max": 188.555002
+      },
+      "cpu_ms": {
+        "median": 82.1765,
+        "p95": 112.459,
+        "min": 72.434,
+        "max": 134.231
+      },
+      "outer_cpu_ms": {
+        "median": 86.2155,
+        "p95": 116.079,
+        "min": 76.143,
+        "max": 141.23
+      },
+      "self_rss_kib": {
+        "median": 102956.0,
+        "p95": 106408,
+        "min": 102936,
+        "max": 106408
+      },
+      "child_rss_kib": {
+        "median": 10276.0,
+        "p95": 10568,
+        "min": 9800,
+        "max": 10996
+      },
+      "ipc_bytes": {
+        "median": 51802.0,
+        "p95": 51802,
+        "min": 51802,
+        "max": 51802
+      },
+      "prefix_ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "disk_bytes": {
+        "median": 33835.0,
+        "p95": 33835,
+        "min": 33835,
+        "max": 33835
+      },
+      "disk_allocated_bytes": {
+        "median": 131072.0,
+        "p95": 131072,
+        "min": 131072,
+        "max": 131072
+      },
+      "files": {
+        "median": 32.0,
+        "p95": 32,
+        "min": 32,
+        "max": 32
+      },
+      "records": {
+        "median": 27.0,
+        "p95": 27,
+        "min": 27,
+        "max": 27
+      },
+      "anchor_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "charge": 41,
+      "launched": 8,
+      "prefix_launched": 0,
+      "adopted": 0,
+      "retry_ms": null,
+      "stages_ms": {
+        "plan": {
+          "median": 0.2789245,
+          "p95": 0.4523,
+          "min": 0.209245,
+          "max": 0.901867
+        },
+        "init": {
+          "median": 1.9588225000000001,
+          "p95": 5.182823,
+          "min": 1.324964,
+          "max": 5.423141
+        },
+        "reserve": {
+          "median": 1.7032785000000001,
+          "p95": 3.192124,
+          "min": 1.321759,
+          "max": 3.652767
+        },
+        "execute": {
+          "median": 93.88566800000001,
+          "p95": 142.452982,
+          "min": 81.401751,
+          "max": 171.758859
+        },
+        "export_verify": {
+          "median": 5.527588,
+          "p95": 9.101537,
+          "min": 4.34559,
+          "max": 9.458914
+        },
+        "delivery": {
+          "median": 0.5839639999999999,
+          "p95": 0.775587,
+          "min": 0.404689,
+          "max": 0.956359
+        }
+      },
+      "result_sha": "44a96f32de315f1d732383991cf95a7b3738b36d7b0074032f8afecd3c9a12ea"
+    },
+    {
+      "kind": "dag",
+      "n": 8,
+      "mode": "v4",
+      "samples": 30,
+      "wall_ms": {
+        "median": 209.39322149999998,
+        "p95": 315.086942,
+        "min": 179.66084,
+        "max": 346.891548
+      },
+      "outer_ms": {
+        "median": 216.5495655,
+        "p95": 323.87387,
+        "min": 186.935778,
+        "max": 355.313587
+      },
+      "cpu_ms": {
+        "median": 156.5285,
+        "p95": 198.391,
+        "min": 133.126,
+        "max": 206.825
+      },
+      "outer_cpu_ms": {
+        "median": 161.68400000000003,
+        "p95": 204.759,
+        "min": 139.219,
+        "max": 212.005
+      },
+      "self_rss_kib": {
+        "median": 102956.0,
+        "p95": 106280,
+        "min": 102936,
+        "max": 106664
+      },
+      "child_rss_kib": {
+        "median": 10460.0,
+        "p95": 10884,
+        "min": 10168,
+        "max": 11048
+      },
+      "ipc_bytes": {
+        "median": 51802.0,
+        "p95": 51802,
+        "min": 51802,
+        "max": 51802
+      },
+      "prefix_ipc_bytes": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "disk_bytes": {
+        "median": 69498.0,
+        "p95": 69498,
+        "min": 69498,
+        "max": 69498
+      },
+      "disk_allocated_bytes": {
+        "median": 360448.0,
+        "p95": 360448,
+        "min": 360448,
+        "max": 360448
+      },
+      "files": {
+        "median": 88.0,
+        "p95": 88,
+        "min": 88,
+        "max": 88
+      },
+      "records": {
+        "median": 27.0,
+        "p95": 27,
+        "min": 27,
+        "max": 27
+      },
+      "anchor_records": {
+        "median": 27.0,
+        "p95": 27,
+        "min": 27,
+        "max": 27
+      },
+      "prefix_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "charge": 41,
+      "launched": 8,
+      "prefix_launched": 0,
+      "adopted": 0,
+      "retry_ms": null,
+      "stages_ms": {
+        "plan": {
+          "median": 0.2742075,
+          "p95": 0.437779,
+          "min": 0.231629,
+          "max": 0.971112
+        },
+        "init": {
+          "median": 3.054351,
+          "p95": 5.205113,
+          "min": 2.404238,
+          "max": 88.671176
+        },
+        "reserve": {
+          "median": 3.2871715,
+          "p95": 4.306991,
+          "min": 2.652351,
+          "max": 5.233671
+        },
+        "execute": {
+          "median": 190.5905285,
+          "p95": 246.180369,
+          "min": 163.062709,
+          "max": 290.344499
+        },
+        "export_verify": {
+          "median": 10.586571,
+          "p95": 14.60623,
+          "min": 9.779747,
+          "max": 15.223308
+        },
+        "delivery": {
+          "median": 0.6510145,
+          "p95": 1.081568,
+          "min": 0.520253,
+          "max": 1.415339
+        }
+      },
+      "result_sha": "44a96f32de315f1d732383991cf95a7b3738b36d7b0074032f8afecd3c9a12ea"
+    },
+    {
+      "kind": "dag",
+      "n": 8,
+      "mode": "v3-recompute",
+      "samples": 30,
+      "wall_ms": {
+        "median": 223.4970355,
+        "p95": 311.289721,
+        "min": 197.444351,
+        "max": 317.289693
+      },
+      "outer_ms": {
+        "median": 231.747802,
+        "p95": 319.954674,
+        "min": 204.20213,
+        "max": 326.106695
+      },
+      "cpu_ms": {
+        "median": 191.403,
+        "p95": 260.608,
+        "min": 162.851,
+        "max": 283.291
+      },
+      "outer_cpu_ms": {
+        "median": 198.02949999999998,
+        "p95": 266.951,
+        "min": 168.403,
+        "max": 289.89
+      },
+      "self_rss_kib": {
+        "median": 102956.0,
+        "p95": 106280,
+        "min": 102936,
+        "max": 106664
+      },
+      "child_rss_kib": {
+        "median": 10686.0,
+        "p95": 10952,
+        "min": 10376,
+        "max": 11344
+      },
+      "ipc_bytes": {
+        "median": 51898.0,
+        "p95": 51898,
+        "min": 51898,
+        "max": 51898
+      },
+      "prefix_ipc_bytes": {
+        "median": 31611.0,
+        "p95": 31611,
+        "min": 31611,
+        "max": 31611
+      },
+      "disk_bytes": {
+        "median": 56148.0,
+        "p95": 56148,
+        "min": 56148,
+        "max": 56148
+      },
+      "disk_allocated_bytes": {
+        "median": 225280.0,
+        "p95": 225280,
+        "min": 225280,
+        "max": 225280
+      },
+      "files": {
+        "median": 54.0,
+        "p95": 54,
+        "min": 54,
+        "max": 54
+      },
+      "records": {
+        "median": 48.0,
+        "p95": 48,
+        "min": 48,
+        "max": 48
+      },
+      "anchor_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_records": {
+        "median": 21.0,
+        "p95": 21,
+        "min": 21,
+        "max": 21
+      },
+      "charge": 82,
+      "launched": 8,
+      "prefix_launched": 6,
+      "adopted": 0,
+      "retry_ms": {
+        "median": 152.6455225,
+        "p95": 205.161778,
+        "min": 127.994815,
+        "max": 210.323834
+      },
+      "stages_ms": {
+        "plan": {
+          "median": 0.2606175,
+          "p95": 0.395325,
+          "min": 0.228534,
+          "max": 0.395906
+        },
+        "init": {
+          "median": 1.8843679999999998,
+          "p95": 5.640001,
+          "min": 1.404073,
+          "max": 6.26613
+        },
+        "failed_prefix": {
+          "median": 70.178263,
+          "p95": 127.571183,
+          "min": 59.901322,
+          "max": 162.268645
+        },
+        "prefix_snapshot": {
+          "median": 0.0702605,
+          "p95": 0.136836,
+          "min": 0.058388,
+          "max": 0.156536
+        },
+        "retry_plan": {
+          "median": 0.0946425,
+          "p95": 0.13955,
+          "min": 0.080881,
+          "max": 0.144758
+        },
+        "reserve": {
+          "median": 2.324053,
+          "p95": 4.009334,
+          "min": 1.986859,
+          "max": 4.28685
+        },
+        "execute": {
+          "median": 141.024022,
+          "p95": 194.47782,
+          "min": 117.684996,
+          "max": 198.070696
+        },
+        "export_verify": {
+          "median": 7.801715,
+          "p95": 9.109718,
+          "min": 6.877307,
+          "max": 12.637417
+        },
+        "delivery": {
+          "median": 0.646803,
+          "p95": 1.09657,
+          "min": 0.466623,
+          "max": 1.499296
+        }
+      },
+      "result_sha": "44a96f32de315f1d732383991cf95a7b3738b36d7b0074032f8afecd3c9a12ea"
+    },
+    {
+      "kind": "dag",
+      "n": 8,
+      "mode": "v3-adopt",
+      "samples": 30,
+      "wall_ms": {
+        "median": 157.457121,
+        "p95": 202.31912,
+        "min": 140.667852,
+        "max": 206.060312
+      },
+      "outer_ms": {
+        "median": 165.81598,
+        "p95": 211.121692,
+        "min": 147.818834,
+        "max": 214.277132
+      },
+      "cpu_ms": {
+        "median": 129.1535,
+        "p95": 160.842,
+        "min": 112.179,
+        "max": 169.173
+      },
+      "outer_cpu_ms": {
+        "median": 136.529,
+        "p95": 167.631,
+        "min": 118.208,
+        "max": 178.227
+      },
+      "self_rss_kib": {
+        "median": 102962.0,
+        "p95": 106280,
+        "min": 102936,
+        "max": 106664
+      },
+      "child_rss_kib": {
+        "median": 10568.0,
+        "p95": 11036,
+        "min": 10188,
+        "max": 11156
+      },
+      "ipc_bytes": {
+        "median": 20265.0,
+        "p95": 20265,
+        "min": 20265,
+        "max": 20265
+      },
+      "prefix_ipc_bytes": {
+        "median": 31591.0,
+        "p95": 31591,
+        "min": 31591,
+        "max": 31591
+      },
+      "disk_bytes": {
+        "median": 49395.0,
+        "p95": 49395,
+        "min": 49395,
+        "max": 49395
+      },
+      "disk_allocated_bytes": {
+        "median": 184320.0,
+        "p95": 184320,
+        "min": 184320,
+        "max": 184320
+      },
+      "files": {
+        "median": 44.0,
+        "p95": 44,
+        "min": 44,
+        "max": 44
+      },
+      "records": {
+        "median": 38.0,
+        "p95": 38,
+        "min": 38,
+        "max": 38
+      },
+      "anchor_records": {
+        "median": 0.0,
+        "p95": 0,
+        "min": 0,
+        "max": 0
+      },
+      "prefix_records": {
+        "median": 21.0,
+        "p95": 21,
+        "min": 21,
+        "max": 21
+      },
+      "charge": 82,
+      "launched": 3,
+      "prefix_launched": 6,
+      "adopted": 5,
+      "retry_ms": {
+        "median": 82.107911,
+        "p95": 104.679552,
+        "min": 74.573052,
+        "max": 111.140382
+      },
+      "stages_ms": {
+        "plan": {
+          "median": 0.2780635,
+          "p95": 0.452346,
+          "min": 0.230507,
+          "max": 1.856063
+        },
+        "init": {
+          "median": 1.83115,
+          "p95": 6.367072,
+          "min": 1.380758,
+          "max": 7.412384
+        },
+        "failed_prefix": {
+          "median": 71.96565,
+          "p95": 100.077182,
+          "min": 62.376455,
+          "max": 111.15586
+        },
+        "prefix_snapshot": {
+          "median": 0.0666805,
+          "p95": 0.100632,
+          "min": 0.058949,
+          "max": 0.119771
+        },
+        "retry_plan": {
+          "median": 1.587143,
+          "p95": 1.988122,
+          "min": 1.420938,
+          "max": 1.989604
+        },
+        "reserve": {
+          "median": 2.164281,
+          "p95": 2.722392,
+          "min": 1.853419,
+          "max": 2.761711
+        },
+        "execute": {
+          "median": 69.683706,
+          "p95": 91.362703,
+          "min": 63.009401,
+          "max": 93.026221
+        },
+        "export_verify": {
+          "median": 7.560147000000001,
+          "p95": 11.508449,
+          "min": 6.546241,
+          "max": 16.159588
+        },
+        "delivery": {
+          "median": 0.6661975,
+          "p95": 1.121528,
+          "min": 0.495226,
+          "max": 1.825337
+        }
+      },
+      "result_sha": "44a96f32de315f1d732383991cf95a7b3738b36d7b0074032f8afecd3c9a12ea"
+    },
+    {
+      "kind": "dag",
+      "n": 8,
+      "mode": "v4-recompute",
+      "samples": 30,
+      "wall_ms": {
+        "median": 463.50390849999997,
+        "p95": 557.606585,
+        "min": 407.284981,
+        "max": 562.803993
+      },
+      "outer_ms": {
+        "median": 480.31865400000004,
+        "p95": 576.249237,
+        "min": 421.02553,
+        "max": 580.293217
+      },
+      "cpu_ms": {
+        "median": 376.006,
+        "p95": 460.458,
+        "min": 328.442,
+        "max": 468.954
+      },
+      "outer_cpu_ms": {
+        "median": 389.7795,
+        "p95": 477.22,
+        "min": 341.035,
+        "max": 485.965
+      },
+      "self_rss_kib": {
+        "median": 102956.0,
+        "p95": 106280,
+        "min": 102936,
+        "max": 106408
+      },
+      "child_rss_kib": {
+        "median": 11056.0,
+        "p95": 11504,
+        "min": 10684,
+        "max": 11544
+      },
+      "ipc_bytes": {
+        "median": 51898.0,
+        "p95": 51898,
+        "min": 51898,
+        "max": 51898
+      },
+      "prefix_ipc_bytes": {
+        "median": 31611.0,
+        "p95": 31611,
+        "min": 31611,
+        "max": 31611
+      },
+      "disk_bytes": {
+        "median": 117412.0,
+        "p95": 117412,
+        "min": 117412,
+        "max": 117412
+      },
+      "disk_allocated_bytes": {
+        "median": 630784.0,
+        "p95": 630784,
+        "min": 630784,
+        "max": 630784
+      },
+      "files": {
+        "median": 152.0,
+        "p95": 152,
+        "min": 152,
+        "max": 152
+      },
+      "records": {
+        "median": 48.0,
+        "p95": 48,
+        "min": 48,
+        "max": 48
+      },
+      "anchor_records": {
+        "median": 48.0,
+        "p95": 48,
+        "min": 48,
+        "max": 48
+      },
+      "prefix_records": {
+        "median": 21.0,
+        "p95": 21,
+        "min": 21,
+        "max": 21
+      },
+      "charge": 82,
+      "launched": 8,
+      "prefix_launched": 6,
+      "adopted": 0,
+      "retry_ms": {
+        "median": 312.5373275,
+        "p95": 404.587678,
+        "min": 281.755543,
+        "max": 415.798352
+      },
+      "stages_ms": {
+        "plan": {
+          "median": 0.2722795,
+          "p95": 0.390298,
+          "min": 0.228854,
+          "max": 0.747234
+        },
+        "init": {
+          "median": 3.4305025000000002,
+          "p95": 4.796718,
+          "min": 2.448722,
+          "max": 4.803679
+        },
+        "failed_prefix": {
+          "median": 142.782549,
+          "p95": 171.759301,
+          "min": 120.0202,
+          "max": 193.667145
+        },
+        "prefix_snapshot": {
+          "median": 0.1577425,
+          "p95": 0.31907,
+          "min": 0.138358,
+          "max": 0.452651
+        },
+        "retry_plan": {
+          "median": 0.0958195,
+          "p95": 0.39601,
+          "min": 0.085969,
+          "max": 0.474734
+        },
+        "reserve": {
+          "median": 5.862546999999999,
+          "p95": 8.830058,
+          "min": 4.773163,
+          "max": 11.191928
+        },
+        "execute": {
+          "median": 287.47484699999995,
+          "p95": 382.310025,
+          "min": 259.588431,
+          "max": 390.798636
+        },
+        "export_verify": {
+          "median": 17.4916465,
+          "p95": 27.781646,
+          "min": 15.219413,
+          "max": 28.629633
+        },
+        "delivery": {
+          "median": 0.682527,
+          "p95": 0.969439,
+          "min": 0.488344,
+          "max": 0.978092
+        }
+      },
+      "result_sha": "44a96f32de315f1d732383991cf95a7b3738b36d7b0074032f8afecd3c9a12ea"
+    },
+    {
+      "kind": "dag",
+      "n": 8,
+      "mode": "v4-adopt",
+      "samples": 30,
+      "wall_ms": {
+        "median": 316.27988500000004,
+        "p95": 383.055419,
+        "min": 288.371891,
+        "max": 396.129366
+      },
+      "outer_ms": {
+        "median": 331.0724365,
+        "p95": 400.381451,
+        "min": 300.721811,
+        "max": 410.263355
+      },
+      "cpu_ms": {
+        "median": 245.25349999999997,
+        "p95": 303.31,
+        "min": 221.725,
+        "max": 304.199
+      },
+      "outer_cpu_ms": {
+        "median": 257.061,
+        "p95": 315.296,
+        "min": 233.783,
+        "max": 318.004
+      },
+      "self_rss_kib": {
+        "median": 102962.0,
+        "p95": 106408,
+        "min": 102936,
+        "max": 106664
+      },
+      "child_rss_kib": {
+        "median": 10756.0,
+        "p95": 11136,
+        "min": 10460,
+        "max": 11260
+      },
+      "ipc_bytes": {
+        "median": 20265.0,
+        "p95": 20265,
+        "min": 20265,
+        "max": 20265
+      },
+      "prefix_ipc_bytes": {
+        "median": 31591.0,
+        "p95": 31591,
+        "min": 31591,
+        "max": 31591
+      },
+      "disk_bytes": {
+        "median": 101510.0,
+        "p95": 101510,
+        "min": 101510,
+        "max": 101510
+      },
+      "disk_allocated_bytes": {
+        "median": 507904.0,
+        "p95": 507904,
+        "min": 507904,
+        "max": 507904
+      },
+      "files": {
+        "median": 122.0,
+        "p95": 122,
+        "min": 122,
+        "max": 122
+      },
+      "records": {
+        "median": 38.0,
+        "p95": 38,
+        "min": 38,
+        "max": 38
+      },
+      "anchor_records": {
+        "median": 38.0,
+        "p95": 38,
+        "min": 38,
+        "max": 38
+      },
+      "prefix_records": {
+        "median": 21.0,
+        "p95": 21,
+        "min": 21,
+        "max": 21
+      },
+      "charge": 82,
+      "launched": 3,
+      "prefix_launched": 6,
+      "adopted": 5,
+      "retry_ms": {
+        "median": 179.071741,
+        "p95": 231.074307,
+        "min": 157.950301,
+        "max": 231.390036
+      },
+      "stages_ms": {
+        "plan": {
+          "median": 0.2870815,
+          "p95": 0.488034,
+          "min": 0.221724,
+          "max": 0.503408
+        },
+        "init": {
+          "median": 3.1244294999999997,
+          "p95": 4.150847,
+          "min": 2.064827,
+          "max": 6.760914
+        },
+        "failed_prefix": {
+          "median": 137.03701949999999,
+          "p95": 159.787403,
+          "min": 119.632554,
+          "max": 201.400854
+        },
+        "prefix_snapshot": {
+          "median": 0.16286,
+          "p95": 0.590588,
+          "min": 0.135834,
+          "max": 0.641535
+        },
+        "retry_plan": {
+          "median": 3.4152695,
+          "p95": 4.485039,
+          "min": 3.019845,
+          "max": 5.055678
+        },
+        "reserve": {
+          "median": 5.201783000000001,
+          "p95": 6.7116,
+          "min": 4.260271,
+          "max": 7.050549
+        },
+        "execute": {
+          "median": 154.4918975,
+          "p95": 205.334964,
+          "min": 134.347127,
+          "max": 206.582343
+        },
+        "export_verify": {
+          "median": 15.573705499999999,
+          "p95": 19.334976,
+          "min": 13.363659,
+          "max": 25.893084
+        },
+        "delivery": {
+          "median": 0.6302935000000001,
+          "p95": 1.048238,
+          "min": 0.496737,
+          "max": 2.248284
+        }
+      },
+      "result_sha": "44a96f32de315f1d732383991cf95a7b3738b36d7b0074032f8afecd3c9a12ea"
+    }
+  ],
+  "paired": [
+    {
+      "kind": "prime",
+      "n": 10000,
+      "base": "direct",
+      "trial": "child",
+      "metric": "wall",
+      "ratio": {
+        "median": 4.0555848747627214,
+        "p95": 9.549549778289611,
+        "min": 0.8493545805035425,
+        "max": 13.852452489981998
+      },
+      "delta_ms": {
+        "median": 3.8460330000000003,
+        "p95": 9.428358,
+        "min": -0.861972,
+        "max": 13.300836
+      },
+      "trial_faster": 1,
+      "pairs": 30
+    },
+    {
+      "kind": "prime",
+      "n": 10000,
+      "base": "child-serial",
+      "trial": "v3",
+      "metric": "wall",
+      "ratio": {
+        "median": 5.76990033419886,
+        "p95": 6.988547102960349,
+        "min": 1.8770116188220425,
+        "max": 7.387837712866447
+      },
+      "delta_ms": {
+        "median": 42.454288,
+        "p95": 53.186606,
+        "min": 28.153342,
+        "max": 55.042248
+      },
+      "trial_faster": 0,
+      "pairs": 30
+    },
+    {
+      "kind": "prime",
+      "n": 10000,
+      "base": "v3",
+      "trial": "v4",
+      "metric": "wall",
+      "ratio": {
+        "median": 1.96172188430644,
+        "p95": 2.334524677189913,
+        "min": 1.4833900617585494,
+        "max": 2.7195294306619906
+      },
+      "delta_ms": {
+        "median": 49.117438500000006,
+        "p95": 74.815174,
+        "min": 30.140501,
+        "max": 112.018308
+      },
+      "trial_faster": 0,
+      "pairs": 30
+    },
+    {
+      "kind": "prime",
+      "n": 10000,
+      "base": "v3-recompute",
+      "trial": "v3-adopt",
+      "metric": "wall",
+      "ratio": {
+        "median": 0.8090686381811585,
+        "p95": 1.1778999068434644,
+        "min": 0.46227606809035743,
+        "max": 1.1987780819284526
+      },
+      "delta_ms": {
+        "median": -18.431509,
+        "p95": 17.804402,
+        "min": -107.159754,
+        "max": 20.325592
+      },
+      "trial_faster": 24,
+      "pairs": 30
+    },
+    {
+      "kind": "prime",
+      "n": 10000,
+      "base": "v3-recompute",
+      "trial": "v3-adopt",
+      "metric": "retry",
+      "ratio": {
+        "median": 0.6767289411578269,
+        "p95": 0.9121005408771488,
+        "min": 0.37592157100283063,
+        "max": 0.9162662430834586
+      },
+      "delta_ms": {
+        "median": -21.512663,
+        "p95": -5.656843,
+        "min": -97.858404,
+        "max": -5.629704
+      },
+      "trial_faster": 30,
+      "pairs": 30
+    },
+    {
+      "kind": "prime",
+      "n": 10000,
+      "base": "v4-recompute",
+      "trial": "v4-adopt",
+      "metric": "wall",
+      "ratio": {
+        "median": 0.7896411658132754,
+        "p95": 1.0602677965037501,
+        "min": 0.6156883595834365,
+        "max": 1.1844722876104807
+      },
+      "delta_ms": {
+        "median": -42.0882835,
+        "p95": 11.405179,
+        "min": -107.596954,
+        "max": 33.706092
+      },
+      "trial_faster": 28,
+      "pairs": 30
+    },
+    {
+      "kind": "prime",
+      "n": 10000,
+      "base": "v4-recompute",
+      "trial": "v4-adopt",
+      "metric": "retry",
+      "ratio": {
+        "median": 0.7009223722636186,
+        "p95": 1.1116900238936278,
+        "min": 0.5261210512221379,
+        "max": 1.113444616700952
+      },
+      "delta_ms": {
+        "median": -39.616531499999994,
+        "p95": 13.437556,
+        "min": -96.588254,
+        "max": 14.096603
+      },
+      "trial_faster": 28,
+      "pairs": 30
+    },
+    {
+      "kind": "prime",
+      "n": 100000,
+      "base": "direct",
+      "trial": "child",
+      "metric": "wall",
+      "ratio": {
+        "median": 3.194759595719545,
+        "p95": 4.096713079149725,
+        "min": 1.5753264864870158,
+        "max": 4.790388912592983
+      },
+      "delta_ms": {
+        "median": 9.663747,
+        "p95": 13.126117,
+        "min": 4.701308,
+        "max": 15.883837
+      },
+      "trial_faster": 0,
+      "pairs": 30
+    },
+    {
+      "kind": "prime",
+      "n": 100000,
+      "base": "child-serial",
+      "trial": "v3",
+      "metric": "wall",
+      "ratio": {
+        "median": 6.503925631779552,
+        "p95": 7.867666692141165,
+        "min": 4.446967927398291,
+        "max": 9.503671382047628
+      },
+      "delta_ms": {
+        "median": 97.707797,
+        "p95": 130.433596,
+        "min": 82.652183,
+        "max": 160.429584
+      },
+      "trial_faster": 0,
+      "pairs": 30
+    },
+    {
+      "kind": "prime",
+      "n": 100000,
+      "base": "v3",
+      "trial": "v4",
+      "metric": "wall",
+      "ratio": {
+        "median": 1.661024674057761,
+        "p95": 2.271853217941117,
+        "min": 1.236205644063445,
+        "max": 2.745855948358417
+      },
+      "delta_ms": {
+        "median": 79.06204149999999,
+        "p95": 145.569782,
+        "min": 42.35061,
+        "max": 193.158501
+      },
+      "trial_faster": 0,
+      "pairs": 30
+    },
+    {
+      "kind": "prime",
+      "n": 100000,
+      "base": "v3-recompute",
+      "trial": "v3-adopt",
+      "metric": "wall",
+      "ratio": {
+        "median": 0.7728417951425605,
+        "p95": 0.9171771361603399,
+        "min": 0.6249559894630848,
+        "max": 0.9777058130530472
+      },
+      "delta_ms": {
+        "median": -51.9714225,
+        "p95": -18.821538,
+        "min": -108.118901,
+        "max": -5.29668
+      },
+      "trial_faster": 30,
+      "pairs": 30
+    },
+    {
+      "kind": "prime",
+      "n": 100000,
+      "base": "v3-recompute",
+      "trial": "v3-adopt",
+      "metric": "retry",
+      "ratio": {
+        "median": 0.7282005623789958,
+        "p95": 0.8766975353190466,
+        "min": 0.5600515994160038,
+        "max": 0.9877609341195964
+      },
+      "delta_ms": {
+        "median": -51.368052500000005,
+        "p95": -21.215727,
+        "min": -101.943337,
+        "max": -2.142056
+      },
+      "trial_faster": 30,
+      "pairs": 30
+    },
+    {
+      "kind": "prime",
+      "n": 100000,
+      "base": "v4-recompute",
+      "trial": "v4-adopt",
+      "metric": "wall",
+      "ratio": {
+        "median": 0.7643411178850037,
+        "p95": 0.8647763931948668,
+        "min": 0.664699766986196,
+        "max": 0.8920522001342209
+      },
+      "delta_ms": {
+        "median": -97.971709,
+        "p95": -61.398553,
+        "min": -151.840565,
+        "max": -55.551345
+      },
+      "trial_faster": 30,
+      "pairs": 30
+    },
+    {
+      "kind": "prime",
+      "n": 100000,
+      "base": "v4-recompute",
+      "trial": "v4-adopt",
+      "metric": "retry",
+      "ratio": {
+        "median": 0.6944228262631884,
+        "p95": 0.8120946713190987,
+        "min": 0.5855923858232174,
+        "max": 1.0322199132884857
+      },
+      "delta_ms": {
+        "median": -96.5607575,
+        "p95": -66.27407,
+        "min": -143.757853,
+        "max": 12.370997
+      },
+      "trial_faster": 29,
+      "pairs": 30
+    },
+    {
+      "kind": "dag",
+      "n": 8,
+      "base": "direct",
+      "trial": "child",
+      "metric": "wall",
+      "ratio": {
+        "median": 10.986360955673925,
+        "p95": 17.535598435288666,
+        "min": 3.594965770183788,
+        "max": 48.08683516563862
+      },
+      "delta_ms": {
+        "median": 11.611647000000001,
+        "p95": 17.604762,
+        "min": 9.968812,
+        "max": 47.657198
+      },
+      "trial_faster": 0,
+      "pairs": 30
+    },
+    {
+      "kind": "dag",
+      "n": 8,
+      "base": "child-serial",
+      "trial": "v3",
+      "metric": "wall",
+      "ratio": {
+        "median": 6.143632816734575,
+        "p95": 10.239850517881687,
+        "min": 3.632032268142904,
+        "max": 10.908413284643139
+      },
+      "delta_ms": {
+        "median": 87.214654,
+        "p95": 144.731311,
+        "min": 73.309164,
+        "max": 165.197384
+      },
+      "trial_faster": 0,
+      "pairs": 30
+    },
+    {
+      "kind": "dag",
+      "n": 8,
+      "base": "v3",
+      "trial": "v4",
+      "metric": "wall",
+      "ratio": {
+        "median": 2.081125510823962,
+        "p95": 2.481239225006208,
+        "min": 1.1747412872034066,
+        "max": 2.776888148699384
+      },
+      "delta_ms": {
+        "median": 107.708342,
+        "p95": 201.619303,
+        "min": 31.990967,
+        "max": 207.085783
+      },
+      "trial_faster": 0,
+      "pairs": 30
+    },
+    {
+      "kind": "dag",
+      "n": 8,
+      "base": "v3-recompute",
+      "trial": "v3-adopt",
+      "metric": "wall",
+      "ratio": {
+        "median": 0.6940628367005672,
+        "p95": 0.8659859680515255,
+        "min": 0.4997729939790946,
+        "max": 1.0436374145746008
+      },
+      "delta_ms": {
+        "median": -70.142329,
+        "p95": -27.236752,
+        "min": -154.796796,
+        "max": 8.615961
+      },
+      "trial_faster": 29,
+      "pairs": 30
+    },
+    {
+      "kind": "dag",
+      "n": 8,
+      "base": "v3-recompute",
+      "trial": "v3-adopt",
+      "metric": "retry",
+      "ratio": {
+        "median": 0.5498971438948344,
+        "p95": 0.7025818821874596,
+        "min": 0.3660299400335265,
+        "max": 0.7815718697090355
+      },
+      "delta_ms": {
+        "median": -66.155145,
+        "p95": -42.97972,
+        "min": -129.16179,
+        "max": -29.102358
+      },
+      "trial_faster": 30,
+      "pairs": 30
+    },
+    {
+      "kind": "dag",
+      "n": 8,
+      "base": "v4-recompute",
+      "trial": "v4-adopt",
+      "metric": "wall",
+      "ratio": {
+        "median": 0.6825230971178857,
+        "p95": 0.8690016836184518,
+        "min": 0.5316158767042408,
+        "max": 0.905510837455043
+      },
+      "delta_ms": {
+        "median": -145.44140449999998,
+        "p95": -57.743979,
+        "min": -254.0722,
+        "max": -39.171023
+      },
+      "trial_faster": 30,
+      "pairs": 30
+    },
+    {
+      "kind": "dag",
+      "n": 8,
+      "base": "v4-recompute",
+      "trial": "v4-adopt",
+      "metric": "retry",
+      "ratio": {
+        "median": 0.5490123251202885,
+        "p95": 0.725930858443108,
+        "min": 0.4094882321156602,
+        "max": 0.8142702272854467
+      },
+      "delta_ms": {
+        "median": -139.0153135,
+        "p95": -84.356059,
+        "min": -238.913785,
+        "max": -52.706555
+      },
+      "trial_faster": 30,
+      "pairs": 30
+    }
+  ]
+}

@@ -191,6 +191,17 @@ func checkAnchor(root string, s *authorityState, repair bool) (*authorityState, 
 	if s.Seq > prepared {
 		return nil, fmt.Errorf("ANCHOR_BEHIND")
 	}
+	// A clean history can compare raw canonical bytes against the just-validated
+	// primary records. Pending repair retains the full original verifier.
+	if incrementalEnabled && prepared == committed && s.Seq == prepared && len(s.verifiedPrefix) == prepared {
+		if err := compareAnchorPrefix(path, s); err != nil {
+			return nil, err
+		}
+		if err := syncDir(path); err != nil {
+			return nil, err
+		}
+		return s, nil
+	}
 	var pending AuthorityRecord
 	for i := 1; i <= prepared; i++ {
 		var a AuthorityRecord
