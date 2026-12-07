@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
 	"strconv"
 	"time"
 )
@@ -16,10 +17,57 @@ func authorityCLI(args []string) error {
 		return n, nil
 	}
 	printV := func(v any) { fmt.Println(string(canonical(v))) }
-	if len(args) == 3 && args[0] == "authority-init" {
+	if len(args) == 1 && args[0] == "authority-fenced-worker" {
+		return fencedWorkerIO(os.Stdin, os.Stdout)
+	}
+	if len(args) == 3 && args[0] == "authority-checkpoint" {
+		v, err := checkpointAuthority(args[1])
+		if err != nil {
+			return err
+		}
+		return immutable(args[2], v)
+	}
+	if len(args) == 3 && args[0] == "authority-verify-checkpoint" {
+		var v AuthorityCheckpoint
+		if err := readFile(args[2], &v); err != nil {
+			return err
+		}
+		return verifyCheckpoint(args[1], v)
+	}
+	if len(args) == 3 && args[0] == "authority-fence" {
+		v, err := fenceAuthority(args[1], args[2])
+		if err == nil {
+			printV(v)
+		}
+		return err
+	}
+	if len(args) == 3 && args[0] == "authority-recover" {
+		v, err := recoverFenced(args[1], args[2], nil)
+		if err == nil {
+			printV(v)
+		}
+		return err
+	}
+	if len(args) == 3 && args[0] == "authority-run-fenced" {
+		b, err := productionFencedChild()
+		if err != nil {
+			return err
+		}
+		ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+		defer cancel()
+		v, err := runFenced(ctx, args[1], args[2], b, nil)
+		if v.Grant != "" {
+			printV(v)
+		}
+		return err
+	}
+	if len(args) == 3 && (args[0] == "authority-init" || args[0] == "authority-init-fenced") {
 		var s AuthoritySettings
 		if err := readFile(args[2], &s); err != nil {
 			return err
+		}
+		if args[0] == "authority-init-fenced" {
+			return initAuthorityProtocol(args[1], s, fencedAuthorityProtocol)
 		}
 		return initAuthority(args[1], s)
 	}
@@ -91,5 +139,5 @@ func authorityCLI(args []string) error {
 		}
 		return writeNew(args[3], v)
 	}
-	return fmt.Errorf("usage: authority-init ROOT SETTINGS | authority-reserve-prime/dag ROOT REQUEST ENVELOPE UNTIL | authority-run ROOT GRANT | authority-cancel ROOT GRANT | authority-tick ROOT TICK | authority-status ROOT | authority-export ROOT GRANT NEW_RESULT")
+	return fmt.Errorf("usage: authority-init/fenced ROOT SETTINGS | authority-run-fenced ROOT GRANT | authority-fence ROOT GRANT | authority-recover ROOT GRANT | authority-checkpoint ROOT NEW_FILE | authority-verify-checkpoint ROOT FILE | authority-reserve-prime/dag ROOT REQUEST ENVELOPE UNTIL | authority-run ROOT GRANT | authority-cancel ROOT GRANT | authority-tick ROOT TICK | authority-status ROOT | authority-export ROOT GRANT NEW_RESULT")
 }

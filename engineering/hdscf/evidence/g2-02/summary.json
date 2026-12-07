@@ -1,0 +1,127 @@
+{
+  "scope": "PASS_IN_LOCAL_SCOPE",
+  "parent": "929702cf78926c6cce0bb0ebf6af50b5f2936aa9",
+  "protocol": "hdscf-local-authority/v2",
+  "environment": {
+    "go": "go version go1.23.2 linux/amd64",
+    "kernel": "Linux 6.18.64"
+  },
+  "tests": {
+    "test": {
+      "run": 320,
+      "pass": 313,
+      "skip": 7,
+      "fail": 0,
+      "new_pass": 40
+    },
+    "race": {
+      "run": 320,
+      "pass": 313,
+      "skip": 7,
+      "fail": 0,
+      "new_pass": 40
+    }
+  },
+  "observations": {
+    "test": [
+      "fence_test.go:223: kind=prime state=SUCCEEDED launched=2 reaped=2",
+      "fence_test.go:223: kind=dag state=SUCCEEDED launched=8 reaped=8",
+      "fence_test.go:223: kind=exit17 state=FAILED launched=1 reaped=1",
+      "fence_test.go:223: kind=wrong-token state=FAILED launched=1 reaped=1",
+      "fence_test.go:387: actual supervisor SIGKILL; orphan worker PID=19909 kept lock; 3 busy refusals; delayed work rejected; new epoch succeeded",
+      "fence_test.go:453: actual exit=39 window=START-BEFORE_LINK observed=RESERVED",
+      "fence_test.go:453: actual exit=39 window=START-AFTER_LINK observed=ACTIVE",
+      "fence_test.go:453: actual exit=39 window=START-AFTER_SYNC observed=ACTIVE",
+      "fence_test.go:453: actual exit=37 window=AFTER_START observed=ACTIVE",
+      "fence_test.go:453: actual exit=37 window=BEFORE_FINISH observed=ACTIVE",
+      "fence_test.go:453: actual exit=37 window=AFTER_LINK observed=SUCCEEDED",
+      "fence_test.go:453: actual exit=37 window=AFTER_SYNC observed=SUCCEEDED",
+      "fence_test.go:453: actual exit=38 window=RECOVER-BEFORE_LINK observed=STOPPING",
+      "fence_test.go:453: actual exit=38 window=RECOVER-AFTER_LINK observed=RECOVERED",
+      "fence_test.go:453: actual exit=38 window=RECOVER-AFTER_SYNC observed=RECOVERED",
+      "fence_test.go:548: external retained checkpoint detects tail rollback; no automatic witness",
+      "fence_test.go:636: computed reply held until fence; FAILED FENCED after child Wait",
+      "fence_test.go:636: computed reply held until expiry; FAILED EXPIRED after child Wait"
+    ],
+    "race": [
+      "fence_test.go:223: kind=prime state=SUCCEEDED launched=2 reaped=2",
+      "fence_test.go:223: kind=dag state=SUCCEEDED launched=8 reaped=8",
+      "fence_test.go:223: kind=exit17 state=FAILED launched=1 reaped=1",
+      "fence_test.go:223: kind=wrong-token state=FAILED launched=1 reaped=1",
+      "fence_test.go:387: actual supervisor SIGKILL; orphan worker PID=20819 kept lock; 3 busy refusals; delayed work rejected; new epoch succeeded",
+      "fence_test.go:453: actual exit=39 window=START-BEFORE_LINK observed=RESERVED",
+      "fence_test.go:453: actual exit=39 window=START-AFTER_LINK observed=ACTIVE",
+      "fence_test.go:453: actual exit=39 window=START-AFTER_SYNC observed=ACTIVE",
+      "fence_test.go:453: actual exit=37 window=AFTER_START observed=ACTIVE",
+      "fence_test.go:453: actual exit=37 window=BEFORE_FINISH observed=ACTIVE",
+      "fence_test.go:453: actual exit=37 window=AFTER_LINK observed=SUCCEEDED",
+      "fence_test.go:453: actual exit=37 window=AFTER_SYNC observed=SUCCEEDED",
+      "fence_test.go:453: actual exit=38 window=RECOVER-BEFORE_LINK observed=STOPPING",
+      "fence_test.go:453: actual exit=38 window=RECOVER-AFTER_LINK observed=RECOVERED",
+      "fence_test.go:453: actual exit=38 window=RECOVER-AFTER_SYNC observed=RECOVERED",
+      "fence_test.go:548: external retained checkpoint detects tail rollback; no automatic witness",
+      "fence_test.go:636: computed reply held until fence; FAILED FENCED after child Wait",
+      "fence_test.go:636: computed reply held until expiry; FAILED EXPIRED after child Wait"
+    ]
+  },
+  "vet_exit": 0,
+  "build_exit": 0,
+  "cli": {
+    "commands": 16,
+    "expected_rejections": 3,
+    "seq": 6,
+    "spent": 70,
+    "held": {
+      "workers": 0,
+      "ipc": 0,
+      "ports": 0,
+      "retained_bytes": 0
+    },
+    "children": 16,
+    "prime_count": 9592,
+    "prime_sum": 454396537,
+    "bitmap_sha256": "32f9f807dbaf0a49441275b2f91e1e92d852e663b4b35219be0cc30a2f81e2db",
+    "dag_outputs": [
+      "21",
+      "5",
+      "0",
+      "21"
+    ]
+  },
+  "limits": [
+    "trusted local cooperating direct child processes only",
+    "manual independent checkpoint, not automatic anti-rollback",
+    "no per-attempt durable launch journal or authority ADOPT",
+    "no full upstream runtime test or external deployment"
+  ],
+  "source_sha256": {
+    "README.md": "b499f20bf8d8713b2ef3a49d304fe052f53ac7753fafcb5ceb2ca116e404dd9a",
+    "G2-02.md": "b21d76e94fb2c264d0e5fd2e942d9fe6efb91f19d4935d4eadcfc8894d772134",
+    "authority.go": "06cdebb9df05c6c4abdb88e7d092c8d5b775418232421dd0086542832ae9f0a5",
+    "authority_cli.go": "57e168e04e94414e7f592fef5e03b3bee61e3dc1eaa141413ca9f5b012dda87c",
+    "fence.go": "c0ec041e5313114712204d0e595f024e77d0930bd45fc0263bdf62c12668888d",
+    "fence_linux.go": "fd0e45d96cb132e601b8b032ca55da10ee57d86de0f7d965b8628b2c66afacd8",
+    "fence_other.go": "20dbda9579984d514224de56d0cd243430bdec297573c2288aae2875a73f33a4",
+    "fence_test.go": "08b26c66c884aa74f68db5057ddff6a251bdacc0d741325f94a5956bdde36672"
+  },
+  "evidence_sha256": {
+    "checkpoint.json": "9f669ecb49f3e0c2b04e4a84c263792204cae6ad6662928d7dfd51d75c00e688",
+    "cli.json": "676d35c96602d5a257dcd96edfbff32174cc34707ead85a956b070048e20daea",
+    "dag-result.json": "4c64e0216c7bb33596b9d9eecc66563ad09fa603f73c81684b0c39e82883515c",
+    "demo-ledger/AUTHORITY.LOCK": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "demo-ledger/config.json": "ea9674de58add6de6bf2a4b5cd5ba312d6cae78b21a614b04f5486024f79120b",
+    "demo-ledger/fence-c14b9981186e6d5a722cd950bfa936cb:000001.lock": "b9ad2f11c92e4d50ae70f15a11f93e219bcf025e65839f5f336933c54e90dcea",
+    "demo-ledger/fence-c14b9981186e6d5a722cd950bfa936cb:000004.lock": "2ca76d491174777aafc54e7c79cc8cd3b5d63ae0491e961ba71d16506a5f86f7",
+    "demo-ledger/txn-000001.json": "bd4176860caf48c26d9c3b4dc7f276e3eefb7796cda4cd3d8e5cbbdc9e2f5740",
+    "demo-ledger/txn-000002.json": "2952f7b4518a2ee3f63e92deeb812a4daeedcbf3b2e6c4f993be51e5b6b137e8",
+    "demo-ledger/txn-000003.json": "af8e7683530b0bda265ffc2ae37ad418ee0990517487073db714c0a3f9a28275",
+    "demo-ledger/txn-000004.json": "489a01721f9b7e5d753010af66719367a747d4951ebe4156e74a1581568bc3bb",
+    "demo-ledger/txn-000005.json": "8503de957cb4062a1e7d6df7a8e82643b3ce8ae352598925cf1cb1dba0adca3f",
+    "demo-ledger/txn-000006.json": "6054f1cb7a34aea7d820eeccecf709f3898779c7d4634e9a02437339e80c21ee",
+    "final-status.json": "3cec1c0023cdb99fd123a7a818cb4d18d0437b0a2324e148c9fd8c6e2000f90d",
+    "prime-result.json": "11a80cd895cdb6052c5e1ba84495e9146e6e65e3ca4eb5c73592a4035e67d956",
+    "race.jsonl": "6b8aa4335176db1e4199cceec32ebe0568edc111733ea73d4f2b80d590ece4a7",
+    "test.jsonl": "d53c7c47588d2336041af69a1930e4ffc3bffd67319267e0124753e2cfd22852",
+    "vet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
