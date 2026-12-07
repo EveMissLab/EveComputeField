@@ -1,0 +1,112 @@
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	"strconv"
+	"time"
+)
+
+func journalCLI(args []string) error {
+	switch {
+	case len(args) == 1 && args[0] == "authority-journal-worker":
+		return journalWorkerIO(os.Stdin, os.Stdout)
+	case len(args) == 3 && args[0] == "authority-init-journal":
+		var s AuthoritySettings
+		if err := readFile(args[2], &s); err != nil {
+			return err
+		}
+		return initAuthorityProtocol(args[1], s, journalAuthorityProtocol)
+	case len(args) == 3 && (args[0] == "authority-journal-plan-prime" || args[0] == "authority-journal-plan-dag"):
+		var p AuthorityPlan
+		if args[0] == "authority-journal-plan-prime" {
+			var q Request
+			if err := readFile(args[1], &q); err != nil {
+				return err
+			}
+			e, err := Build(q)
+			if err != nil {
+				return err
+			}
+			p = AuthorityPlan{Kind: "prime", Prime: &PrimePlan{q, e}}
+		} else {
+			var q DAGRequest
+			if err := readFile(args[1], &q); err != nil {
+				return err
+			}
+			e, err := BuildDAG(q)
+			if err != nil {
+				return err
+			}
+			p = AuthorityPlan{Kind: "dag", DAG: &IntegerDAGPlan{q, e}}
+		}
+		return writeNew(args[2], p)
+	case len(args) == 5 && args[0] == "authority-journal-reserve":
+		var p AuthorityPlan
+		var ad []AdoptRef
+		if err := readFile(args[2], &p); err != nil {
+			return err
+		}
+		if err := readFile(args[3], &ad); err != nil {
+			return err
+		}
+		if ad == nil {
+			return fmt.Errorf("JOURNAL_ADOPT_LIST")
+		}
+		until, err := strconv.Atoi(args[4])
+		if err != nil || strconv.Itoa(until) != args[4] {
+			return fmt.Errorf("JOURNAL_UNTIL")
+		}
+		v, err := reserveJournal(args[1], p, until, ad)
+		if err == nil {
+			fmt.Println(string(canonical(v)))
+		}
+		return err
+	case len(args) == 4 && args[0] == "authority-journal-suggest":
+		var p AuthorityPlan
+		if err := readFile(args[2], &p); err != nil {
+			return err
+		}
+		ad, err := suggestJournal(args[1], p)
+		if err != nil {
+			return err
+		}
+		return writeNew(args[3], ad)
+	case len(args) == 3 && args[0] == "authority-journal-run":
+		b, err := productionJournalChild()
+		if err != nil {
+			return err
+		}
+		ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+		defer cancel()
+		v, err := runJournal(ctx, args[1], args[2], b, nil)
+		if v.Grant != "" {
+			fmt.Println(string(canonical(v)))
+		}
+		return err
+	case len(args) == 4 && args[0] == "authority-journal-inspect":
+		return withAuthority(args[1], func(s *authorityState) error {
+			e := s.entry(args[2])
+			if s.Config.Protocol != journalAuthorityProtocol || e == nil {
+				return fmt.Errorf("JOURNAL_GRANT")
+			}
+			return writeNew(args[3], e)
+		})
+	case len(args) == 4 && args[0] == "authority-journal-verify":
+		var got JournalResult
+		if err := readFile(args[3], &got); err != nil {
+			return err
+		}
+		want, err := authorityResult(args[1], args[2])
+		if err != nil {
+			return err
+		}
+		if _, ok := want.(JournalResult); !ok || !sameBytes(got, want) {
+			return fmt.Errorf("JOURNAL_RESULT_MISMATCH")
+		}
+		fmt.Println("VERIFIED_JOURNAL_CONTENT")
+		return nil
+	}
+	return fmt.Errorf("usage: authority-init-journal ROOT SETTINGS | authority-journal-plan-prime/dag REQUEST NEW_PLAN | authority-journal-suggest ROOT PLAN NEW_ADOPTIONS | authority-journal-reserve ROOT PLAN ADOPTIONS UNTIL | authority-journal-run ROOT GRANT | authority-journal-inspect ROOT GRANT NEW_FILE | authority-journal-verify ROOT GRANT RESULT")
+}

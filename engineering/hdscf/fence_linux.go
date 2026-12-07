@@ -86,10 +86,13 @@ func checkFenceFile(f *os.File, c AuthorityConfig, r Reservation, x ExecutionFen
 	return nil
 }
 func startFenced(root, g string, hook func(string)) (*fenceSession, error) {
+	return startFencedFor(root, g, fencedAuthorityProtocol, hook)
+}
+func startFencedFor(root, g, proto string, hook func(string)) (*fenceSession, error) {
 	var ss *fenceSession
 	err := withAuthority(root, func(s *authorityState) error {
 		e := s.entry(g)
-		if s.Config.Protocol != fencedAuthorityProtocol || e == nil || e.State != "RESERVED" || s.Tick >= e.Reservation.Until {
+		if s.Config.Protocol != proto || e == nil || e.State != "RESERVED" || s.Tick >= e.Reservation.Until {
 			return fmt.Errorf("FENCE_START_STATE")
 		}
 		r := e.Reservation
@@ -144,44 +147,50 @@ func startFenced(root, g string, hook func(string)) (*fenceSession, error) {
 	return ss, err
 }
 func fencePermit(root, g string, x ExecutionFence, f *os.File) (Reservation, error) {
+	return fencePermitFor(root, g, x, f, fencedAuthorityProtocol)
+}
+func fencePermitFor(root, g string, x ExecutionFence, f *os.File, proto string) (Reservation, error) {
 	var r Reservation
 	err := withAuthority(root, func(s *authorityState) error {
-		e := s.entry(g)
-		if s.Config.Protocol != fencedAuthorityProtocol || e == nil || e.State != "ACTIVE" || e.Fence == nil || *e.Fence != x || s.Tick >= e.Reservation.Until {
-			return fmt.Errorf("FENCE_NOT_ACTIVE")
+		e, err := permitLocked(s, root, g, x, f, proto)
+		if err == nil {
+			r = e.Reservation
 		}
-		if err := checkFenceFile(f, s.Config, e.Reservation, x); err != nil {
-			return err
-		}
-		// Independent open must conflict with the inherited live exclusive lock. This
-		// is a cooperative backend check, NOT authentication of an untrusted process.
-		other, err := openFence(root, g)
-		if err != nil {
-			return err
-		}
-		defer other.Close()
-		if err = checkFenceFile(other, s.Config, e.Reservation, x); err != nil {
-			return err
-		}
-		if err = tryFenceLock(other); err == nil {
-			return fmt.Errorf("FENCE_LOCK_NOT_HELD")
-		} else if err.Error() != "FENCE_BUSY" {
-			return err
-		}
-		// A distinct OFD cannot acquire while the inherited exclusive lock is live.
-		if err = tryFenceLock(f); err != nil {
-			return fmt.Errorf("FENCE_DESCRIPTOR_NOT_OWNER: %w", err)
-		}
-		r = e.Reservation
-		return nil
+		return err
 	})
 	return r, err
+}
+func permitLocked(s *authorityState, root, g string, x ExecutionFence, f *os.File, proto string) (*AuthorityEntry, error) {
+	e := s.entry(g)
+	if s.Config.Protocol != proto || e == nil || e.State != "ACTIVE" || e.Fence == nil || *e.Fence != x || s.Tick >= e.Reservation.Until {
+		return nil, fmt.Errorf("FENCE_NOT_ACTIVE")
+	}
+	if err := checkFenceFile(f, s.Config, e.Reservation, x); err != nil {
+		return nil, err
+	}
+	other, err := openFence(root, g)
+	if err != nil {
+		return nil, err
+	}
+	defer other.Close()
+	if err = checkFenceFile(other, s.Config, e.Reservation, x); err != nil {
+		return nil, err
+	}
+	if err = tryFenceLock(other); err == nil {
+		return nil, fmt.Errorf("FENCE_LOCK_NOT_HELD")
+	} else if err.Error() != "FENCE_BUSY" {
+		return nil, err
+	}
+	if err = tryFenceLock(f); err != nil {
+		return nil, fmt.Errorf("FENCE_DESCRIPTOR_NOT_OWNER: %w", err)
+	}
+	return e, nil
 }
 func fenceAuthority(root, g string) (GrantView, error) {
 	var v GrantView
 	err := withAuthority(root, func(s *authorityState) error {
 		e := s.entry(g)
-		if s.Config.Protocol != fencedAuthorityProtocol || e == nil || e.Fence == nil {
+		if !isFencedProtocol(s.Config.Protocol) || e == nil || e.Fence == nil {
 			return fmt.Errorf("FENCE_STATE")
 		}
 		if e.State == "STOPPING" || e.State == "RECOVERED" {
@@ -191,7 +200,7 @@ func fenceAuthority(root, g string) (GrantView, error) {
 		if err := appendAuthority(root, s, AuthorityEvent{Kind: "FENCE", Grant: g, Fence: e.Fence}, nil); err != nil {
 			return err
 		}
-		v = grantView(*e)
+		v = grantView(*s.entry(g))
 		return nil
 	})
 	return v, err
@@ -200,7 +209,7 @@ func recoverFenced(root, g string, hook func(string)) (GrantView, error) {
 	var v GrantView
 	err := withAuthority(root, func(s *authorityState) error {
 		e := s.entry(g)
-		if s.Config.Protocol != fencedAuthorityProtocol || e == nil || e.Fence == nil {
+		if !isFencedProtocol(s.Config.Protocol) || e == nil || e.Fence == nil {
 			return fmt.Errorf("FENCE_RECOVER_STATE")
 		}
 		if e.State == "RECOVERED" {
@@ -226,7 +235,7 @@ func recoverFenced(root, g string, hook func(string)) (GrantView, error) {
 		if err = appendAuthority(root, s, AuthorityEvent{Kind: "RECOVER", Grant: g, Fence: e.Fence}, hook); err != nil {
 			return err
 		}
-		v = grantView(*e)
+		v = grantView(*s.entry(g))
 		return nil
 	})
 	return v, err
@@ -246,16 +255,18 @@ func finishFenced(ss *fenceSession, c AuthorityCompletion, hook func(string)) (G
 			c.Reason = "FENCED"
 			c.Prime = nil
 			c.DAG = nil
+			c.Journal = nil
 		} else if s.Tick >= e.Reservation.Until && c.Outcome == "SUCCEEDED" {
 			c.Outcome = "FAILED"
 			c.Reason = "EXPIRED"
 			c.Prime = nil
 			c.DAG = nil
+			c.Journal = nil
 		}
 		if err := appendAuthority(ss.root, s, AuthorityEvent{Kind: "FINISH", Grant: e.Reservation.Grant, Fence: &ss.fence, Completion: &c}, hook); err != nil {
 			return err
 		}
-		v = grantView(*e)
+		v = grantView(*s.entry(ss.reservation.Grant))
 		return nil
 	})
 	return v, err
@@ -324,8 +335,11 @@ func fencedWorkerIO(in io.Reader, out io.Writer) error {
 	return err
 }
 func launchFenced(ctx context.Context, ss *fenceSession, w FencedWork, b authorityChildSpec, a *childAccounting) (FencedReply, int, error) {
+	return launchFencedFor(ctx, ss, w, b, a, fencedAuthorityProtocol)
+}
+func launchFencedFor(ctx context.Context, ss *fenceSession, w FencedWork, b authorityChildSpec, a *childAccounting, proto string) (FencedReply, int, error) {
 	var r FencedReply
-	if _, err := fencePermit(ss.root, ss.reservation.Grant, ss.fence, ss.file); err != nil {
+	if _, err := fencePermitFor(ss.root, ss.reservation.Grant, ss.fence, ss.file, proto); err != nil {
 		return r, 0, err
 	}
 	args, env := b.PrimeArgs, b.PrimeEnv

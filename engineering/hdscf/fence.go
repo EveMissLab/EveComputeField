@@ -80,7 +80,13 @@ func applyFenced(s *authorityState, a AuthorityEvent) error {
 		if e.State == "STOPPING" && (a.Completion == nil || a.Completion.Outcome != "FAILED" || a.Completion.Reason != "FENCED") {
 			return fmt.Errorf("FENCE_FINISH_STATE")
 		}
-		if err := validateCompletion(e, a.Completion, s.Tick); err != nil {
+		var err error
+		if s.Config.Protocol == journalAuthorityProtocol {
+			err = validateJournalCompletion(e, a.Completion, s.Tick)
+		} else {
+			err = validateCompletion(e, a.Completion, s.Tick)
+		}
+		if err != nil {
 			return err
 		}
 		e.State = a.Completion.Outcome

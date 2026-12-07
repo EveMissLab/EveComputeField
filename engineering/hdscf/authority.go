@@ -14,6 +14,12 @@ import (
 // G2-01: single trusted local authority. All units are logical, all charges synthetic.
 const authorityProtocol = "hdscf-local-authority/v1"
 const fencedAuthorityProtocol = "hdscf-local-authority/v2"
+const journalAuthorityProtocol = "hdscf-local-authority/v3"
+
+func isFencedProtocol(p string) bool {
+	return p == fencedAuthorityProtocol || p == journalAuthorityProtocol
+}
+
 const maxAuthorityRecords = 512
 const maxAuthorityGrants = 64
 const maxAuthorityWire = 3 * maxWire
@@ -72,14 +78,16 @@ type Reservation struct {
 	Peak           Units         `json:"peak"`
 	Charge         int           `json:"charge"`
 	Until          int           `json:"until"`
+	Adopt          []AdoptRef    `json:"adopt,omitempty"`
 }
 type AuthorityCompletion struct {
-	Outcome  string     `json:"outcome"`
-	Reason   string     `json:"reason"`
-	Launched int        `json:"launched"`
-	Reaped   int        `json:"reaped"`
-	Prime    *Result    `json:"prime"`
-	DAG      *DAGResult `json:"dag"`
+	Outcome  string         `json:"outcome"`
+	Reason   string         `json:"reason"`
+	Launched int            `json:"launched"`
+	Reaped   int            `json:"reaped"`
+	Prime    *Result        `json:"prime"`
+	DAG      *DAGResult     `json:"dag"`
+	Journal  *JournalResult `json:"journal,omitempty"`
 }
 type AuthorityEvent struct {
 	Kind       string               `json:"kind"`
@@ -88,6 +96,7 @@ type AuthorityEvent struct {
 	Tick       int                  `json:"tick"`
 	Completion *AuthorityCompletion `json:"completion"`
 	Fence      *ExecutionFence      `json:"fence,omitempty"`
+	Attempt    *AttemptEvent        `json:"attempt,omitempty"`
 }
 type AuthorityRecordBody struct {
 	Authority string         `json:"authority"`
@@ -104,6 +113,7 @@ type AuthorityEntry struct {
 	State       string               `json:"state"`
 	Completion  *AuthorityCompletion `json:"completion"`
 	Fence       *ExecutionFence      `json:"fence,omitempty"`
+	Attempts    []AttemptEntry       `json:"attempts,omitempty"`
 }
 type authorityState struct {
 	Config           AuthorityConfig
@@ -147,7 +157,7 @@ type AuthorityView struct {
 
 func goodAuthorityConfig(c AuthorityConfig) bool {
 	b, err := hex.DecodeString(c.ID)
-	if err != nil || len(b) != 16 || hex.EncodeToString(b) != c.ID || (c.Protocol != authorityProtocol && c.Protocol != fencedAuthorityProtocol) {
+	if err != nil || len(b) != 16 || hex.EncodeToString(b) != c.ID || (c.Protocol != authorityProtocol && !isFencedProtocol(c.Protocol)) {
 		return false
 	}
 	s := c.Settings
@@ -341,6 +351,9 @@ func grantView(e AuthorityEntry) GrantView {
 		if c.DAG != nil {
 			v.ResultDigest = c.DAG.Digest
 		}
+		if c.Journal != nil {
+			v.ResultDigest = c.Journal.Digest
+		}
 	}
 	return v
 }
@@ -355,7 +368,7 @@ func viewAuthority(s *authorityState) AuthorityView {
 	return v
 }
 func validateCompletion(e *AuthorityEntry, c *AuthorityCompletion, now int) error {
-	if c == nil {
+	if c == nil || c.Journal != nil {
 		return fmt.Errorf("AUTH_COMPLETION")
 	}
 	r := e.Reservation
@@ -391,7 +404,13 @@ func validateCompletion(e *AuthorityEntry, c *AuthorityCompletion, now int) erro
 
 // applyAuthority validates an entire event before mutating state. Replay uses the same reducer.
 func applyAuthority(s *authorityState, a AuthorityEvent) error {
-	if s.Config.Protocol == fencedAuthorityProtocol && (a.Kind == "START" || a.Kind == "FINISH" || a.Kind == "FENCE" || a.Kind == "RECOVER") {
+	if s.Config.Protocol == journalAuthorityProtocol && a.Attempt != nil {
+		return applyAttempt(s, a)
+	}
+	if a.Attempt != nil {
+		return fmt.Errorf("AUTH_UNEXPECTED_ATTEMPT")
+	}
+	if isFencedProtocol(s.Config.Protocol) && (a.Kind == "START" || a.Kind == "FINISH" || a.Kind == "FENCE" || a.Kind == "RECOVER") {
 		return applyFenced(s, a)
 	}
 	if a.Fence != nil {
@@ -406,6 +425,12 @@ func applyAuthority(s *authorityState, a AuthorityEvent) error {
 		want, err := authorityReservation(s.Config, s.Seq+1, r.Plan, r.Until)
 		if err != nil {
 			return err
+		}
+		if s.Config.Protocol == journalAuthorityProtocol {
+			if err := validateAdopt(s, *r); err != nil {
+				return err
+			}
+			want.Adopt = r.Adopt
 		}
 		if !sameBytes(want, *r) {
 			return fmt.Errorf("AUTH_RESERVATION_MISMATCH")
@@ -441,7 +466,11 @@ func applyAuthority(s *authorityState, a AuthorityEvent) error {
 			return fmt.Errorf("AUTH_CAPACITY")
 		}
 		s.Spent += r.Charge
-		s.Entries = append(s.Entries, AuthorityEntry{Reservation: *r, State: "RESERVED"})
+		v := AuthorityEntry{Reservation: *r, State: "RESERVED"}
+		if s.Config.Protocol == journalAuthorityProtocol {
+			v.Attempts = initialAttempts(*r)
+		}
+		s.Entries = append(s.Entries, v)
 		return nil
 	case "TICK":
 		if a.Grant != "" || a.Reserve != nil || a.Completion != nil || a.Tick <= s.Tick || a.Tick > 1000000 {
@@ -522,7 +551,7 @@ func replayAuthority(root string) (*authorityState, error) {
 		if n == "config.json" || n == "AUTHORITY.LOCK" {
 			continue
 		}
-		if c.Protocol == fencedAuthorityProtocol && validFenceName(n, c.ID) && e.Type().IsRegular() {
+		if isFencedProtocol(c.Protocol) && validFenceName(n, c.ID) && e.Type().IsRegular() {
 			continue
 		}
 		if strings.HasPrefix(n, ".pending-") && e.Type().IsRegular() {
@@ -554,6 +583,9 @@ func replayAuthority(root string) (*authorityState, error) {
 		}
 		s.Seq = r.Body.Seq
 		s.Head = r.Digest
+		if c.Protocol == journalAuthorityProtocol && s.Seq+journalHeadroom(s) > maxAuthorityRecords {
+			return nil, fmt.Errorf("JOURNAL_HEADROOM")
+		}
 	}
 	return s, nil
 }
@@ -600,6 +632,9 @@ func publishAuthority(root string, r AuthorityRecord, hook func(string)) error {
 	return nil
 }
 func appendAuthority(root string, s *authorityState, a AuthorityEvent, hook func(string)) error {
+	if s.Config.Protocol == journalAuthorityProtocol {
+		return appendJournalAuthority(root, s, a, hook)
+	}
 	if s.Seq >= maxAuthorityRecords {
 		return fmt.Errorf("AUTH_JOURNAL_LIMIT")
 	}
@@ -659,6 +694,9 @@ func withAuthority(root string, f func(*authorityState) error) error {
 func reserveAuthority(root string, p AuthorityPlan, until int, hook func(string)) (GrantView, error) {
 	var v GrantView
 	err := withAuthority(root, func(s *authorityState) error {
+		if s.Config.Protocol == journalAuthorityProtocol {
+			return fmt.Errorf("JOURNAL_USE_RESERVE")
+		}
 		r, err := authorityReservation(s.Config, s.Seq+1, p, until)
 		if err != nil {
 			return err
@@ -735,7 +773,9 @@ func authorityResult(root, g string) (any, error) {
 		if e == nil || e.State != "SUCCEEDED" || e.Completion == nil {
 			return fmt.Errorf("AUTH_NO_RESULT")
 		}
-		if e.Completion.Prime != nil {
+		if e.Completion.Journal != nil {
+			v = *e.Completion.Journal
+		} else if e.Completion.Prime != nil {
 			v = *e.Completion.Prime
 		} else {
 			v = *e.Completion.DAG

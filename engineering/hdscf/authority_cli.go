@@ -5,10 +5,14 @@ import (
 	"fmt"
 	"os"
 	"strconv"
+	"strings"
 	"time"
 )
 
 func authorityCLI(args []string) error {
+	if len(args) > 0 && (args[0] == "authority-init-journal" || strings.HasPrefix(args[0], "authority-journal-")) {
+		return journalCLI(args)
+	}
 	num := func(s string) (int, error) {
 		n, e := strconv.Atoi(s)
 		if e != nil || strconv.Itoa(n) != s {

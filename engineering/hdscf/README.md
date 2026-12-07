@@ -66,7 +66,8 @@ GitHub 內 `evidence/summary.json` 保存本次摘要及來源校驗；完整離
 | G1-03 | 有界純整數 DAG → 本機配置 → 逐埠與共同向量 → 執行封套 | PASS_IN_LOCAL_SCOPE（見 G1-03.md） |
 | G2-01 | 共用本機資源權威、原子占額、持久 journal 與直接子程序回收 | PASS_IN_LOCAL_SCOPE（見 G2-01.md） |
 | G2-02 | v2 持久執行身份、合作式核心鎖 fencing、崩潰後回收、外部 checkpoint | PASS_IN_LOCAL_SCOPE（見 [G2-02.md](G2-02.md)） |
-| G2-03 | 逐 attempt 持久收據、共用權威 ADOPT／重構及錨點 | NEXT / BLOCKING |
+| G2-03 | v3 逐 attempt 持久收據、共用權威 ADOPT／重構 | PASS_IN_LOCAL_SCOPE（見 [G2-03.md](G2-03.md)） |
+| G2-04 | 權威入口收斂、獨立單調錨點與本機故障驗收 | NEXT / BLOCKING |
 | G3–G8 | 完整基準、真實模型、授權雙主機、GPU、能力與長期驗收 | 依原研究門檻 |
 
 所有外部資源調用仍由 G1/G2 阻斷；本輪不改原 Runtime、不採購、不開服務。
