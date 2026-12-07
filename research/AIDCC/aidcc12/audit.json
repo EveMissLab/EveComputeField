@@ -1,0 +1,173 @@
+{
+  "parent": "f04d5c13ca4ce6f2a40cd394bb6fb092a68710df",
+  "sourceBlobs": [
+    "b49e78b180e4f1df196f2580d0a6722a7fb7cea0",
+    "c9f2b1c436a2380bdef7c26f44c715e80ea8d0fe",
+    "6d1ca6be019004b61faaf04bb08ec15dbbc91a35",
+    "7d778040e183664e93edacc8f9f626e15cae06d8",
+    "e094725f2084706cfcd6b0b5e8736b6e9502513d",
+    "1f017fb09da02652a93d3685bc722b87ab788936",
+    "f83f3cbec89f1536710f8a2e3dd6b68dd287a936",
+    "080578ae3528cbfbefc27877a0baf2ff2f7a54e2",
+    "55172b7a97f2e00b6af91a51cd4060f36e1364d1",
+    "cf51acde4b7cb40e43a439971f33586ce18e3cbc",
+    "3c94a481b2303acca7c0b4e6c612bfcbf317882c",
+    "689643cd6a3deecb75e852b6388b2c6ed2be2417"
+  ],
+  "sourceCount": 12,
+  "replayCount": 10,
+  "replayTotal": 96348,
+  "replay": [
+    {
+      "round": 1,
+      "total": 780,
+      "output": {
+        "admitted": 1,
+        "denied": 728,
+        "isolatedGateCases": 12,
+        "malformedGateCases": 9,
+        "eventCases": 20,
+        "malformedEventCases": 6,
+        "budgetCases": 4
+      }
+    },
+    {
+      "round": 2,
+      "total": 522,
+      "output": {
+        "semantic": 428,
+        "rejection": 23,
+        "evidence": 71
+      }
+    },
+    {
+      "round": 3,
+      "total": 3514,
+      "output": {
+        "gate": 2916,
+        "decision": 29,
+        "malformed": 23,
+        "ordering": 280,
+        "budget": 266
+      }
+    },
+    {
+      "round": 4,
+      "total": 2540,
+      "output": {
+        "coverage": 529,
+        "aggregation": 1781,
+        "ordering": 168,
+        "faults": 37,
+        "malformed": 25
+      }
+    },
+    {
+      "round": 5,
+      "total": 1073,
+      "output": {
+        "counts": {
+          "differential": 512,
+          "permutation": 512,
+          "hard": 22,
+          "malformed": 23,
+          "limit": 4
+        },
+        "feasible": 189,
+        "infeasible": 323
+      }
+    },
+    {
+      "round": 6,
+      "total": 1311,
+      "output": {
+        "membership": 512,
+        "layout": 229,
+        "projection": 258,
+        "ordering": 256,
+        "tamper": 21,
+        "rejection": 28,
+        "epoch": 7
+      }
+    },
+    {
+      "round": 7,
+      "total": 3642,
+      "output": {
+        "ledger": 11,
+        "reuse": 2544,
+        "comparison": 441,
+        "retry": 608,
+        "budget": 6,
+        "invalid": 32
+      }
+    },
+    {
+      "round": 8,
+      "total": 15985,
+      "output": {
+        "counts": {
+          "sampling": 1757,
+          "planner": 3153,
+          "audit": 19,
+          "quorum": 10909,
+          "ordering": 128,
+          "invalid": 19
+        },
+        "assumptionCases": 237,
+        "wrongOverBound": 474,
+        "quorumCases": 10905,
+        "example": {
+          "one": 999,
+          "ten": 497,
+          "miss100_10": 346928,
+          "miss100_1": 900000
+        }
+      }
+    },
+    {
+      "round": 9,
+      "total": 51122,
+      "output": {
+        "fixed": 72,
+        "depth": 7,
+        "states": 8836,
+        "frontier": 5187,
+        "edges": 46336,
+        "accepted": 20480,
+        "rejected": 25856,
+        "randomEdges": 4714,
+        "randomAccepted": 1982,
+        "totalTransitions": 51122
+      }
+    },
+    {
+      "round": 10,
+      "total": 15859,
+      "output": {
+        "qualification": 617,
+        "economics": 4215,
+        "gates": 729,
+        "fixed": 39,
+        "traces": 5120,
+        "dispatch": 5139
+      }
+    }
+  ],
+  "cross": {
+    "projection": 256,
+    "feasible": 49,
+    "infeasible": 207,
+    "settled": 49,
+    "wrongNode": 49,
+    "permutation": 49
+  },
+  "crossTotal": 403,
+  "counterexamples": {
+    "oldReceiptsAcceptedByStandaloneSettle": "VERIFIED",
+    "epochChangedButSamePartitionSubject": true,
+    "oldBridgeRejectedByBridgeVerifier": true,
+    "modifiedPlacementValidAsStandalone": true,
+    "modifiedPlacementRejectedByBridge": true
+  }
+}
