@@ -1,5 +1,7 @@
 # HDSCF-G1-01｜本機統一執行封套與強制准入入口
 
+> 後續工程：[G1-02 持久成果、ADOPT 與局部重構](G1-02.md) 已完成限定本機驗收。以下保留 G1-01 的歷史驗收敘述。
+
 - 日期：2026-12-08（Asia/Taipei）
 - 狀態：`PASS_IN_LOCAL_SCOPE`；G1 `PARTIAL/BLOCKING`，G2 `NOT_RUN/BLOCKING`
 - 所屬：EveMissLab/EveComputeField，獨立 Go 1.23 模組
@@ -60,8 +62,8 @@ GitHub 內 `evidence/summary.json` 保存本次摘要及來源校驗；完整離
 | 階段 | 責任 | 本輪狀態 |
 | --- | --- | --- |
 | G1-01 | 固定契約封套、強制准入、直接子程序與完整結果 | PASS_IN_LOCAL_SCOPE |
-| G1-02 | 持久成果身份、明示 ADOPT、重構與錯世代隔離 | NEXT |
-| G1-03 | 一般有界 DAG/placement → 共同向量 → 執行封套，獨立權威 | NOT_RUN |
+| G1-02 | 持久成果身份、明示 ADOPT、重構與錯世代隔離 | PASS_IN_LOCAL_SCOPE（見 G1-02.md） |
+| G1-03 | 一般有界 DAG/placement → 共同向量 → 執行封套，獨立權威 | NEXT |
 | G2 | 持久交易、共享容量、全域預算、journal、崩潰回復與 fence | BLOCKING |
 | G3–G8 | 完整基準、真實模型、授權雙主機、GPU、能力與長期驗收 | 依原研究門檻 |
 

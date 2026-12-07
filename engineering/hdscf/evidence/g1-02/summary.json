@@ -1,0 +1,123 @@
+{
+  "scope": "PASS_IN_LOCAL_SCOPE",
+  "G1": "PARTIAL_BLOCKING",
+  "G2": "NOT_RUN_BLOCKING",
+  "parent": "01b60f5493fad6eb2486c531b5d8d61f58c6c96c",
+  "go_version": "go version go1.23.2 linux/amd64",
+  "commands": {
+    "go test -count=1 -json ./...": 0,
+    "go test -race -count=1 -json ./...": 0,
+    "go vet ./...": 0,
+    "go build": 0,
+    "go test -c": 0,
+    "first coordinator helper": 0,
+    "field-envelope": 0,
+    "field-status epoch1": 0,
+    "field-intent": 0,
+    "field-next": 0,
+    "field-status epoch2": 0
+  },
+  "tests": {
+    "test.jsonl": {
+      "run": 129,
+      "pass": 127,
+      "skip": 2,
+      "fail": 0,
+      "notes": [
+        "envelope_test.go:169: finite_partition_cases=1555",
+        "recovery_test.go:170: actual_worker_launches=9; new_coordinator=2; adopted=1; complete_bitmap=PASS",
+        "recovery_test.go:421: all_adopt=8 launches=0; full conservative generation charge retained",
+        "recovery_test.go:493: actual_coordinator_exit=23; lock retained; no automatic recovery; zero new launches"
+      ]
+    },
+    "race.jsonl": {
+      "run": 129,
+      "pass": 127,
+      "skip": 2,
+      "fail": 0,
+      "notes": [
+        "envelope_test.go:169: finite_partition_cases=1555",
+        "recovery_test.go:170: actual_worker_launches=9; new_coordinator=2; adopted=1; complete_bitmap=PASS",
+        "recovery_test.go:421: all_adopt=8 launches=0; full conservative generation charge retained",
+        "recovery_test.go:493: actual_coordinator_exit=23; lock retained; no automatic recovery; zero new launches"
+      ]
+    }
+  },
+  "finite_partition_cases": 1555,
+  "new_subcases": {
+    "adopt_reject_before_launch": 15,
+    "disk_corruption": 9,
+    "result_lineage_tampering": 5,
+    "attempt_wave_prefix": 6
+  },
+  "recorded_demo": {
+    "n": 100000,
+    "shards": 8,
+    "epoch1": {
+      "state": "FAILED",
+      "attempts": 2,
+      "fresh": 1,
+      "exit": 17,
+      "reserved": 29
+    },
+    "epoch2": {
+      "state": "SUCCESS",
+      "attempts": 7,
+      "fresh": 7,
+      "adopted": 1,
+      "reserved": 58,
+      "result_digest": "5c145fe0aaa38418a30737cd846396df36cd436ca4614c0073bd66f7b02b7999",
+      "bitmap_sha256": "32f9f807dbaf0a49441275b2f91e1e92d852e663b4b35219be0cc30a2f81e2db",
+      "count": 9592,
+      "sum": 454396537
+    },
+    "result_file_sha256": "91f7ce3d2bab9e0d85d688dee6539848ce8cd7463b718885c3fe310b44015a27"
+  },
+  "limits": [
+    "trusted local directory and direct children only",
+    "no automatic recovery from abandoned coordinator or uncertain child termination",
+    "no distributed grant authority, transaction or cross-field budget",
+    "historical PID not authenticated",
+    "fixed pure prime bitmap contract; only immediate parent FRESH artifacts",
+    "synthetic worst-case budget; no speed, energy or cost claim",
+    "original repository global tests not run"
+  ],
+  "source_sha256": {
+    "envelope.go": "72dbc223946e15d08d826e758b1e1942cfdd0f088b23b86e46b171f75ecc3b9d",
+    "envelope_test.go": "51818c90df89edf4aa37fe0a9c34e3b215cdcb963da12d2bac431ffde089836a",
+    "execute.go": "2f915a6bffff811d548f58c3be8e65f89d3efec49d00ba589131ae4515ca501a",
+    "execute_test.go": "d8b13cef326a95a683c0d5951f418a220bb25885cff1c6d4f9ec58a487f314d4",
+    "main.go": "55b5303875f7e6aecd490f5c891936fb99758cf7ba14da5d6da43b8a507cb2f6",
+    "recovery.go": "cb3bd1aa69bcce14f5be74614c8ec5b70f8fb805d4a4ede97730da0c686f1fb2",
+    "recovery_cli.go": "40ddac1b42d946af4e08d1935d114f514896fdfc51553a242119a87b5f928112",
+    "recovery_test.go": "89ca5dc7b82d4dd7289ac0ab792b5478b9856802417bd3a70ac6a2348bb84ec0",
+    "README.md": "92895ba0c619d196acd706a3ed8db9a5f37c3ef5d51896367e6caaa11c7f1401",
+    "G1-02.md": "136e3dc80152f10cc70436465278c3d92a081b633ffa7ce8ab08bbe94aeb5c27",
+    "go.mod": "9f2c4df58710ec40c4fa5f9aff2efa409a2d596e9428e5ef16bfcdb372528b9d"
+  },
+  "raw_evidence_sha256": {
+    "evidence/g1-02/adopt.json": "dea41e11d02310374926b20aff81b4df73dad1ee4ff573dd0de26994c0deb013",
+    "evidence/g1-02/envelope2.json": "ee283799dbd960b60aa2158cbea366215924aeb3adb28639319086ae50d80d98",
+    "evidence/g1-02/epoch1.log": "5dad186be501fcb739409f7c0338b742d5389b202ae8990eca9c48f065bbb7e5",
+    "evidence/g1-02/field/epoch-000001/closed.json": "41a6d6ad08dd43e449c8d19d3f9b12ea012c896344e3a73f567ad4d30b18fef6",
+    "evidence/g1-02/field/epoch-000001/fresh-00.json": "0ca3d15304a1dec5d911aed44b45ce31bf57298bca41b914127bd92b3c79d6f4",
+    "evidence/g1-02/field/epoch-000001/plan.json": "fa9d3c4d83babc748c48b14cc71c337dd6b48b47aed80fc2ba5d36b7dbc8f764",
+    "evidence/g1-02/field/epoch-000002/closed.json": "6e5990b87b91bcc19fcfbc7cecf309a711cabfcc5f6b062b8b0401dbe88e994b",
+    "evidence/g1-02/field/epoch-000002/fresh-01.json": "08002b63a9f7a8c9c78925bec55bdb340ef4702f663623bdccf6ff19d4ed7856",
+    "evidence/g1-02/field/epoch-000002/fresh-02.json": "637a3247dfd360be2507ac90845a6281f3e4c2a634b45bb82c13eab4483f4c2a",
+    "evidence/g1-02/field/epoch-000002/fresh-03.json": "01b6a7a8a9a58de925f19c1fa9661f71bbe3e2c0fd20d5e95d65abddf20bae6c",
+    "evidence/g1-02/field/epoch-000002/fresh-04.json": "88a78c332aa3254f9571b75dd7fc721e51aa14efa790da728398fb9bfb8b2ce4",
+    "evidence/g1-02/field/epoch-000002/fresh-05.json": "3de0619586051c7b156858968b0cb20834b177ce62e288899f1b746a6b209139",
+    "evidence/g1-02/field/epoch-000002/fresh-06.json": "a3038945096dffbebee0f1d814f37ddbb555d1d9e725fd1fc2ab7a450da45803",
+    "evidence/g1-02/field/epoch-000002/fresh-07.json": "92801b43e2fe1abbce578193353067386e084b60eec70fb7d4542bbcf6caf979",
+    "evidence/g1-02/field/epoch-000002/plan.json": "9e03f256b4cd20ebbf71064bd2b538b572ed235c60040e72f41d588e6a796da5",
+    "evidence/g1-02/field/epoch-000002/result.json": "91f7ce3d2bab9e0d85d688dee6539848ce8cd7463b718885c3fe310b44015a27",
+    "evidence/g1-02/field/field.json": "416a598c34f4095dd90d39ec1bce5df46529ed15942e1e4c695282d9cb6462aa",
+    "evidence/g1-02/race.jsonl": "bcb7cfc268541afb3d30bed879974b3818814b17854e7f13a97a502e56706bdb",
+    "evidence/g1-02/request2.json": "29013afcaaacb8017bc17c0ec8b98c947591be3901ad343802e09abcbd6ee169",
+    "evidence/g1-02/status1.log": "9a6612c52e12c224dcc7b044d6c8b2203764a53fb97d76df18dad72808c8e72a",
+    "evidence/g1-02/status2.log": "9a5ee81345f2f46663cfcd406f9002844a9b7dc5ebe56b8e7511754f55b44976",
+    "evidence/g1-02/test.jsonl": "f820983c50db69f522109b5dcd848cd3400c52cd13717ef51be932ed038509d9",
+    "evidence/g1-02/vet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

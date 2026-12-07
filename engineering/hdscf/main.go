@@ -56,6 +56,9 @@ func run(q Request, e Envelope, path string) error {
 	return nil
 }
 func cli(args []string) error {
+	if len(args) > 0 && (args[0] == "field-envelope" || args[0] == "field-start" || args[0] == "field-intent" || args[0] == "field-next" || args[0] == "field-status") {
+		return recoveryCLI(args)
+	}
 	if len(args) == 1 && args[0] == "worker" {
 		return workerIO(os.Stdin, os.Stdout)
 	}
