@@ -1,0 +1,20 @@
+[
+  {
+    "count": 78498,
+    "n": 1000000,
+    "reference_ns": 7779878,
+    "sum": 37550402023,
+    "warm_close_ns": 2140651,
+    "warm_spawn_ns": 1075869,
+    "warmup_per_mode": 1
+  },
+  {
+    "count": 283146,
+    "n": 4000000,
+    "reference_ns": 27399211,
+    "sum": 544501644261,
+    "warm_close_ns": 1860219,
+    "warm_spawn_ns": 1353977,
+    "warmup_per_mode": 1
+  }
+]

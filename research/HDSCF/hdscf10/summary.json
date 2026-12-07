@@ -1,0 +1,202 @@
+[
+  {
+    "n": 1000000,
+    "mode": "direct",
+    "samples": 30,
+    "median_ns": {
+      "Total": 2530719.0,
+      "Plan": 2498.5,
+      "Spawn": 0.0,
+      "Work": 1210306.5,
+      "Verify": 1230391.5,
+      "Close": 0.0,
+      "ParentCPU": 2563500.0,
+      "WorkerCPU": 0.0
+    },
+    "p95_ns": 3436324.4,
+    "wire_median_bytes": 0.0,
+    "count": 78498,
+    "sum": 37550402023,
+    "digest": "af41676f4160539650d79092e2c0330f26e536ad2288b5f3e6d012bfed80f5b7"
+  },
+  {
+    "n": 1000000,
+    "mode": "serial",
+    "samples": 30,
+    "median_ns": {
+      "Total": 3057611.0,
+      "Plan": 2549.0,
+      "Spawn": 0.0,
+      "Work": 1328419.0,
+      "Verify": 1528024.5,
+      "Close": 0.0,
+      "ParentCPU": 3704000.0,
+      "WorkerCPU": 0.0
+    },
+    "p95_ns": 6819175.7,
+    "wire_median_bytes": 0.0,
+    "count": 78498,
+    "sum": 37550402023,
+    "digest": "af41676f4160539650d79092e2c0330f26e536ad2288b5f3e6d012bfed80f5b7"
+  },
+  {
+    "n": 1000000,
+    "mode": "parallel",
+    "samples": 30,
+    "median_ns": {
+      "Total": 2560598.5,
+      "Plan": 2895.0,
+      "Spawn": 0.0,
+      "Work": 1004780.0,
+      "Verify": 1476356.5,
+      "Close": 0.0,
+      "ParentCPU": 3707500.0,
+      "WorkerCPU": 0.0
+    },
+    "p95_ns": 3685832.45,
+    "wire_median_bytes": 0.0,
+    "count": 78498,
+    "sum": 37550402023,
+    "digest": "af41676f4160539650d79092e2c0330f26e536ad2288b5f3e6d012bfed80f5b7"
+  },
+  {
+    "n": 1000000,
+    "mode": "cold",
+    "samples": 30,
+    "median_ns": {
+      "Total": 6883546.0,
+      "Plan": 2388.0,
+      "Spawn": 1283921.5,
+      "Work": 2783452.5,
+      "Verify": 1859428.5,
+      "Close": 934411.0,
+      "ParentCPU": 5170000.0,
+      "WorkerCPU": 2034500.0
+    },
+    "p95_ns": 10988562.0,
+    "wire_median_bytes": 1002002.0,
+    "count": 78498,
+    "sum": 37550402023,
+    "digest": "af41676f4160539650d79092e2c0330f26e536ad2288b5f3e6d012bfed80f5b7"
+  },
+  {
+    "n": 1000000,
+    "mode": "warm",
+    "samples": 30,
+    "median_ns": {
+      "Total": 3630230.5,
+      "Plan": 2483.5,
+      "Spawn": 0.0,
+      "Work": 1911744.5,
+      "Verify": 1664943.0,
+      "Close": 0.0,
+      "ParentCPU": 3675000.0,
+      "WorkerCPU": 2009500.0
+    },
+    "p95_ns": 5317260.8,
+    "wire_median_bytes": 1001082.0,
+    "count": 78498,
+    "sum": 37550402023,
+    "digest": "af41676f4160539650d79092e2c0330f26e536ad2288b5f3e6d012bfed80f5b7"
+  },
+  {
+    "n": 4000000,
+    "mode": "direct",
+    "samples": 30,
+    "median_ns": {
+      "Total": 9992439.5,
+      "Plan": 3475.5,
+      "Spawn": 0.0,
+      "Work": 4992418.5,
+      "Verify": 4964901.0,
+      "Close": 0.0,
+      "ParentCPU": 10577000.0,
+      "WorkerCPU": 0.0
+    },
+    "p95_ns": 14273944.25,
+    "wire_median_bytes": 0.0,
+    "count": 283146,
+    "sum": 544501644261,
+    "digest": "46052fff93373ba7d4704b1b924070008bd5ab865496abbcf2d807a41c19871e"
+  },
+  {
+    "n": 4000000,
+    "mode": "serial",
+    "samples": 30,
+    "median_ns": {
+      "Total": 11528174.0,
+      "Plan": 3805.5,
+      "Spawn": 0.0,
+      "Work": 5208738.5,
+      "Verify": 6022072.0,
+      "Close": 0.0,
+      "ParentCPU": 12552500.0,
+      "WorkerCPU": 0.0
+    },
+    "p95_ns": 14167282.8,
+    "wire_median_bytes": 0.0,
+    "count": 283146,
+    "sum": 544501644261,
+    "digest": "46052fff93373ba7d4704b1b924070008bd5ab865496abbcf2d807a41c19871e"
+  },
+  {
+    "n": 4000000,
+    "mode": "parallel",
+    "samples": 30,
+    "median_ns": {
+      "Total": 8705048.0,
+      "Plan": 3991.0,
+      "Spawn": 0.0,
+      "Work": 2480406.0,
+      "Verify": 5882492.5,
+      "Close": 0.0,
+      "ParentCPU": 12663000.0,
+      "WorkerCPU": 0.0
+    },
+    "p95_ns": 10339186.4,
+    "wire_median_bytes": 0.0,
+    "count": 283146,
+    "sum": 544501644261,
+    "digest": "46052fff93373ba7d4704b1b924070008bd5ab865496abbcf2d807a41c19871e"
+  },
+  {
+    "n": 4000000,
+    "mode": "cold",
+    "samples": 30,
+    "median_ns": {
+      "Total": 16429540.0,
+      "Plan": 3420.0,
+      "Spawn": 1195138.5,
+      "Work": 7039964.5,
+      "Verify": 6409158.0,
+      "Close": 1276986.5,
+      "ParentCPU": 12538000.0,
+      "WorkerCPU": 9071500.0
+    },
+    "p95_ns": 22160964.15,
+    "wire_median_bytes": 4002002.0,
+    "count": 283146,
+    "sum": 544501644261,
+    "digest": "46052fff93373ba7d4704b1b924070008bd5ab865496abbcf2d807a41c19871e"
+  },
+  {
+    "n": 4000000,
+    "mode": "warm",
+    "samples": 30,
+    "median_ns": {
+      "Total": 12716979.5,
+      "Plan": 3790.5,
+      "Spawn": 0.0,
+      "Work": 5543497.5,
+      "Verify": 6785566.5,
+      "Close": 0.0,
+      "ParentCPU": 11804500.0,
+      "WorkerCPU": 7528000.0
+    },
+    "p95_ns": 18603230.45,
+    "wire_median_bytes": 4001082.0,
+    "count": 283146,
+    "sum": 544501644261,
+    "digest": "46052fff93373ba7d4704b1b924070008bd5ab865496abbcf2d807a41c19871e"
+  }
+]

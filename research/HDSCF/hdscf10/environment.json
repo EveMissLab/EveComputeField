@@ -1,0 +1,15 @@
+{
+  "go": "go version go1.23.2 linux/amd64",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "logical_visible": 5,
+  "cpu.max": "400000 100000",
+  "memory.max": "4294967296",
+  "gpu_device_nodes": [],
+  "build": "GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off go build -o /tmp/hdscf10 main.go",
+  "vet": "go vet main.go",
+  "physical_hosts": 1,
+  "remote_host_tests": "NOT_RUN",
+  "gpu_tests": "NOT_RUN",
+  "model_calls": 0
+}
