@@ -1,0 +1,1 @@
+{"capacity":{"workers":4,"ipc":4,"ports":8,"retained_bytes":1000000},"budget":100,"fields":[{"field":"dag-demo","budget":50},{"field":"prime-demo","budget":50}]}

@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
 )
 
@@ -56,6 +57,9 @@ func run(q Request, e Envelope, path string) error {
 	return nil
 }
 func cli(args []string) error {
+	if len(args) > 0 && strings.HasPrefix(args[0], "authority-") {
+		return authorityCLI(args)
+	}
 	if len(args) > 0 && (args[0] == "dag-demo" || args[0] == "dag-plan" || args[0] == "dag-run" || args[0] == "dag-verify" || args[0] == "dag-worker") {
 		return dagCLI(args)
 	}

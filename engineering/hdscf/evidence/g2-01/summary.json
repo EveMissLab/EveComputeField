@@ -1,0 +1,161 @@
+{
+  "milestone": "G2-01",
+  "status": "PASS_IN_LOCAL_SCOPE",
+  "G1": "PARTIAL/BLOCKING",
+  "G2": "PARTIAL/BLOCKING",
+  "parent_commit": "aa81a4d3e01a64f7c26e9aa7c7296be336848138",
+  "go": "go version go1.23.2 linux/amd64",
+  "test": {
+    "all_test_events": {
+      "run": 278,
+      "pass": 273,
+      "skip": 5
+    },
+    "authority_test_events": {
+      "run": 58,
+      "pass": 56,
+      "skip": 2
+    },
+    "package_exit": "PASS",
+    "sha256": "499178d257da953331db82ddfdbf7fcbbfb34259d7e44250b673b5b1dfd2b348"
+  },
+  "race": {
+    "all_test_events": {
+      "run": 278,
+      "pass": 273,
+      "skip": 5
+    },
+    "authority_test_events": {
+      "run": 58,
+      "pass": 56,
+      "skip": 2
+    },
+    "package_exit": "PASS",
+    "sha256": "c5bb3df6ac86b589c4d638fc5546df2a5f570dbdccc9a0773f068de3e0127b79"
+  },
+  "vet": "PASS",
+  "build": "PASS",
+  "observations": [
+    "authority_test.go:231: exact reserve/cancel replay is idempotent; execution and semantic generation isolation",
+    "authority_test.go:313: real_prime_children=8 real_dag_children=8 held={Workers:0 IPC:0 Ports:0 RetainedBytes:0} spent=70",
+    "authority_test.go:333: actual_exit=17, launched=reaped=2, no result, new generation reserved",
+    "authority_test.go:365: 12 concurrent goroutines, exactly one shared-capacity reservation",
+    "authority_test.go:371: authority subprocess entry",
+    "authority_test.go:545: actual_exit=31 before retry seq=0 after retry seq=1",
+    "authority_test.go:545: actual_exit=34 before retry seq=1 after retry seq=1",
+    "authority_test.go:545: actual_exit=32 before retry seq=1 after retry seq=1",
+    "authority_test.go:565: actual_exit=33 after durable START before launch; subsequent restart/expiry does not release",
+    "authority_test.go:712: historical PID/proof relies on trusted local journal, not hash chain alone",
+    "authority_test.go:721: gated subprocess entry",
+    "authority_test.go:840: two real supervisors and both child families overlapped; peak_reserved_workers=4; prime=SUCCEEDED dag=SUCCEEDED spent=52",
+    "authority_test.go:840: two real supervisors and both child families overlapped; peak_reserved_workers=4; prime=FAILED dag=SUCCEEDED spent=52",
+    "authority_test.go:869: real process budget contention: one commit, one rejection, capacity itself was sufficient",
+    "authority_test.go:892: negative control: complete suffix deletion is NOT detectable without an external anchor; no dispatch performed"
+  ],
+  "cli": {
+    "commands": 13,
+    "expected_rejects": 2,
+    "final_status": {
+      "authority": "59de781294f9c920dc54976913838e41",
+      "seq": 6,
+      "head": "e19a3dc69bf6c2efc826d531ad854f3ce80df7d8d7c5d645d4a212c9836a6021",
+      "tick": 0,
+      "capacity": {
+        "workers": 4,
+        "ipc": 4,
+        "ports": 8,
+        "retained_bytes": 1000000
+      },
+      "held": {
+        "workers": 0,
+        "ipc": 0,
+        "ports": 0,
+        "retained_bytes": 0
+      },
+      "budget": 100,
+      "spent": 70,
+      "field_spent": [
+        {
+          "field": "dag-demo",
+          "spent": 41,
+          "limit": 50
+        },
+        {
+          "field": "prime-demo",
+          "spent": 29,
+          "limit": 50
+        }
+      ],
+      "grants": [
+        {
+          "grant": "59de781294f9c920dc54976913838e41:000001",
+          "field": "prime-demo",
+          "epoch": 1,
+          "execution": "exec-1",
+          "kind": "prime",
+          "state": "SUCCEEDED",
+          "peak": {
+            "workers": 4,
+            "ipc": 4,
+            "ports": 0,
+            "retained_bytes": 100000
+          },
+          "charge": 29,
+          "until": 10,
+          "result_digest": "5220d6384ec3981297946457c80754f2107a3873ec5142c963b8728a8b9adff8",
+          "reason": "",
+          "launched": 8,
+          "reaped": 8
+        },
+        {
+          "grant": "59de781294f9c920dc54976913838e41:000004",
+          "field": "dag-demo",
+          "epoch": 1,
+          "execution": "dag-exec-1",
+          "kind": "dag",
+          "state": "SUCCEEDED",
+          "peak": {
+            "workers": 3,
+            "ipc": 3,
+            "ports": 6,
+            "retained_bytes": 2064
+          },
+          "charge": 41,
+          "until": 10,
+          "result_digest": "0c8e538587821ec893528ce5bca79feec8f6db7e7b78a0cdd96acb4883a54ecd",
+          "reason": "",
+          "launched": 8,
+          "reaped": 8
+        }
+      ]
+    }
+  },
+  "scope": "trusted Linux local root and controlled direct child only; logical capacity and synthetic charges; not external service or physical/remote authority",
+  "open_boundaries": [
+    "historical PID and trusted directory",
+    "complete tail rollback undetectable",
+    "no power-loss or cross-host proof",
+    "ACTIVE after unknown exit quarantined without reclaim",
+    "tick is logical, not immediate fence",
+    "old standalone paths not routed through authority",
+    "no ADOPT or DAG cross-generation result adoption",
+    "full upstream Runtime tests not run"
+  ],
+  "evidence_sha256": {
+    "cli.json": "48f2ace84e3ec861e3bbe8aef8770af2d9c7ea8cbe406fcad61b3514a7da377c",
+    "dag-result.json": "cd1d73932ba647318677be3951cc4e6a95b5e420e35ed10158e6cd705894ea77",
+    "demo-ledger/AUTHORITY.LOCK": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "demo-ledger/config.json": "7669232c07a8c60b628991f189e3125c9e8362faed9d1b33f1d319412ffafec7",
+    "demo-ledger/txn-000001.json": "1a99714b0f0f9637814adfd67cc2cacaa97a2b724149e1e04d1f8d3d3d5a5eb6",
+    "demo-ledger/txn-000002.json": "40c317e4f5312343a4d795c1f8322835aeab45175e32a99afec3419da835e76b",
+    "demo-ledger/txn-000003.json": "9c5e256c1ba4bf14ed7678a490e57133ca5da49cce1a4f15a802d25d887ee67a",
+    "demo-ledger/txn-000004.json": "c2afba0c54bb0767cc63ae02a472ad55c012b8098c0bec82bfbd17d2238f0570",
+    "demo-ledger/txn-000005.json": "d132933051f4d4ed3ac62204dce42bfe3a6f379ab6636e5cb570876b3141bbda",
+    "demo-ledger/txn-000006.json": "14867671bd568262c9653e7b5df58fd591bd4e31e0d9f57e138a3b521fa29214",
+    "final-status.json": "8e8955051f2be68780846e41195a338571d96728080d7f3b6586c8bfffbb45e6",
+    "prime-result.json": "a003d8547235528ff6e715768655daddfa0c476b2748844b179326e6be5646b6",
+    "race.jsonl": "c5bb3df6ac86b589c4d638fc5546df2a5f570dbdccc9a0773f068de3e0127b79",
+    "test.jsonl": "499178d257da953331db82ddfdbf7fcbbfb34259d7e44250b673b5b1dfd2b348",
+    "vet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
